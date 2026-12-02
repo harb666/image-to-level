@@ -128,6 +128,16 @@
  "background": {
   "layers": [
    {
+    "id": "Far_Floor",
+    "node": "BG_Far_Floor",
+    "type": "ground",
+    "triangles": 2592,
+    "material": "bg_far_floor",
+    "collision": false,
+    "cast_shadows": false,
+    "visibility_range_end": 840
+   },
+   {
     "id": "Far_Peaks",
     "node": "BG_Far_Peaks",
     "type": "mountain_ring",
@@ -149,32 +159,33 @@
    }
   ],
   "materials": [
+   "bg_far_floor",
    "bg_far_peaks",
    "bg_mid_ridges"
   ],
   "stats": {
-   "glb_kb": 66,
-   "triangles": 1536,
-   "nodes": 3,
-   "mesh_nodes": 2,
-   "unique_meshes": 2,
-   "materials": 2,
-   "images": 4,
-   "draw_calls_unbatched": 2,
-   "draw_calls_batched_min": 2,
-   "tex_mem_uncompressed_mb": 0.33,
-   "tex_mem_gpu_compressed_mb": 0.08,
+   "glb_kb": 131,
+   "triangles": 4128,
+   "nodes": 4,
+   "mesh_nodes": 3,
+   "unique_meshes": 3,
+   "materials": 3,
+   "images": 7,
+   "draw_calls_unbatched": 3,
+   "draw_calls_batched_min": 3,
+   "tex_mem_uncompressed_mb": 0.58,
+   "tex_mem_gpu_compressed_mb": 0.15,
    "texture_slots": {
-    "baseColorTexture": 2,
-    "metallicRoughnessTexture": 2,
-    "normalTexture": 2,
-    "occlusionTexture": 2
+    "baseColorTexture": 3,
+    "metallicRoughnessTexture": 3,
+    "normalTexture": 3,
+    "occlusionTexture": 3
    },
    "image_sizes": [
     "128x128 jpeg"
    ]
   },
-  "tex_mem_gpu_compressed_mb": 0.12
+  "tex_mem_gpu_compressed_mb": 0.19
  },
  "render": {
   "hemi": {

@@ -4,7 +4,7 @@
  "source": "scene_spec.json - Scene Utopia (Roblox world - Boba Tea Rush)",
  "generator": {
   "tool": "pipeline/spec_to_level.py",
-  "spec_sha": "e52e5b2c8a8262d1",
+  "spec_sha": "c44c443475da64ec",
   "theme": "scifi",
   "detail": "high",
   "mode": "structured"
@@ -397,6 +397,26 @@
   },
   "background": [
    {
+    "id": "Far_Floor",
+    "type": "ground",
+    "radius": [
+     0,
+     800
+    ],
+    "flat_radius": 330,
+    "base_y": -56,
+    "rise": 34,
+    "roughness": 6,
+    "seed": 5,
+    "color": [
+     0.17,
+     0.16,
+     0.3
+    ],
+    "fade": 0.35,
+    "notes": "Stage 193: distant valley floor out to the mountain rings - no sky gap under the ridges"
+   },
+   {
     "id": "Far_Peaks",
     "type": "mountain_ring",
     "radius": 760,
@@ -411,7 +431,8 @@
      0.24,
      0.56
     ],
-    "fade": 0.45
+    "fade": 0.45,
+    "base_y": -70
    },
    {
     "id": "Mid_Ridges",
@@ -430,7 +451,8 @@
      0.13,
      0.36
     ],
-    "fade": 0.25
+    "fade": 0.25,
+    "base_y": -70
    }
   ]
  },

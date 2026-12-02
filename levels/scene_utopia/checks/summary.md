@@ -2,9 +2,9 @@
 
 Spec: levels/scene_utopia/scene_spec.json · 2897 objects · 66 materials · 15 effects
 Checks: PASSED ({'error': 0, 'warning': 9, 'info': 2}) · refine passes: 0
-Mobile (balanced): 3083 KB · 141761 tris · 65 draw calls · ~37.5 visible (estimate) · ~4.37 MB GPU textures (estimate)
+Mobile (balanced): 3083 KB · 141761 tris · 65 draw calls · ~38.5 visible (estimate) · ~4.37 MB GPU textures (estimate)
 Navigation: 7587.9 m² reachable of 176144.4 m² standable
-Package: dist/scene_utopia/package (38 files, 13.91 MB) valid=True
+Package: dist/scene_utopia/package (38 files, 14.02 MB) valid=True
 Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels/scene_utopia/checks/views/contact_sheet.jpg
 
 ## Needs Claude's judgement
@@ -24,9 +24,9 @@ Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels
 - Valley: valley scenery (lakes, cliffs, falls, 60 cherry trees, bridges, islands, city, arch, planet)
 
 ## Timing
-- spec -> level.json: 0.4 s
-- build (glb, sky, background, effects, mobile): 16.9 s
-- checks (fast): 105.8 s
-- previews: 0.7 s
+- spec -> level.json: 0.5 s
+- build (glb, sky, background, effects, mobile): 17.7 s
+- checks (fast): 116.1 s
+- previews: 0.9 s
 - export package: 0.5 s
-- total: 124.3 s
+- total: 135.6 s

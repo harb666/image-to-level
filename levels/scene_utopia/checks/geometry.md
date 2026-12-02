@@ -1,6 +1,6 @@
 # Geometry: scene_utopia - PASSED
 
-{'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 92} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 7
+{'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 85} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 7
 
 - **WARNING** [overlap] Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.83 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Valley_Cherry_46_Bloom_4 and Valley_Cherry_46_Bloom_5 share coplanar faces (0.04 m², different materials): z-fighting flicker (repair: nudge)
@@ -79,13 +79,6 @@
 - **INTENTIONAL** [support] Valley_IsleTree_2_Bloom_4 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_IsleTree_4_Bloom_1 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_FarMesa_0 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_1 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_2 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_3 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_4 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_6 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_7 floats (declared intentional)
-- **INTENTIONAL** [support] Valley_FarMesa_8 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Arch_03 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Arch_04 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Arch_05 floats (declared intentional)

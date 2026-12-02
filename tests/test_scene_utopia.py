@@ -240,11 +240,18 @@ class UtopiaOverhaul(unittest.TestCase):
     def test_adaptive_resolution_step(self):
         import shutil, subprocess
         if not shutil.which("node"): self.skipTest("node not installed")
+        # window sequences (median ms per 1.5 s window) from dpr 1.5, cap 1.5, min 0.75
         js = ("global.window={};const s=require('fs').readFileSync(process.argv[1],'utf8');"
-              "eval(s.match(/window\\.nextDpr=[\\s\\S]*?return Math\\.min\\(cap,cur\\);\\};/)[0]);const f=window.nextDpr;"
-              "console.log(JSON.stringify([f(1.5,30,1.5),f(1.5,17,1.5),f(1,10,1.5),f(0.75,40,1.5),f(2,5,1.5)]))")
-        r = subprocess.run(["node", "-e", js, os.path.join(PIPE, "viewer.html")], capture_output=True, text=True)
-        self.assertEqual(json.loads(r.stdout), [1.25, 1.5, 1.25, 0.75, 1.5], r.stderr[-300:])  # slow: down; ok: stay; fast: up; floor; cap
+              "eval(s.slice(s.indexOf('window.adaptStep='),s.indexOf('const ADPR=')));const run=(seq,d)=>{let st={dpr:d};const out=[];"
+              "for(const ms of seq){st=window.adaptStep(st,ms,1.5,{fps:55,min:0.75,step:0.25});out.push(st.dpr);}return [out,st.k,st.fxDrop];};"
+              "const hitch=window.medianMs([16.7,16.7,250,16.7,16.7]);"
+              "console.log(JSON.stringify({vsync:run(Array(12).fill(16.7),0.75),hitch,slow:run(Array(6).fill(33),1.5),"
+              "probe:run([16.7,16.7,30,16.7,16.7,16.7],1.0)}))")
+        r = subprocess.run(["node", "-e", js, os.path.join(PIPE, "viewer.html")], capture_output=True, text=True); o = json.loads(r.stdout)
+        self.assertEqual(o["vsync"][0][-1], 1.5, r.stderr[-300:])  # a 60 Hz phone on target climbs back to the cap
+        self.assertEqual(o["hitch"], 16.7)  # one 250 ms hitch doesn't move the median
+        self.assertEqual(o["slow"][0][:4], [1.25, 1.0, 0.75, 0.75]); self.assertTrue(o["slow"][2])  # sustained 33 ms: floor, then effects drop
+        self.assertEqual(o["probe"][0], [1.0, 1.25, 1.0, 1.0, 1.0, 1.0]); self.assertEqual(o["probe"][1], 4)  # a failed probe steps back, k 2 -> 4
         self.assertIn("adaptive_dpr", self.L["environment"]["render"])
 
     def test_planting_is_decor(self):

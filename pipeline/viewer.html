@@ -630,13 +630,19 @@ $('mode').onclick=()=>setMode((mode+1)%MODES.length);
 let floatBack=0;$('floatb').onclick=()=>{const fc=MODES.indexOf('free cam');if(mode===fc)setMode(floatBack);else{floatBack=walking()?mode:0;setMode(fc);}}; // Stage 115: one tap to float (free cam from beside the player), tap again to drop back in
 $('info').textContent=(window.TRIS_LABEL||meta.triangles+' tris')+(env?' · '+env.sky.preset+' · '+env.quality:'')+(window.BUILD_ID?' · '+window.BUILD_ID:'');
 // quality: render resolution (+ effects level when the level has effects); remembered per device
-// Stage 193: adaptive resolution (opt-in env.render.adaptive_dpr): every 1.5 s the mean frame time moves the pixel ratio a
-// step down (slower than the target) or back up (well under it) - never above the quality choice's cap, never under "min".
-window.nextDpr=(cur,ms,cap,o)=>{o=o||{};const tgt=1000/(o.fps||55),mn=o.min||0.75,st=o.step||0.25;
-  if(ms>tgt*1.08)return Math.max(mn,+(cur-st).toFixed(2));if(ms<tgt*0.7)return Math.min(cap,+(cur+st).toFixed(2));return Math.min(cap,cur);};
-const ADPR=(env&&env.render&&env.render.adaptive_dpr)||null;let adCap=1.5,adCur=0,adAcc=0,adN=0;
+// Stage 193: adaptive resolution (opt-in env.render.adaptive_dpr {fps, min, step}). Every 1.5 s the MEDIAN frame time of
+// that window (a shader-compile hitch can't move it) is judged: slower than the target -> pixel ratio one step down; on
+// target for k windows in a row -> one step up as a probe; a probe that misses steps back and doubles k (max 32), so a
+// phone that can't hold the higher ratio stops trying. A 60 Hz display's 16.7 ms vsync frame counts as on target.
+// Never above the quality choice's cap, never under "min"; at the floor and still slow, effects drop a tier (once).
+window.adaptStep=(s,ms,cap,o)=>{o=o||{};const tgt=1000/(o.fps||55),mn=o.min||0.75,st=o.step||0.25;
+  s=Object.assign({dpr:cap,ok:0,k:2,probe:false,fxDrop:false},s);
+  if(ms>tgt*1.08){if(s.probe)s.k=Math.min(32,s.k*2);if(s.dpr<=mn)s.fxDrop=true;s.dpr=Math.max(mn,+(s.dpr-st).toFixed(2));s.ok=0;s.probe=false;return s;}
+  s.probe=false;s.ok++;if(s.dpr<cap&&s.ok>=s.k){s.dpr=Math.min(cap,+(s.dpr+st).toFixed(2));s.ok=0;s.probe=true;}s.dpr=Math.min(cap,s.dpr);return s;};
+window.medianMs=a=>{const b=a.slice().sort((x,y)=>x-y);return b.length?b[b.length>>1]:0;};
+const ADPR=(env&&env.render&&env.render.adaptive_dpr)||null;let adCap=1.5,adS=null,adF=[],adT=0,adFx=false;
 const QL=[['low',1,'performance'],['med',1.5,'balanced'],['high',2,'quality']];let ql=1;try{ql=+(localStorage.getItem('lvq')??1);}catch(e){}
-function setQuality(i){ql=i;const [n,dpr,fxn]=QL[i];r.setPixelRatio(Math.min(devicePixelRatio,dpr));adCap=Math.min(devicePixelRatio,dpr);adCur=adCap;r.setSize(innerWidth,innerHeight);$('q').textContent='Quality: '+n;
+function setQuality(i){ql=i;const [n,dpr,fxn]=QL[i];r.setPixelRatio(Math.min(devicePixelRatio,dpr));adCap=Math.min(devicePixelRatio,dpr);adS={dpr:adCap};adF=[];r.setSize(innerWidth,innerHeight);$('q').textContent='Quality: '+n;
   if(FXD&&FXQ[fxq]!=='off'&&window.setFX)window.setFX(fxn);try{localStorage.setItem('lvq',i);}catch(e){}}
 $('q').onclick=()=>setQuality((ql+1)%3);setQuality(ql);
 // stats (measured in THIS browser via three.js - not a Godot/device benchmark)
@@ -733,8 +739,9 @@ const ray=new THREE.Raycaster(),down=new THREE.Vector3(0,-1,0),UP=new THREE.Vect
 function blocked(dir,dist){ray.set(new THREE.Vector3(pos.x,pos.y-meta.eye_height+0.5,pos.z),dir);ray.far=dist+0.3;return ray.intersectObjects(solids).length>0;}
 setMode(0);
 r.setAnimationLoop(()=>{const now=performance.now(),dt=Math.min((now-last)/1000,0.05);
-  if(ADPR&&window.__T==null&&now>4000&&document.visibilityState==='visible'){adAcc+=Math.min(now-last,250);adN++;  // Stage 193: adaptive resolution (not in scripted shots)
-    if(adAcc>1500){const nd=window.nextDpr(adCur,adAcc/adN,adCap,ADPR);adAcc=0;adN=0;if(nd!==adCur){adCur=nd;r.setPixelRatio(nd);r.setSize(innerWidth,innerHeight);}}}fpsS=fpsS*0.95+(1/Math.max((now-last)/1000,1e-3))*0.05;last=now;
+  if(ADPR&&window.__T==null&&now>4000&&document.visibilityState==='visible'){adF.push(now-last);adT+=now-last;  // Stage 193: adaptive resolution (not in scripted shots)
+    if(adT>1500){const d0=adS.dpr;adS=window.adaptStep(adS,window.medianMs(adF),adCap,ADPR);adF=[];adT=0;if(adS.dpr!==d0){r.setPixelRatio(adS.dpr);r.setSize(innerWidth,innerHeight);}
+      if(adS.fxDrop&&!adFx&&FXD&&FXQ[fxq]!=='off'&&window.setFX){adFx=true;window.setFX('performance');}}}fpsS=fpsS*0.95+(1/Math.max((now-last)/1000,1e-3))*0.05;last=now;
   const M=MODES[mode];if(ranged.length)applyRanges(cam.position);if(mapG)mapG.visible=M==='top-down'||M==='free cam';
   if(fixedCam){avatar.visible=false;cam.position.copy(fixedCam.p);cam.lookAt(fixedCam.t);}
   else if(walking()){const f=(keys.KeyW?1:0)-(keys.KeyS?1:0)-mv.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+mv.x;

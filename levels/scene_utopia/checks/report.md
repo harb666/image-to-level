@@ -7,12 +7,12 @@ errors 0 · warnings 9 · info 2
 | file KB | 7812 | 3083 |
 | triangles | 165048 | 141761 |
 | draw calls (measured) | 2871 | 65 |
-| visible draw calls (estimate) | - | 37.5 |
+| visible draw calls (estimate) | - | 38.5 |
 | GPU texture MB (estimate) | 7.36 | 4.37 |
 
 Navigation: reachable 7587.9 of 176144.4 m² standable; components 745.
 Camera: - cameras, void rays -, back faces -.
-Geometry: {'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 92} (checks/geometry.md)
+Geometry: {'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 85} (checks/geometry.md)
 
 ## Issues (highest impact first)
 - **warning** Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.83 m², different materials): z-fighting flicker [auto-repairable]

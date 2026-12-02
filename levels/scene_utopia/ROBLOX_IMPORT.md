@@ -92,7 +92,7 @@ The scripts find parts by name anywhere under `Workspace.Level`. Rename or move 
 - **Measured export:**
   - 2,940 Parts (including 9 invisible light holders) and 4,129 instances, against our own target of 5,000 parts or
     fewer (not a Roblox limit).
-  - 828 Neon parts and 92 transparent parts.
+  - 843 Neon parts and 92 transparent parts.
   - 16 SurfaceGui labels and 9 PointLights (café 3, lounge 3, terrace 2, star fountain 1; no shadows).
   - No textures or meshes: everything is flat-colour Parts.
   - The `.rbxlx` file is 3.0 MB.
@@ -146,20 +146,22 @@ fountain, plaza, planting) is generated once and both engines read it. Objects c
 equivalent shown):
 - **Cosmic sky:** the gas giant with rings, the moon, the nebula and the star field are a painted sky texture plus a
   sky-body sprite. Roblox keeps its default sky with tinted lighting.
-- **Layered cliffs, mesas and islands:** these are faceted strata meshes. Roblox gets stacked rock blocks
-  (`Cliffs_Rock_*`, `_Strata` replaced by boxes).
+- **Layered cliffs, mesas and islands:** these are faceted strata meshes. Roblox gets simpler stand-ins: stacked
+  rock blocks for the cliffs (`Cliffs_Rock_*`), and the island keeps its earlier rock cylinders.
 - **Valley:** the valley floor is a heightfield with carved lakes and channels, under one shared water plane. Roblox
   gets the earlier flat floor, lake and river parts.
 - **Rainbow waterfalls:** the scrolling, glowing rainbow texture, the lake shimmer, the falls mist and splash particles,
-  and the fountain spray are all preview-only. In Roblox the falls are flat Neon parts.
+  and the fountain spray are all preview-only. In Roblox the falls are plain cyan Neon parts
+  (`roblox.json`).
 - **Textures:** the BOBA TEA UTOPIA sign, the anime mural, the tiled roofs, the lavender plaza tiles and the glitch
   screens are generated textures. In Roblox they are flat colours plus SurfaceGui text.
 - **Preview-only animation and backdrop:** the mountain-ring background, the drifting petal cloud, the neon and
   lantern pulse, and the star-fountain pulse. In Roblox the server adds a few petal and mist emitters instead.
 - **Mobile preview performance features:**
   - a palette atlas: the flat colours share one textured material, giving fewer draw calls;
-  - adaptive render resolution: the pixel ratio steps between 0.75 and the chosen quality's cap to hold about
-    55 FPS.
+  - adaptive render resolution: each 1.5 s the median frame time moves the pixel ratio between 0.75 and the
+    chosen quality's cap to hold about 55 FPS. It steps down when slow, probes back up after on-target windows,
+    and backs off after a failed probe. At the floor and still slow, effects drop to the performance tier.
   Roblox does its own batching and resolution scaling.
 - **Unlockables:** the preview always shows every unlockable decoration. In Roblox they appear only while someone
   present owns them.
