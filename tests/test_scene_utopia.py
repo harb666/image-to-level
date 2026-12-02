@@ -310,8 +310,10 @@ class UtopiaCafeInterior(unittest.TestCase):
             self.assertEqual(o["type"], "panel", o["name"]); self.assertIn(o.get("uv_region"), regions, o["name"])
             self.assertTrue(o.get("roblox_text") or o.get("roblox_color"), o["name"])  # never a plain white Roblox part
             self.assertIs(o.get("collision"), False, o["name"])
-        self.assertEqual(role.get("relief", 0.0) if "relief" in role else 0.0, 0.0)
+        self.assertEqual(role.get("nstr", 0.0), 0.0); self.assertEqual(self.L["materials"]["wall_checker"]["relief"], 0.0)  # flat: no normal-map relief
         self.assertEqual(self.L["mobile"]["hd_textures"]["cafe_atlas"][0], 1024)  # menu text stays legible on phones
+        mats = json.load(open(os.path.join(LVL, "roblox.json")))["materials"]
+        for k in ("wall_checker", "anime_mural_cafe"): self.assertIn(k, mats)  # (a checker / mural texture has no Roblox colour of its own)
         names = {o["name"] for o in art}
         for nm in ("Cafe_Art_Sign", "Cafe_Art_OrderOut", "Cafe_Art_PickupOut", "Cafe_Art_Till_Screen"): self.assertIn(nm, names)
         self.assertEqual(sum(1 for n in names if n.startswith("Cafe_Art_Pile_")), 6)  # every topping bin filled

@@ -158,7 +158,7 @@ equivalent shown):
 - **Café interior art:** in the preview the menus, the BOBA UTOPIA sign, the ORDER and PICK UP signs, the dripping
   counter fronts, the topping surfaces, the till screen, the booth tufting and the gable mural are drawn in one texture
   atlas. In Roblox each is a flat-colour panel (`roblox_color`). The menus and signs also get SurfaceGui text: the menu
-  title and its five drinks. The chandelier stars and the wall hearts are solid icon meshes in the preview; in Roblox
+  title and its five drinks. The checker walls are plain pale pink (`roblox.json`). The chandelier stars and the wall hearts are solid icon meshes in the preview; in Roblox
   they are small blocks (counted as "approximated").
 - **Preview-only animation and backdrop:** the mountain-ring background, the drifting petal cloud, the neon and
   lantern pulse, and the star-fountain pulse. In Roblox the server adds a few petal and mist emitters instead.
