@@ -90,20 +90,24 @@ The scripts find parts by name anywhere under `Workspace.Level`. Rename or move 
   and Roblox's default walk speed and jump work. This scale is not verified in Studio. If it feels off, change
   `metres_per_stud` and re-export.
 - **Measured export:**
-  - 1,861 Parts and 2,422 instances, against our own target of 5,000 parts or fewer (not a Roblox limit).
+  - 1,869 Parts (including 8 invisible light holders) and 2,439 instances, against our own target of 5,000 parts or
+    fewer (not a Roblox limit).
   - 394 Neon parts and 70 transparent parts.
-  - 15 SurfaceGui labels.
+  - 15 SurfaceGui labels and 8 PointLights (café 3, lounge 3, terrace 2; no shadows).
   - No textures or meshes: everything is flat-colour Parts.
   - The `.rbxlx` file is 1.9 MB.
-- **Lighting:** ShadowMap. That is cheaper than Future on phones; set `lighting.technology` in `roblox.json` to change it.
+- **Lighting:** ShadowMap, chosen as the lighter mode for phones. It was not measured against Future. Set
+  `lighting.technology` in `roblox.json` to change it.
 - **Other mobile choices:**
-  - StreamingEnabled is on.
+  - StreamingEnabled is off. The place is small (under 2,000 parts), and the valley backdrop reaches about 2,400 studs
+    from the café, beyond the default 1,024-stud streaming radius, so streaming would hide the vista.
   - Every part is anchored.
   - Decor has collision turned off.
   - There are at most 8 mist emitters and 10 petal emitters.
   - Customers are 8 or 9 simple parts each, with no physics.
-- **Browser preview:** the preview in `dist/` measures 170k triangles and 111 draw calls. That is over this repo's
-  browser budgets (40k and 80); those budgets apply to the web preview, not to Roblox.
+- **Browser preview:** these budgets apply to the web preview, not to Roblox. The pipeline's checks count 170k
+  triangles in `level.glb` and 111 mobile draw calls, against budgets of 40k and 80. The mobile preview's own HUD
+  shows about 161k triangles.
 
 ## What was checked, and what was not
 
@@ -136,8 +140,13 @@ The Roblox Luau toolchain could not be run here (running the downloaded `luau` b
 - That the Cylinder axis is local X (the export is built that way and the round-trip check agrees, but no Studio check
   was run).
 
-The browser preview looks richer than the raw place. In the preview, the BOBA TEA BAR sign, the sticker mural and the
-glitch screens are generated textures. In Roblox they are flat colours plus SurfaceGui text.
+The browser preview looks richer than the raw place:
+- The BOBA TEA BAR sign, the sticker mural and the glitch screens are generated textures in the preview. In Roblox they
+  are flat colours plus SurfaceGui text.
+- The mountain-ring background, the drifting petal cloud and the neon pulse animation exist only in the preview. In
+  Roblox the server adds a few petal and mist emitters instead, and the sky is Roblox's default with tinted lighting.
+- The preview always shows every unlockable decoration. In Roblox they appear only while someone present owns them.
+- The preview's sunset haze makes the green lawn look pale grey-green.
 
 ## Original content
 

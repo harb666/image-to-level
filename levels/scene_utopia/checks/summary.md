@@ -23,9 +23,9 @@ Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels
 - Valley: valley scenery (lakes, cliffs, falls, 60 cherry trees, bridges, islands, city, arch, planet)
 
 ## Timing
-- spec -> level.json: 0.3 s
-- build (glb, sky, background, effects, mobile): 8.2 s
-- checks (fast): 90.2 s
+- spec -> level.json: 0.2 s
+- build (glb, sky, background, effects, mobile): 7.7 s
+- checks (fast): 88.5 s
 - previews: 0.6 s
-- export package: 0.5 s
-- total: 99.7 s
+- export package: 0.4 s
+- total: 97.5 s

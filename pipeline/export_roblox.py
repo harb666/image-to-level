@@ -236,6 +236,19 @@ def export(level_dir, out=None):
         for i, (cls, shp, c, R, sz, ex) in enumerate(prims):
             nm = o["name"] if len(prims) == 1 else f"{o['name']}_{i + 1}"; stats["neon"] += mat == "Neon"; stats["transparent"] += tr > 0; stats["no_collide"] += not collide
             folders.setdefault(fold, []).append(part_xml(doc, nm, shp, c, R, sz, col, mat, tr, collide, ex, 4)); nparts += 1
+    nlights = 0; ep = os.path.join(level_dir, "effects.json")  # point lights -> an invisible anchored part + PointLight (no shadows)
+    if os.path.exists(ep) and cfg.get("lights", True):
+        for e in json.load(open(ep)).get("effects", []):
+            if e.get("type") != "point_light": continue
+            q = (e.get("quality") or {}).get("balanced", {}); prm = q.get("params", {})
+            if q.get("enabled") is False: continue
+            for i, em in enumerate(e.get("emitters", [])):
+                light = doc.item("PointLight", [P_str("Name", "Light"), P_bool("Enabled", True), P_bool("Shadows", False), P_c3("Color", prm.get("color", [1, 1, 1])),
+                                                P_float("Brightness", round(1.5 * float(prm.get("energy", 1.0)), 3)), P_float("Range", min(60.0, float(prm.get("range", 12)) / k))], indent=5)
+                folders.setdefault("Lights", []).append(doc.item("Part", [P_bool("Anchored", True), P_cf("CFrame", np.asarray(em["pos"], float) / k, np.eye(3)), P_bool("CanCollide", False),
+                                                                          P_bool("CanTouch", False), P_bool("CastShadow", False), P_str("Name", f"{e['id']}_{i + 1}"), P_float("Transparency", 1.0),
+                                                                          P_tok("shape", 1), P_v3("size", [1, 1, 1])], [light], indent=4)); nparts += 1; nlights += 1
+    stats["lights"] = nlights
     level_items = [doc.item("Folder", [P_str("Name", f)], items, indent=3) for f, items in sorted(folders.items())]
     sp = L["spawn"]; spawn = doc.item("SpawnLocation", [P_bool("Anchored", True), P_cf("CFrame", np.asarray(sp["position"], float) / k + [0, 0.5, 0], np.eye(3)),
                                                         P_c3u8("Color3uint8", _hex(cfg.get("spawn_color", "#FF4FB8"))), P_tok("Material", 288), P_str("Name", "SpawnLocation"),

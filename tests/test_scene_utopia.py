@@ -113,6 +113,16 @@ class RobloxExport(unittest.TestCase):
         self.assertEqual(set(got), set(want))
         for nm, (cls, src) in want.items(): self.assertEqual(got[nm], (cls, src), nm)
 
+    def test_point_lights_and_streaming(self):
+        lights = [it for it in self.tree.iter("Item") if it.get("class") == "PointLight"]
+        self.assertEqual(len(lights), 8); self.assertEqual(self.rep["lights"], 8)  # Cafe 3 + Terrace 2 + Lounge 3 (the spec's point_light effects)
+        for it in lights:
+            P = it.find("Properties"); self.assertEqual(P.find("bool[@name='Shadows']").text, "false")
+            self.assertLessEqual(float(P.find("float[@name='Range']").text), 60.0)  # Roblox's PointLight range cap
+        for p in ("Brightness", "Color", "Enabled", "Shadows", "Range"): self.assertIn(p, _props("PointLight"))
+        ws = [it for it in self.tree.getroot().findall("Item") if it.get("class") == "Workspace"][0]
+        self.assertEqual(ws.find("Properties").find("bool[@name='StreamingEnabled']").text, "false")  # the valley is up to ~2400 studs out (default target radius 1024)
+
     def test_cdata_split_keeps_source(self):
         src = "local t = {a[1]]>0}\nreturn ']]>'"
         el = ET.fromstring(f"<x>{self.X.P_src('Source', src)}</x>"); self.assertEqual(el.find("ProtectedString").text, src)
@@ -121,7 +131,7 @@ class RobloxExport(unittest.TestCase):
         root = self.tree.getroot(); top = [it.get("class") for it in root.findall("Item")]
         for svc in ("Workspace", "Lighting", "ReplicatedStorage", "ServerScriptService", "StarterPlayer"): self.assertIn(svc, top)
         lt = [it for it in root.findall("Item") if it.get("class") == "Lighting"][0]
-        self.assertEqual(lt.find("Properties").find("token[@name='Technology']").text, "3")  # ShadowMap: the mobile-friendly choice
+        self.assertEqual(lt.find("Properties").find("token[@name='Technology']").text, "3")  # ShadowMap (chosen as the lighter mode for phones; not measured)
         self.assertEqual(sum(1 for it in self.tree.iter("Item") if it.get("class") == "SpawnLocation"), 1)
         ssc = [it for it in root.findall("Item") if it.get("class") == "ServerScriptService"][0]
         self.assertIn("Script", [it.get("class") for it in ssc.iter("Item")])
