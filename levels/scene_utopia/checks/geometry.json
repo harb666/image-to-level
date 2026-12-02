@@ -1,0 +1,957 @@
+{
+ "level": "scene_utopia",
+ "counts": {
+  "ERROR": 0,
+  "WARNING": 5,
+  "INTENTIONAL": 48
+ },
+ "relations": {
+  "explicit": 6,
+  "inferred": 0
+ },
+ "repairable": 5,
+ "findings": [
+  {
+   "check": "overlap",
+   "cls": "WARNING",
+   "objects": [
+    "Valley_Cherry_52_Bloom_1",
+    "Valley_Cherry_52_Bloom_3"
+   ],
+   "message": "Valley_Cherry_52_Bloom_1 and Valley_Cherry_52_Bloom_3 share coplanar faces (0.42 m\u00b2, different materials): z-fighting flicker",
+   "pos": [
+    73.97,
+    -40.02,
+    70.42
+   ],
+   "measured": {
+    "area_m2": 0.418
+   },
+   "repair": {
+    "action": "nudge",
+    "obj": "Valley_Cherry_52_Bloom_1",
+    "other": "Valley_Cherry_52_Bloom_3",
+    "distance": 0.01
+   },
+   "ambiguous": false,
+   "id": "overlap:000"
+  },
+  {
+   "check": "overlap",
+   "cls": "WARNING",
+   "objects": [
+    "Valley_Cherry_27_Bloom_1",
+    "Valley_Cherry_27_Bloom_6"
+   ],
+   "message": "Valley_Cherry_27_Bloom_1 and Valley_Cherry_27_Bloom_6 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker",
+   "pos": [
+    79.89,
+    -41.33,
+    49.08
+   ],
+   "measured": {
+    "area_m2": 0.119
+   },
+   "repair": {
+    "action": "nudge",
+    "obj": "Valley_Cherry_27_Bloom_6",
+    "other": "Valley_Cherry_27_Bloom_1",
+    "distance": 0.01
+   },
+   "ambiguous": false,
+   "id": "overlap:001"
+  },
+  {
+   "check": "overlap",
+   "cls": "WARNING",
+   "objects": [
+    "Valley_Cherry_07_Bloom_1",
+    "Valley_Cherry_07_Bloom_2"
+   ],
+   "message": "Valley_Cherry_07_Bloom_1 and Valley_Cherry_07_Bloom_2 share coplanar faces (0.06 m\u00b2, different materials): z-fighting flicker",
+   "pos": [
+    84.99,
+    -41.15,
+    -97.64
+   ],
+   "measured": {
+    "area_m2": 0.063
+   },
+   "repair": {
+    "action": "nudge",
+    "obj": "Valley_Cherry_07_Bloom_1",
+    "other": "Valley_Cherry_07_Bloom_2",
+    "distance": 0.01
+   },
+   "ambiguous": false,
+   "id": "overlap:002"
+  },
+  {
+   "check": "overlap",
+   "cls": "WARNING",
+   "objects": [
+    "Cliffs_Lip_014",
+    "Cliffs_Rock_014"
+   ],
+   "message": "Cliffs_Lip_014 and Cliffs_Rock_014 share coplanar faces (0.08 m\u00b2, different materials): z-fighting flicker",
+   "pos": [
+    48.43,
+    -0.11,
+    -34.34
+   ],
+   "measured": {
+    "area_m2": 0.08
+   },
+   "repair": {
+    "action": "nudge",
+    "obj": "Cliffs_Lip_014",
+    "other": "Cliffs_Rock_014",
+    "distance": 0.01
+   },
+   "ambiguous": false,
+   "id": "overlap:003"
+  },
+  {
+   "check": "overlap",
+   "cls": "WARNING",
+   "objects": [
+    "Mansion_CrossGable",
+    "Mansion_CrossRoof"
+   ],
+   "message": "Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m\u00b2, different materials): z-fighting flicker",
+   "pos": [
+    9.26,
+    8.5,
+    -7.2
+   ],
+   "measured": {
+    "area_m2": 2.551
+   },
+   "repair": {
+    "action": "nudge",
+    "obj": "Mansion_CrossGable",
+    "other": "Mansion_CrossRoof",
+    "distance": 0.01
+   },
+   "ambiguous": false,
+   "id": "overlap:004"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "NPCExit"
+   ],
+   "message": "NPCExit floats (declared intentional)",
+   "pos": [
+    26.0,
+    0.45,
+    -3.6
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:005"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_PodLight_0"
+   ],
+   "message": "Terrace_Dressing_PodLight_0 floats (declared intentional)",
+   "pos": [
+    49.0,
+    4.35,
+    3.0
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:006"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_PodLight_1"
+   ],
+   "message": "Terrace_Dressing_PodLight_1 floats (declared intentional)",
+   "pos": [
+    49.0,
+    4.35,
+    16.0
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:007"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Tree_2_Bloom_1"
+   ],
+   "message": "Terrace_Dressing_Tree_2_Bloom_1 floats (declared intentional)",
+   "pos": [
+    43.14,
+    4.85,
+    9.68
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:008"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_00"
+   ],
+   "message": "Terrace_Dressing_Bulb_00 floats (declared intentional)",
+   "pos": [
+    32.4,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:009"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_01"
+   ],
+   "message": "Terrace_Dressing_Bulb_01 floats (declared intentional)",
+   "pos": [
+    33.2,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:010"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_02"
+   ],
+   "message": "Terrace_Dressing_Bulb_02 floats (declared intentional)",
+   "pos": [
+    34.0,
+    3.46,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:011"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_03"
+   ],
+   "message": "Terrace_Dressing_Bulb_03 floats (declared intentional)",
+   "pos": [
+    34.8,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:012"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_04"
+   ],
+   "message": "Terrace_Dressing_Bulb_04 floats (declared intentional)",
+   "pos": [
+    35.6,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:013"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_10"
+   ],
+   "message": "Terrace_Dressing_Bulb_10 floats (declared intentional)",
+   "pos": [
+    36.4,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:014"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_11"
+   ],
+   "message": "Terrace_Dressing_Bulb_11 floats (declared intentional)",
+   "pos": [
+    37.2,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:015"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_12"
+   ],
+   "message": "Terrace_Dressing_Bulb_12 floats (declared intentional)",
+   "pos": [
+    38.0,
+    3.46,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:016"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_13"
+   ],
+   "message": "Terrace_Dressing_Bulb_13 floats (declared intentional)",
+   "pos": [
+    38.8,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:017"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_14"
+   ],
+   "message": "Terrace_Dressing_Bulb_14 floats (declared intentional)",
+   "pos": [
+    39.6,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:018"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_20"
+   ],
+   "message": "Terrace_Dressing_Bulb_20 floats (declared intentional)",
+   "pos": [
+    40.4,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:019"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_21"
+   ],
+   "message": "Terrace_Dressing_Bulb_21 floats (declared intentional)",
+   "pos": [
+    41.2,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:020"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_22"
+   ],
+   "message": "Terrace_Dressing_Bulb_22 floats (declared intentional)",
+   "pos": [
+    42.0,
+    3.46,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:021"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_23"
+   ],
+   "message": "Terrace_Dressing_Bulb_23 floats (declared intentional)",
+   "pos": [
+    42.8,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:022"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_24"
+   ],
+   "message": "Terrace_Dressing_Bulb_24 floats (declared intentional)",
+   "pos": [
+    43.6,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:023"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_30"
+   ],
+   "message": "Terrace_Dressing_Bulb_30 floats (declared intentional)",
+   "pos": [
+    44.4,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:024"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_31"
+   ],
+   "message": "Terrace_Dressing_Bulb_31 floats (declared intentional)",
+   "pos": [
+    45.2,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:025"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_32"
+   ],
+   "message": "Terrace_Dressing_Bulb_32 floats (declared intentional)",
+   "pos": [
+    46.0,
+    3.46,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:026"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_33"
+   ],
+   "message": "Terrace_Dressing_Bulb_33 floats (declared intentional)",
+   "pos": [
+    46.8,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:027"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_34"
+   ],
+   "message": "Terrace_Dressing_Bulb_34 floats (declared intentional)",
+   "pos": [
+    47.6,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:028"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_40"
+   ],
+   "message": "Terrace_Dressing_Bulb_40 floats (declared intentional)",
+   "pos": [
+    48.4,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:029"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_41"
+   ],
+   "message": "Terrace_Dressing_Bulb_41 floats (declared intentional)",
+   "pos": [
+    49.2,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:030"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_42"
+   ],
+   "message": "Terrace_Dressing_Bulb_42 floats (declared intentional)",
+   "pos": [
+    50.0,
+    3.46,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:031"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_43"
+   ],
+   "message": "Terrace_Dressing_Bulb_43 floats (declared intentional)",
+   "pos": [
+    50.8,
+    3.53,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:032"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Terrace_Dressing_Bulb_44"
+   ],
+   "message": "Terrace_Dressing_Bulb_44 floats (declared intentional)",
+   "pos": [
+    51.6,
+    3.7,
+    21.2
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:033"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Cherry_18_Bloom_5"
+   ],
+   "message": "Valley_Cherry_18_Bloom_5 floats (declared intentional)",
+   "pos": [
+    63.28,
+    -39.83,
+    79.4
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:034"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_03"
+   ],
+   "message": "Valley_Arch_03 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -25.43,
+    84.04
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:035"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_04"
+   ],
+   "message": "Valley_Arch_04 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -17.69,
+    80.77
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:036"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_05"
+   ],
+   "message": "Valley_Arch_05 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -10.52,
+    76.94
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:037"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_06"
+   ],
+   "message": "Valley_Arch_06 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -3.72,
+    72.09
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:038"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_07"
+   ],
+   "message": "Valley_Arch_07 floats (declared intentional)",
+   "pos": [
+    300.0,
+    2.26,
+    66.77
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:039"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_08"
+   ],
+   "message": "Valley_Arch_08 floats (declared intentional)",
+   "pos": [
+    300.0,
+    7.75,
+    60.61
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:040"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_09"
+   ],
+   "message": "Valley_Arch_09 floats (declared intentional)",
+   "pos": [
+    300.0,
+    12.22,
+    54.07
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:041"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_10"
+   ],
+   "message": "Valley_Arch_10 floats (declared intentional)",
+   "pos": [
+    300.0,
+    16.11,
+    46.93
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:042"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_17"
+   ],
+   "message": "Valley_Arch_17 floats (declared intentional)",
+   "pos": [
+    300.0,
+    15.97,
+    -6.99
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:043"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_18"
+   ],
+   "message": "Valley_Arch_18 floats (declared intentional)",
+   "pos": [
+    300.0,
+    12.35,
+    -14.0
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:044"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_19"
+   ],
+   "message": "Valley_Arch_19 floats (declared intentional)",
+   "pos": [
+    300.0,
+    7.63,
+    -20.7
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:045"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_20"
+   ],
+   "message": "Valley_Arch_20 floats (declared intentional)",
+   "pos": [
+    300.0,
+    2.37,
+    -26.66
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:046"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_21"
+   ],
+   "message": "Valley_Arch_21 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -3.82,
+    -32.21
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:047"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_22"
+   ],
+   "message": "Valley_Arch_22 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -10.44,
+    -36.81
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:048"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_23"
+   ],
+   "message": "Valley_Arch_23 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -17.75,
+    -40.9
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:049"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Arch_24"
+   ],
+   "message": "Valley_Arch_24 floats (declared intentional)",
+   "pos": [
+    300.0,
+    -25.37,
+    -43.9
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:050"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Planet"
+   ],
+   "message": "Valley_Planet floats (declared intentional)",
+   "pos": [
+    520.0,
+    230.0,
+    -260.0
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:051"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_PlanetRing"
+   ],
+   "message": "Valley_PlanetRing floats (declared intentional)",
+   "pos": [
+    519.8,
+    228.93,
+    -259.69
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:052"
+  }
+ ],
+ "passed": true
+}

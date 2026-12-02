@@ -708,7 +708,7 @@ def arena(ctx, a, floor_y, pre=""):
                 platform(ctx, dict(id=pre + "Walkway_" + nm, center=[x, z], size=[sw, sd], top=ww["y"], shape="rect", lights=False, cover=0,
                                    style=ww.get("style")), 0.0, (cx, cz))
     if a.get("ceiling") not in (None, False) and W: ceiling(ctx, a, W, pre)  # {} = a roof with defaults
-    if a.get("boundary", "walls" if W else "invisible") == "invisible" or not W:
+    if a.get("boundary") != "none" and (a.get("boundary", "walls" if W else "invisible") == "invisible" or not W):  # (Stage 192: "none" - the level fences its own edges)
         ctx.element = (el + ".boundary", "inferred"); pts = arena_outline(a)
         for i, (p0, p1) in enumerate(zip(pts, pts[1:] + pts[:1])):
             L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]); yaw = yaw_to((p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L) - 90

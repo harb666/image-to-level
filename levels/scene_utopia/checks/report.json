@@ -1,0 +1,255 @@
+{
+ "level": "scene_utopia",
+ "assets_kb": {
+  "level.glb": 8358,
+  "mobile/level_mobile.glb": 2726,
+  "mobile/collision.json": 91,
+  "environment.json": 3,
+  "background.glb": 38,
+  "effects.json": 11
+ },
+ "complexity": {
+  "triangles": 184694,
+  "nodes": 1666,
+  "materials": 58,
+  "heaviest": [
+   [
+    "Valley_Planet",
+    320
+   ],
+   [
+    "Valley_IsleTree_5_Bloom_6",
+    320
+   ],
+   [
+    "Valley_IsleTree_5_Bloom_5",
+    320
+   ],
+   [
+    "Valley_IsleTree_5_Bloom_4",
+    320
+   ],
+   [
+    "Valley_IsleTree_5_Bloom_3",
+    320
+   ]
+  ]
+ },
+ "performance": {
+  "dev": {
+   "glb_kb": 8358,
+   "triangles": 184574,
+   "draw_calls": 1666,
+   "tex_mem_gpu_mb_est": 2.53
+  },
+  "mobile": {
+   "profile": "balanced",
+   "glb_kb": 2726,
+   "triangles": 174204,
+   "draw_calls": 109,
+   "visible_draw_calls_est": 55.9,
+   "visible_draw_calls_max_est": 107,
+   "tex_mem_gpu_mb_est": 2.53,
+   "materials": 57,
+   "nodes": 110,
+   "colliders": {
+    "colliders": 353,
+    "hazards": 0,
+    "glb_kb": 166
+   },
+   "background_kb": 32
+  },
+  "effects": {
+   "max_particles": 140,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "note": "sizes/counts measured from files; visible draw calls and GPU memory are ESTIMATES (no device benchmark)"
+ },
+ "geometry": {
+  "counts": {
+   "ERROR": 0,
+   "WARNING": 5,
+   "INTENTIONAL": 48
+  },
+  "relations": {
+   "explicit": 6,
+   "inferred": 0
+  },
+  "repairable": 5,
+  "passed": true
+ },
+ "navigation": {
+  "standable_area_m2": 147419.1,
+  "reachable_area_m2": 8163.0,
+  "components": 135,
+  "spawns": [
+   {
+    "id": "spawn",
+    "position": [
+     -36,
+     0,
+     22
+    ],
+    "standable": true,
+    "clearance_m": 11.62,
+    "headroom_m": 99.0,
+    "component": 4210
+   }
+  ],
+  "intended_areas": [
+   {
+    "name": "Ground",
+    "standable_m2": 6248.8,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Mansion_Floor",
+    "standable_m2": 905.1,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Boardwalk",
+    "standable_m2": 555.2,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Balcony",
+    "standable_m2": 43.9,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Terrace",
+    "standable_m2": 400.5,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Lookout",
+    "standable_m2": 71.4,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Island",
+    "standable_m2": 165.9,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Lookout_Walk",
+    "standable_m2": 37.1,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   },
+   {
+    "name": "Skybridge",
+    "standable_m2": 37.1,
+    "reachable_fraction": 1.0,
+    "one_way": false
+   }
+  ],
+  "narrow_connectors": [],
+  "passed": true
+ },
+ "traverse": {
+  "connectors": 4,
+  "passed": true,
+  "findings": 0
+ },
+ "issues": [
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Valley_Cherry_52_Bloom_1",
+   "pos": [
+    73.97,
+    -40.02,
+    70.42
+   ],
+   "message": "Valley_Cherry_52_Bloom_1 and Valley_Cherry_52_Bloom_3 share coplanar faces (0.42 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Valley_Cherry_27_Bloom_1",
+   "pos": [
+    79.89,
+    -41.33,
+    49.08
+   ],
+   "message": "Valley_Cherry_27_Bloom_1 and Valley_Cherry_27_Bloom_6 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Valley_Cherry_07_Bloom_1",
+   "pos": [
+    84.99,
+    -41.15,
+    -97.64
+   ],
+   "message": "Valley_Cherry_07_Bloom_1 and Valley_Cherry_07_Bloom_2 share coplanar faces (0.06 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Cliffs_Lip_014",
+   "pos": [
+    48.43,
+    -0.11,
+    -34.34
+   ],
+   "message": "Cliffs_Lip_014 and Cliffs_Rock_014 share coplanar faces (0.08 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Mansion_CrossGable",
+   "pos": [
+    9.26,
+    8.5,
+    -7.2
+   ],
+   "message": "Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "mobile_draw_calls",
+   "severity": "warning",
+   "message": "mobile draw calls 109 (> 80)"
+  },
+  {
+   "kind": "triangle_budget",
+   "severity": "warning",
+   "message": "184694 triangles (> budget 40000)"
+  },
+  {
+   "kind": "dev_size",
+   "severity": "info",
+   "message": "dev GLB 8358 KB (> 6000)"
+  },
+  {
+   "kind": "low_ceiling",
+   "severity": "info",
+   "object": "Boardwalk_Base",
+   "pos": [
+    -20.7,
+    0.29,
+    -12.1
+   ],
+   "message": "3 m\u00b2 reachable floor has < 3.2 m headroom (cramped camera): Boardwalk_Base, Mansion_Floor_Base"
+  }
+ ],
+ "counts": {
+  "error": 0,
+  "warning": 7,
+  "info": 2
+ },
+ "passed": true,
+ "gameplay_config": "PLACEHOLDER values - not Construct Error's real numbers. Replace them with the game's CharacterBody3D / SpringArm3D settings (or copy them into levels/<name>/gameplay.json for one level). Every Stage 7 tool reads this file: navigation check, camera validator, generator, viewer."
+}

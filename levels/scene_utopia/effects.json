@@ -1,0 +1,568 @@
+{
+ "generated_by": "image-to-level Stage 4 (pipeline/effects.py)",
+ "default_quality": "balanced",
+ "fluid_attachments": [],
+ "note": "GLB holds only static appearance. Recreate these at runtime (fx/godot/apply_effects.gd is an untested starter). Costs are estimates: particles alive, emitters, extra draw calls, transparent overdraw area.",
+ "textures": {
+  "puff": "fx/puff.png",
+  "mote": "fx/mote.png",
+  "spark": "fx/spark.png",
+  "bubble": "fx/bubble.png",
+  "cloud": "fx/cloud.png"
+ },
+ "totals": {
+  "performance": {
+   "max_particles": 17,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "balanced": {
+   "max_particles": 140,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "quality": {
+   "max_particles": 224,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  }
+ },
+ "effects": [
+  {
+   "id": "Sky_Drift",
+   "type": "sky_drift",
+   "category": "environment",
+   "glb_contains": "nothing",
+   "godot_runtime": "script: Environment.sky_rotation.y += speed (rad/s) - slow cloud drift",
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Blossom_Petals",
+   "type": "ambient_particles",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, box emitter over the play volume, slow drift (spores/ash/dust)",
+   "area": [
+    -48.0,
+    0.0,
+    -38.0,
+    60.0,
+    18.0,
+    66.0
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "count": 17,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 17,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "count": 140,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 140,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "count": 224,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 224,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "Neon_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "neon_pink",
+   "targets": [
+    "Rail_Island_Top_5",
+    "Rail_Island_Top_4",
+    "Rail_Island_Top_3",
+    "Rail_Island_Top_2",
+    "Rail_Island_Top_1",
+    "Rail_S2_Top_1",
+    "Rail_E2_Top_1",
+    "Rail_E1_Top_1",
+    "Rail_W_Top_1",
+    "Valley_Arch_26",
+    "Valley_Arch_24",
+    "Valley_Arch_22",
+    "Valley_Arch_20",
+    "Valley_Arch_18",
+    "Valley_Arch_16",
+    "Valley_Arch_14",
+    "Valley_Arch_12",
+    "Valley_Arch_10",
+    "Valley_Arch_08",
+    "Valley_Arch_06",
+    "Valley_Arch_04",
+    "Valley_Arch_02",
+    "Valley_Arch_00",
+    "Valley_TowerGlow_17",
+    "Valley_TowerGlow_15",
+    "Valley_TowerGlow_13",
+    "Valley_TowerGlow_11",
+    "Valley_TowerGlow_09",
+    "Valley_TowerGlow_07",
+    "Valley_TowerGlow_05",
+    "Valley_TowerGlow_03",
+    "Valley_TowerGlow_01",
+    "Island_Garden_ArchHeart_Point",
+    "Island_Garden_ArchHeart_LobeR",
+    "Island_Garden_ArchHeart_LobeL",
+    "Island_Garden_SwingRopeR",
+    "Island_Garden_SwingRopeL",
+    "Terrace_Dressing_PostStar_5_10",
+    "Terrace_Dressing_PostStar_5_09",
+    "Terrace_Dressing_PostStar_5_08",
+    "Terrace_Dressing_PostStar_5_07",
+    "Terrace_Dressing_PostStar_5_06",
+    "Terrace_Dressing_PostStar_5_05",
+    "Terrace_Dressing_PostStar_5_04",
+    "Terrace_Dressing_PostStar_5_03",
+    "Terrace_Dressing_PostStar_5_02",
+    "Terrace_Dressing_PostStar_5_01",
+    "Terrace_Dressing_PostStar_3_10",
+    "Terrace_Dressing_PostStar_3_09",
+    "Terrace_Dressing_PostStar_3_08",
+    "Terrace_Dressing_PostStar_3_07",
+    "Terrace_Dressing_PostStar_3_06",
+    "Terrace_Dressing_PostStar_3_05",
+    "Terrace_Dressing_PostStar_3_04",
+    "Terrace_Dressing_PostStar_3_03",
+    "Terrace_Dressing_PostStar_3_02",
+    "Terrace_Dressing_PostStar_3_01",
+    "Terrace_Dressing_PostStar_1_10",
+    "Terrace_Dressing_PostStar_1_09",
+    "Terrace_Dressing_PostStar_1_08",
+    "Terrace_Dressing_PostStar_1_07",
+    "Terrace_Dressing_PostStar_1_06",
+    "Terrace_Dressing_PostStar_1_05",
+    "Terrace_Dressing_PostStar_1_04",
+    "Terrace_Dressing_PostStar_1_03",
+    "Terrace_Dressing_PostStar_1_02",
+    "Terrace_Dressing_PostStar_1_01",
+    "Terrace_Dressing_PodLight_1",
+    "Terrace_Dressing_PodLight_0",
+    "Porch_Stairs_RailR",
+    "Porch_Stairs_RailL",
+    "Queue_Rope_1",
+    "Cafe_Stool_1",
+    "Cafe_Stool_0",
+    "Cafe_Sweet_100_Label",
+    "Cafe_Sweet_50_Label",
+    "Cafe_Sweet_0_Label",
+    "Cafe_Top_Popping_Ball_2",
+    "Cafe_Top_Popping_Ball_1",
+    "Cafe_Top_Popping_Ball_0",
+    "Cafe_CounterTop",
+    "Mansion_Mascot_CheekR",
+    "Mansion_Mascot_CheekL",
+    "Mansion_MuralHeart_Point",
+    "Mansion_MuralHeart_LobeR",
+    "Mansion_MuralHeart_LobeL",
+    "Mansion_SignFrame",
+    "Mansion_SpireStar_10",
+    "Mansion_SpireStar_09",
+    "Mansion_SpireStar_08",
+    "Mansion_SpireStar_07",
+    "Mansion_SpireStar_06",
+    "Mansion_SpireStar_05",
+    "Mansion_SpireStar_04",
+    "Mansion_SpireStar_03",
+    "Mansion_SpireStar_02",
+    "Mansion_SpireStar_01",
+    "Mansion_RoofStar_3_10",
+    "Mansion_RoofStar_3_09",
+    "Mansion_RoofStar_3_08",
+    "Mansion_RoofStar_3_07",
+    "Mansion_RoofStar_3_06",
+    "Mansion_RoofStar_3_05",
+    "Mansion_RoofStar_3_04",
+    "Mansion_RoofStar_3_03",
+    "Mansion_RoofStar_3_02",
+    "Mansion_RoofStar_3_01",
+    "Mansion_RoofStar_1_10",
+    "Mansion_RoofStar_1_09",
+    "Mansion_RoofStar_1_08",
+    "Mansion_RoofStar_1_07",
+    "Mansion_RoofStar_1_06",
+    "Mansion_RoofStar_1_05",
+    "Mansion_RoofStar_1_04",
+    "Mansion_RoofStar_1_03",
+    "Mansion_RoofStar_1_02",
+    "Mansion_RoofStar_1_01",
+    "Mansion_EaveNeon",
+    "Mansion_RakeR",
+    "Mansion_RakeL",
+    "Balcony_Rail_s",
+    "Balcony_Rail_n"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Sign_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "sign_boba",
+   "targets": [
+    "Mansion_Sign"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Cafe_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      9,
+      3.6,
+      -22
+     ]
+    },
+    {
+     "pos": [
+      0,
+      3.6,
+      -18
+     ]
+    },
+    {
+     "pos": [
+      18,
+      3.6,
+      -18
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 1.3,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 1.3,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Terrace_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      42,
+      3.4,
+      10
+     ]
+    },
+    {
+     "pos": [
+      42,
+      3.4,
+      58
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  }
+ ]
+}

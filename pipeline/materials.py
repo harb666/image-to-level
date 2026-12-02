@@ -1453,15 +1453,17 @@ def k_glitch_screen(S, rng, c, m):
 
 def k_neon_text(S, rng, c, m):
     """Stage 191: a neon tube word ("text") in bubble letters - colour glow halo, white-hot core, black backing."""
-    t = str(m.get("text", "RAWR")); img = Image.new("RGB", (S, S), (8, 8, 8)); d = ImageDraw.Draw(img); col = tuple(int(v * 255) for v in c)
+    t = str(m.get("text", "RAWR")); asp = float(m.get("aspect", 1.0)); S0 = S; S = int(S0 / asp) if asp > 1 else S0  # (Stage 192: "aspect" w/h - drawn at the panel's proportions, stretched back to square)
+    img = Image.new("RGB", (S0, S), (8, 8, 8)); d = ImageDraw.Draw(img); col = tuple(int(v * 255) for v in c)
     px = int(S * 0.6); f = _pil_font(px)
-    while d.textlength(t, font=f) > S * 0.9 and px > 8: px -= 4; f = _pil_font(px)
-    tw = d.textlength(t, font=f); bb = d.textbbox((0, 0), t, font=f); th = bb[3] - bb[1]; pos = ((S - tw) / 2, (S - th) / 2 - bb[1])
-    halo = Image.new("RGB", (S, S), (0, 0, 0)); ImageDraw.Draw(halo).text(pos, t, font=f, fill=col, stroke_width=max(3, px // 10), stroke_fill=col)
-    halo = np.asarray(halo.filter(ImageFilter.GaussianBlur(S / 40)), float) / 255.0
+    while d.textlength(t, font=f) > S0 * 0.9 and px > 8: px -= 4; f = _pil_font(px)
+    tw = d.textlength(t, font=f); bb = d.textbbox((0, 0), t, font=f); th = bb[3] - bb[1]; pos = ((S0 - tw) / 2, (S - th) / 2 - bb[1])
+    halo = Image.new("RGB", (S0, S), (0, 0, 0)); ImageDraw.Draw(halo).text(pos, t, font=f, fill=col, stroke_width=max(3, px // 10), stroke_fill=col)
+    halo = np.asarray(halo.filter(ImageFilter.GaussianBlur(S0 / 40)), float) / 255.0
     d.text(pos, t, font=f, fill=(255, 255, 255), stroke_width=max(2, px // 18), stroke_fill=col)
     a = np.clip(np.asarray(img, float) / 255.0 + halo * 1.3, 0, 1)
-    return dict(alb=a, h=np.full((S, S), 0.5), rough=0.3, metal=0.0, emit=np.clip(a.max(-1) * 1.2, 0, 1), nstr=0.0)
+    if S != S0: a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((S0, S0), Image.LANCZOS), float) / 255.0
+    return dict(alb=a, h=np.full((S0, S0), 0.5), rough=0.3, metal=0.0, emit=np.clip(a.max(-1) * 1.2, 0, 1), nstr=0.0)
 
 
 PBR = {k[2:]: f for k, f in globals().items() if k.startswith("k_")}

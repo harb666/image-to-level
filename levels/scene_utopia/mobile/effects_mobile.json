@@ -1,0 +1,450 @@
+{
+ "generated_by": "image-to-level Stage 4 (pipeline/effects.py)",
+ "default_quality": "balanced",
+ "fluid_attachments": [],
+ "note": "Mobile copy of ../effects.json: targets renamed to merged nodes of level_mobile.glb. GLB holds only static appearance. Recreate these at runtime (fx/godot/apply_effects.gd is an untested starter). Costs are estimates: particles alive, emitters, extra draw calls, transparent overdraw area.",
+ "textures": {
+  "puff": "fx/puff.png",
+  "mote": "fx/mote.png",
+  "spark": "fx/spark.png",
+  "bubble": "fx/bubble.png",
+  "cloud": "fx/cloud.png"
+ },
+ "totals": {
+  "performance": {
+   "max_particles": 17,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "balanced": {
+   "max_particles": 140,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "quality": {
+   "max_particles": 224,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  }
+ },
+ "effects": [
+  {
+   "id": "Sky_Drift",
+   "type": "sky_drift",
+   "category": "environment",
+   "glb_contains": "nothing",
+   "godot_runtime": "script: Environment.sky_rotation.y += speed (rad/s) - slow cloud drift",
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed_deg_s": 0.25
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Blossom_Petals",
+   "type": "ambient_particles",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, box emitter over the play volume, slow drift (spores/ash/dust)",
+   "area": [
+    -48.0,
+    0.0,
+    -38.0,
+    60.0,
+    18.0,
+    66.0
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "count": 17,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 17,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "count": 140,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 140,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "count": 224,
+      "lifetime": 8.0,
+      "speed": [
+       0.2,
+       0.5
+      ],
+      "gravity": 0.15,
+      "size": [
+       0.12,
+       0.22
+      ],
+      "alpha": 0.85,
+      "color": [
+       1.0,
+       0.7,
+       0.88
+      ],
+      "texture": "mote",
+      "blend": "alpha",
+      "spread": 180
+     },
+     "cost_estimate": {
+      "max_particles": 224,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "Neon_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "neon_pink",
+   "targets": [
+    "M_neon_pink_0_1",
+    "M_neon_pink_0_2",
+    "M_neon_pink_2_1",
+    "M_neon_pink_2_2"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 0.6,
+      "amount": 0.25,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Sign_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "sign_boba",
+   "targets": [
+    "M_sign_boba_0_1"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 1.2,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Cafe_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      9,
+      3.6,
+      -22
+     ]
+    },
+    {
+     "pos": [
+      0,
+      3.6,
+      -18
+     ]
+    },
+    {
+     "pos": [
+      18,
+      3.6,
+      -18
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 1.3,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.45,
+       0.8
+      ],
+      "energy": 1.3,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Terrace_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      42,
+      3.4,
+      10
+     ]
+    },
+    {
+     "pos": [
+      42,
+      3.4,
+      58
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.4,
+       0.9,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  }
+ ]
+}

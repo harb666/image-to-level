@@ -1,0 +1,76 @@
+{
+ "format": "image-to-level package v1",
+ "variant": "full",
+ "level": "scene_utopia",
+ "title": "scene_spec.json - Scene Utopia (Roblox world - Boba Tea Rush)",
+ "generated": "2026-12-02 06:26:12",
+ "godot_root": "res://levels/scene_utopia/",
+ "use_in_game": "mobile/level_mobile.glb (+ mobile/background_mobile.glb, mobile/collision.glb)",
+ "profile": "balanced",
+ "spawns": [
+  {
+   "id": "spawn",
+   "position": [
+    -36,
+    0,
+    22
+   ],
+   "yaw_deg": 45
+  }
+ ],
+ "hazards": [],
+ "generator": {
+  "tool": "pipeline/spec_to_level.py",
+  "spec_sha": "d7c259adb0db9585",
+  "theme": "scifi",
+  "detail": "high",
+  "mode": "structured"
+ },
+ "metrics": {
+  "dev": {
+   "glb_kb": 8358,
+   "triangles": 184574,
+   "draw_calls": 1666,
+   "tex_mem_gpu_mb_est": 2.53
+  },
+  "mobile": {
+   "profile": "balanced",
+   "glb_kb": 2726,
+   "triangles": 174204,
+   "draw_calls": 109,
+   "visible_draw_calls_est": 55.9,
+   "visible_draw_calls_max_est": 107,
+   "tex_mem_gpu_mb_est": 2.53,
+   "materials": 57,
+   "nodes": 110,
+   "colliders": {
+    "colliders": 353,
+    "hazards": 0,
+    "glb_kb": 166
+   },
+   "background_kb": 32
+  },
+  "effects": {
+   "max_particles": 140,
+   "emitters": 1,
+   "extra_draw_calls": 1,
+   "transparent_area_m2": 0
+  },
+  "note": "sizes/counts measured from files; visible draw calls and GPU memory are ESTIMATES (no device benchmark)"
+ },
+ "validation": {
+  "passed": true,
+  "counts": {
+   "error": 0,
+   "warning": 7,
+   "info": 2
+  }
+ },
+ "gameplay_config_status": "PLACEHOLDER values - not Construct Error's real numbers. Replace them with the game's CharacterBody3D / SpringArm3D settings (or copy them into levels/<name>/gameplay.json for one level). Every Stage 7 tool reads this file: navigation check, camera validator, generator, viewer.",
+ "notes": [
+  "GLB carries static geometry/materials only; effects, environment and hazards are recreated in Godot from the JSON/tres + scripts.",
+  "Scripts and .tres are UNTESTED in Godot from this environment.",
+  "Performance numbers are estimates, not device benchmarks."
+ ],
+ "files": 38
+}

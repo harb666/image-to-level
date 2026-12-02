@@ -1,0 +1,406 @@
+"""Stage 192: Scene Utopia (a Roblox world) - a scene-kid cliffside mansion with the Boba Tea Bar, its queue, a terrace
+over a fantasy valley. Built ONLY from Roblox-friendly primitives (box / cylinder / dome / ball / panel / roof / spire)
+in flat colours, so the browser preview and the exported Roblox place (pipeline/export_roblox.py) look alike.
+
+Parts the Roblox scripts drive are named: Station_<id> (Boba Tea Rush stations, ids from BobaRush/Recipes.luau),
+ServePoint, Station_Bin, QueueSpot_NN, NPCSpawn, NPCExit, OrderBoard_N, Unlock_<id> (decorations shown when owned).
+"""
+import math
+import numpy as np
+from modules import structure
+from architecture import local
+import architecture as A
+
+ST = dict(mobile={"static": True})
+VS = dict(collision=False, outline=False, mobile={"static": True})
+FL = dict(VS, intentional=["floating"])  # hanging / mounted decor and the sky props (declared, not supported)
+
+
+def _P(x, y, z, yaw):
+    return lambda lx, ly, lz: (lambda q: [x + q[0], y + ly, z + q[1]])(local(lx, lz, yaw))
+
+
+def _star(ctx, nm, c, r, yaw, mat, th=0.12, tilt=0.0):
+    """A neon star outline (10 bars) standing in the plane facing local +z (or tilted back by tilt deg)."""
+    pts = [((1.0 if k % 2 == 0 else 0.42) * r * math.sin(k * math.pi / 5), (1.0 if k % 2 == 0 else 0.42) * r * math.cos(k * math.pi / 5)) for k in range(10)]
+    for k in range(10):
+        (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % 10]; L = math.hypot(x1 - x0, y1 - y0); a = math.degrees(math.atan2(y1 - y0, x1 - x0))
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2; q = local(mx, 0, yaw)
+        ctx.add(f"{nm}_{k + 1:02d}", "box", [c[0] + q[0], c[1] + my - th / 2, c[2] + q[1]], [L + th, th, th], mat, rot=[tilt, yaw, a], **FL)
+
+
+def _heart(ctx, nm, c, r, yaw, mat, **kw):
+    """A chunky heart from primitives: two balls and a square turned 45 deg."""
+    P = _P(c[0], c[1], c[2], yaw); kv = dict(FL, **kw)
+    for sd in (-1, 1): ctx.add(f"{nm}_Lobe{'LR'[sd > 0]}", "ball", P(sd * r * 0.5, r * 0.55, 0), [r * 1.15, r * 1.15, r * 0.7], mat, rot=[0, yaw, 0], **kv)
+    ctx.add(nm + "_Point", "box", P(0, -r * 0.35, 0), [r * 1.22, r * 1.22, r * 0.62], mat, rot=[0, yaw, 45], **kv)
+
+
+def _cherry(ctx, nm, x, y, z, s, rg, deep=False):
+    """A cherry blossom tree: a leaning trunk, two branches, 4-6 blossom balls."""
+    ctx.add(nm + "_Trunk", "cylinder", [x, y, z], [0.5 * s, 3.2 * s, 0.5 * s], "bark", sections=6, rot=[rg.uniform(-6, 6), 0, rg.uniform(-6, 6)], **ST)
+    for k in range(int(rg.integers(4, 7))):
+        a = rg.uniform(0, 2 * math.pi); rr = rg.uniform(0.6, 1.6) * s; hy = y + rg.uniform(2.8, 4.2) * s; d = rg.uniform(1.6, 2.6) * s
+        ctx.add(f"{nm}_Bloom_{k + 1}", "ball", [x + rr * math.cos(a), hy - d / 2, z + rr * math.sin(a)], [d, d * 0.85, d], "blossom_deep" if (deep or k % 3 == 0) else "blossom", **FL)
+
+
+# ------------------------------------------------------------------ cliffs + edges
+@structure("cliff_plateau", pad=False)
+def cliff_plateau(ctx, s, x, y, z, yaw):
+    """Rock cliffs dropping from the plateau ("rect" [x0, z0, x1, z1], top y 0) to "base" (the valley floor), jagged
+    blocks with mossy lips; "skip" [[x0, z0, x1, z1], ...] leaves gaps (where a terrace juts out)."""
+    n = s["id"]; x0, z0, x1, z1 = s["rect"]; base = float(s.get("base", -48.0)); rg = np.random.default_rng(int(s.get("seed", 3))); k = 0
+    for (ax, az, bx, bz, nx, nz) in ((x0, z0, x1, z0, 0, -1), (x1, z0, x1, z1, 1, 0), (x1, z1, x0, z1, 0, 1), (x0, z1, x0, z0, -1, 0)):
+        L = math.hypot(bx - ax, bz - az); m = max(1, int(L / 7.0))
+        for i in range(m):
+            t = (i + 0.5) / m; px, pz = ax + (bx - ax) * t, az + (bz - az) * t; w = L / m + 1.5; dep = rg.uniform(5.0, 9.0)
+            yaw_ = math.degrees(math.atan2(nx, nz)); k += 1
+            ctx.add(f"{n}_Rock_{k:03d}", "box", [px + nx * (dep / 2 - 1.0), base, pz + nz * (dep / 2 - 1.0)], [w, -base - rg.uniform(0.0, 0.6), dep], "rock",
+                    rot=[0, yaw_, rg.uniform(-2.5, 2.5)], **ST)
+            if rg.random() < 0.65:  # a jutting ledge partway down
+                ly = base + rg.uniform(0.25, 0.8) * -base
+                ctx.add(f"{n}_Ledge_{k:03d}", "box", [px + nx * (dep - 0.5), ly, pz + nz * (dep - 0.5)], [w * rg.uniform(0.4, 0.8), rg.uniform(2, 5), rg.uniform(2, 4)], "rock_dark", rot=[0, yaw_ + rg.uniform(-10, 10), 0], **ST)
+                ctx.add(f"{n}_Moss_{k:03d}", "box", [px + nx * (dep - 0.5), ly + 4.9, pz + nz * (dep - 0.5)], [w * 0.5, 0.3, 2.0], "moss", rot=[0, yaw_, 0], **VS)
+            ctx.add(f"{n}_Lip_{k:03d}", "box", [px + nx * 0.4, -0.35, pz + nz * 0.4], [w, 0.5, 1.6], "moss", rot=[0, yaw_, 0], **VS)
+
+
+@structure("edge_rail", pad=False)
+def edge_rail(ctx, s, x, y, z, yaw):
+    """A scene railing along "points" [[x, z], ...] at height "y": black posts, a neon top rail, kandi-pink mid rail and
+    an invisible collider wall 3 m high so nobody walks off the cliff."""
+    n = s["id"]; Y = float(s.get("y", 0.0)); pts = s["points"]; mat = s.get("neon", "neon_pink")
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); yw = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])); mx, mz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+        ctx.add(f"{n}_Top_{i + 1}", "box", [mx, Y + 1.05, mz], [0.12, 0.1, L], mat, rot=[0, yw, 0], **VS)
+        ctx.add(f"{n}_Mid_{i + 1}", "box", [mx, Y + 0.55, mz], [0.08, 0.08, L], "timber", rot=[0, yw, 0], **VS)
+        ctx.add(f"{n}_Wall_{i + 1}", "boundary", [mx, Y, mz], [L, 3.0, 0.3], rot=[0, yw - 90, 0])
+        for j in range(0 if i == 0 else 1, int(L / 2.4) + 1):  # (a shared corner gets one post)
+            t = j / max(1, int(L / 2.4)); ctx.add(f"{n}_Post_{i + 1}_{j + 1}", "box", [a[0] + (b[0] - a[0]) * t, Y, a[1] + (b[1] - a[1]) * t], [0.16, 1.15, 0.16], "timber", **VS)
+
+
+# ------------------------------------------------------------------ the mansion
+@structure("scene_mansion", pad=False)
+def scene_mansion(ctx, s, x, y, z, yaw):
+    """The scene mansion, front (+z) on the boardwalk: two storeys of black timber framing with pink plaster and
+    checkered panels, a café hall (east, open service window), a lounge + bedroom wing (west) under steep slate gables
+    with neon rake trim and neon star outlines, a tower with a stepped spire, glowing windows, wisteria, the BOBA TEA BAR
+    sign with a 3D cup, the Boba Bat mascot and a graffiti mural. "length" (x), "depth" (z), floor "y"."""
+    n = s["id"]; W, D = float(s.get("length", 60)), float(s.get("depth", 20)); H1, H2 = 4.2, 4.2; P = _P(x, y, z, yaw)
+    cafe_x0 = float(s.get("cafe_x0", 0.0))  # local x where the cafe starts (east part)
+    t = 0.35  # wall thickness
+    # back + end walls (full height), the floor-2 slab, front walls
+    ctx.add(n + "_Back", "box", P(0, 0, -D / 2 + t / 2), [W, H1 + H2, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+    for sd in (-1, 1): ctx.add(f"{n}_End{'WE'[sd > 0]}", "box", P(sd * (W / 2 - t / 2), 0, 0), [t, H1 + H2, D], "plaster_violet", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_Floor2", "box", P(-W / 4 + cafe_x0 / 2 + t / 4, H1, 0), [W / 2 + cafe_x0 - t / 2, 0.3, D - 2 * t], "boards", rot=[0, yaw, 0], **ST)  # upstairs over the lounge wing
+    ctx.add(n + "_CafeCeiling", "box", P((cafe_x0 + W / 2) / 2 - t / 4, H1 + 0.2, 0), [W / 2 - cafe_x0 - t / 2, 0.3, D - 2 * t], "ceiling_dark", rot=[0, yaw, 0], **ST)
+    # front: lounge wing wall with a door, the cafe front = counter + service window
+    fz = D / 2 - t / 2
+    dw = 3.0; lw0, lw1 = -W / 2, cafe_x0
+    for a_, b_ in ((lw0 + t, -W / 4 - dw / 2), (-W / 4 + dw / 2, lw1 - 2.6)):  # leave a lounge door and a staff door into the cafe
+        ctx.add(f"{n}_Front_{a_:.0f}", "box", P((a_ + b_) / 2, 0, fz), [b_ - a_, H1, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_LoungeLintel", "box", P(-W / 4, 3.0, fz), [dw, H1 - 3.0, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_StaffLintel", "box", P(lw1 - 1.3, 3.0, fz), [2.6, H1 - 3.0, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_CafeHeader", "box", P((cafe_x0 + W / 2) / 2, 3.1, fz), [W / 2 - cafe_x0, H1 - 3.1, t], "plaster_violet", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_UpperFront", "box", P(0, H1, fz), [W - 2 * t + 0.02, H2, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+    # timber framing: posts, rails, Tudor braces on the upper storey
+    for i in range(int(W / 5) + 1):
+        lx = -W / 2 + i * W / int(W / 5)
+        ctx.add(f"{n}_Post_{i:02d}", "box", P(lx, 0, fz + 0.2), [0.35, H1 + H2, 0.18], "timber", rot=[0, yaw, 0], **VS)
+        if i < int(W / 5) and i % 2 == 0:
+            for sg in (-1, 1): ctx.add(f"{n}_Brace_{i:02d}{'ab'[sg > 0]}", "box", P(lx + W / int(W / 5) / 2, H1 + 0.6, fz + 0.2), [0.22, 4.0, 0.12], "timber", rot=[0, yaw, sg * 40], **VS)
+    for k_, hy in enumerate((0.0, H1 - 0.2, H1 + H2 - 0.3)):
+        ctx.add(f"{n}_Rail_{k_}", "box", P(0, hy, fz + 0.2), [W + 0.4, 0.3, 0.2], "timber", rot=[0, yaw, 0], **VS)
+    # checkered bands on the upper front: pink / black tiles
+    cs = 0.9; nx_ = int(12 / cs)
+    for band, bx in enumerate((-W / 2 + 7.5, cafe_x0 + 8.0)):
+        for i in range(nx_):
+            for j in range(3):
+                if (i + j) % 2 == 0: ctx.add(f"{n}_Check_{band}_{i:02d}{j}", "box", P(bx - nx_ * cs / 2 + (i + 0.5) * cs, H1 + 2.8 + j * cs, fz + 0.21), [cs, cs, 0.06], "check_black", rot=[0, yaw, 0], **VS)
+    # windows (glowing), upper floor
+    for i in range(6):
+        lx = -W / 2 + 5 + i * (W - 10) / 5
+        if abs(lx - (cafe_x0 + 8.0)) < 6.5 or abs(lx - (-W / 2 + 7.5)) < 6.5: continue
+        ctx.add(f"{n}_Win_{i}", "panel", P(lx, H1 + 1.0, fz + 0.2), [2.2, 2.4, 0], "window_glow", rot=[0, yaw, 0], **VS)
+        ctx.add(f"{n}_WinBar_{i}", "box", P(lx, H1 + 1.0, fz + 0.24), [0.12, 2.4, 0.06], "timber", rot=[0, yaw, 0], **VS)
+    # roofs: a long gable + a cross gable over the cafe, neon rakes, stars on the gables
+    ctx.add(n + "_Roof", "roof", P(0, H1 + H2, 0), [W + 1.2, 7.0, D + 1.6], "roof_slate", rot=[0, yaw, 0], **ST)
+    gx = (cafe_x0 + W / 2) / 2
+    ctx.add(n + "_CrossRoof", "roof", P(gx, H1 + H2 - 0.6, D / 2 - 1.0), [9.0, 7.5, 12.0], "roof_slate", rot=[0, yaw, 0], **ST)  # ridge front-to-back: its gable faces the boardwalk
+    ctx.add(n + "_CrossGable", "box", P(gx, H1 + H2 - 0.6, D / 2 + 4.8), [8.6, 0.6, 0.3], "plaster_violet", rot=[0, yaw, 0], **VS)
+    for sd in (-1, 1):  # neon rake on the cross gable's two slopes
+        ang = math.degrees(math.atan2(7.5, 4.5)); ctx.add(f"{n}_Rake{'LR'[sd > 0]}", "box", P(gx + sd * 2.25, H1 + H2 - 0.6 + 3.75 - 0.07, D / 2 + 5.1), [math.hypot(4.5, 7.5), 0.14, 0.14], "neon_pink", rot=[0, yaw, -sd * ang], **VS)
+    _star(ctx, n + "_GableStar", P(gx, H1 + H2 + 2.0, D / 2 + 5.2), 1.5, yaw, "neon_cyan")
+    ctx.add(n + "_EaveNeon", "box", P(0, H1 + H2 - 0.1, D / 2 + 0.85), [W + 1.0, 0.12, 0.12], "neon_pink", rot=[0, yaw, 0], **VS)
+    for i, lx in enumerate((-W / 2 + 4, -W / 2 + 14, 8.0, W / 2 - 5)):
+        _star(ctx, f"{n}_RoofStar_{i}", P(lx, H1 + H2 + 8.6, 0.0), 1.2 + 0.25 * (i % 2), yaw, ["neon_white", "neon_pink", "neon_cyan", "neon_pink"][i])  # standing on the ridge
+    # tower (west) with a stepped spire and a star
+    tx_ = -W / 2 + 4.0
+    ctx.add(n + "_Tower", "box", P(tx_, H1 + H2 - 0.2, -D / 2 + 4.5), [6.0, 6.2, 6.0], "plaster_violet", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_TowerWin", "panel", P(tx_, H1 + H2 + 2.0, -D / 2 + 7.55), [2.4, 2.6, 0], "window_glow", rot=[0, yaw, 0], **VS)
+    ctx.add(n + "_Spire", "spire", P(tx_, H1 + H2 + 6.0, -D / 2 + 4.5), [7.2, 9.0, 7.2], "roof_slate", rot=[0, yaw, 0], **ST)
+    _star(ctx, n + "_SpireStar", P(tx_, H1 + H2 + 16.2, -D / 2 + 4.5), 1.4, yaw, "neon_pink")
+    # wisteria along the eave (purple drops)
+    rg = np.random.default_rng(4)
+    for i in range(18):
+        lx = -W / 2 + 2 + i * (W - 4) / 17; L_ = rg.uniform(0.9, 2.2)
+        ctx.add(f"{n}_Wisteria_{i:02d}", "cylinder", P(lx, H1 + H2 + 0.05 - L_, D / 2 + 0.7), [0.55, L_, 0.55], "wisteria" if i % 3 else "wisteria_glow", sections=6, **FL)  # hangs from the eave
+    # the BOBA TEA BAR sign + a 3D boba cup
+    sx_ = cafe_x0 + 9.0
+    ctx.add(n + "_SignBack", "box", P(sx_, 5.0, fz + 0.55), [10.5, 3.0, 0.3], "check_black", rot=[0, yaw, 0], **VS)
+    ctx.add(n + "_SignFrame", "box", P(sx_, 4.85, fz + 0.52), [10.9, 3.3, 0.2], "neon_pink", rot=[0, yaw, 0], **VS)
+    ctx.add(n + "_Sign", "panel", P(sx_, 5.1, fz + 0.72), [10.0, 2.8, 0], "sign_boba", rot=[0, yaw, 0], uv_region="boba",
+            roblox_text={"text": "BOBA TEA BAR", "color": "#FF4FD8", "font": "FredokaOne", "stroke": 0.0, "brightness": 3}, **VS)
+    cx_ = sx_ + 7.2
+    ctx.add(n + "_CupBody", "cylinder", P(cx_, 4.6, fz + 1.0), [1.7, 2.6, 1.7], "cup_glass", sections=12, **VS)
+    ctx.add(n + "_CupTea", "cylinder", P(cx_, 4.7, fz + 1.0), [1.5, 1.9, 1.5], "tea_pink", sections=12, **VS)
+    ctx.add(n + "_CupLid", "dome", P(cx_, 7.2, fz + 1.0), [1.75, 0.5, 1.75], "neon_white", sections=12, **VS)
+    ctx.add(n + "_Straw", "cylinder", P(cx_ + 0.3, 7.3, fz + 1.0), [0.22, 1.6, 0.22], "neon_cyan", rot=[0, 0, -12], sections=6, **VS)
+    for k_ in range(6): ctx.add(f"{n}_Pearl_{k_}", "ball", P(cx_ - 0.45 + (k_ % 3) * 0.45, 4.75 + (k_ // 3) * 0.4, fz + 1.75), [0.38, 0.38, 0.38], "pearl", **VS)
+    # graffiti mural (an original design) on the lounge front
+    mx_ = -W / 2 + 7.5
+    ctx.add(n + "_Mural", "panel", P(mx_, 0.6, fz + 0.21), [8.0, 3.2, 0], "mural", rot=[0, yaw, 0], uv_region="mural",
+            roblox_text={"text": "XOXO  ✦  STAY SCENE", "color": "#00F5FF", "font": "PermanentMarker", "stroke": 0.0, "brightness": 2}, **VS)
+    _heart(ctx, n + "_MuralHeart", P(mx_ + 4.6, 2.2, fz + 0.5), 0.9, yaw, "neon_pink")
+    _boba_bat(ctx, n + "_Mascot", P(gx + 4.5, H1 + H2 + 0.2, D / 2 + 1.2), 1.0, yaw)
+
+
+def _boba_bat(ctx, nm, c, s, yaw):
+    """The Boba Bat (an original mascot): a round black bat with big eyes, pink cheeks, felt wings and a boba cup."""
+    P = _P(c[0], c[1], c[2], yaw)
+    ctx.add(nm + "_Body", "ball", P(0, 0, 0), [1.8 * s, 1.7 * s, 1.6 * s], "bat_black", **VS)
+    for sd in (-1, 1):
+        ctx.add(f"{nm}_Ear{'LR'[sd > 0]}", "box", P(sd * 0.45 * s, 1.35 * s, 0), [0.35 * s, 0.6 * s, 0.25 * s], "bat_black", rot=[0, yaw, sd * 18], **VS)
+        ctx.add(f"{nm}_Wing{'LR'[sd > 0]}", "box", P(sd * 1.35 * s, 0.6 * s, -0.1 * s), [1.4 * s, 0.9 * s, 0.12 * s], "bat_wing", rot=[0, yaw, -sd * 25], **VS)
+        ctx.add(f"{nm}_Eye{'LR'[sd > 0]}", "ball", P(sd * 0.38 * s, 0.95 * s, 0.72 * s), [0.5 * s, 0.6 * s, 0.25 * s], "neon_white", **VS)
+        ctx.add(f"{nm}_Pupil{'LR'[sd > 0]}", "ball", P(sd * 0.38 * s, 1.0 * s, 0.85 * s), [0.22 * s, 0.3 * s, 0.1 * s], "bat_black", **VS)
+        ctx.add(f"{nm}_Cheek{'LR'[sd > 0]}", "ball", P(sd * 0.62 * s, 0.7 * s, 0.68 * s), [0.25 * s, 0.15 * s, 0.1 * s], "neon_pink", **VS)
+    ctx.add(nm + "_Cup", "cylinder", P(0, 0.1 * s, 0.95 * s), [0.5 * s, 0.75 * s, 0.5 * s], "tea_pink", sections=8, **VS)
+    ctx.add(nm + "_CupStraw", "cylinder", P(0.06 * s, 0.8 * s, 0.95 * s), [0.08 * s, 0.4 * s, 0.08 * s], "neon_cyan", sections=6, **VS)
+
+
+# ------------------------------------------------------------------ the Boba Tea Bar (gameplay stations)
+@structure("boba_cafe", pad=False)
+def boba_cafe(ctx, s, x, y, z, yaw):
+    """The Boba Tea Rush cafe inside the mansion's east wing (local +z = the front / service window): checker floor
+    tiles, the service counter with the ServePoint, back bar with every station (named Station_<id>), order boards,
+    seating. "area" [w, d]."""
+    n = s["id"]; W, D = s.get("area", [28.0, 18.0])[:2]; P = _P(x, y, z, yaw); fz = D / 2 - 0.6
+    tile = 2.0
+    for i in range(int(W / tile)):  # checker floor (real tiles, so Roblox gets it too)
+        for j in range(int(D / tile)):
+            ctx.add(f"{n}_Tile_{i:02d}{j:02d}", "box", P(-W / 2 + (i + 0.5) * tile, 0, -D / 2 + (j + 0.5) * tile), [tile, 0.04, tile],
+                    "check_pink" if (i + j) % 2 else "check_black", rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True})
+    # service counter along the front window (players work behind it, customers queue outside)
+    ctx.add(n + "_Counter", "box", P(2.0, 0, fz), [W - 8.0, 1.1, 1.0], "counter", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_CounterTop", "box", P(2.0, 1.1, fz), [W - 7.6, 0.1, 1.2], "neon_pink", rot=[0, yaw, 0], **VS)
+    ctx.add("ServePoint", "box", P(6.0, 1.2, fz), [2.0, 0.08, 1.0], "neon_cyan", rot=[0, yaw, 0], roblox_text={"text": "SERVE", "color": "#00F5FF", "font": "FredokaOne"}, **VS)
+    # back bar: stations along the back wall (left to right in build order)
+    st_ids = (["Cup"] + [f"Tea_{t}" for t in ("Strawberry", "Taro", "Matcha", "Mango", "BrownSugar")] + ["Milk_Whole", "Milk_Oat"]
+              + [f"Top_{t}" for t in ("Pearls", "Popping", "Lychee", "Rainbow", "Whipped", "Stars")] + ["Ice_None", "Ice_Less", "Ice_Regular", "Sweet_0", "Sweet_50", "Sweet_100", "Sealer"])
+    cols = {"Tea_Strawberry": "tea_pink", "Tea_Taro": "tea_taro", "Tea_Matcha": "tea_matcha", "Tea_Mango": "tea_mango", "Tea_BrownSugar": "tea_brown",
+            "Top_Pearls": "pearl", "Top_Popping": "neon_pink", "Top_Lychee": "lychee", "Top_Rainbow": "neon_cyan", "Top_Whipped": "neon_white", "Top_Stars": "neon_yellow"}
+    bz = -D / 2 + 1.2; span = W - 2.0; step = span / len(st_ids)
+    ctx.add(n + "_BackBar", "box", P(0, 0, bz), [W - 1.0, 1.0, 1.4], "counter", rot=[0, yaw, 0], **ST)
+    for i, sid in enumerate(st_ids):
+        lx = -span / 2 + (i + 0.5) * step; kind = sid.split("_")[0]
+        if kind == "Tea":  # a glass dispenser full of tea
+            ctx.add(f"Station_{sid}", "cylinder", P(lx, 1.0, bz), [step * 0.75, 1.4, step * 0.75], "cup_glass", sections=10, **ST)
+            ctx.add(f"{n}_{sid}_Tea", "cylinder", P(lx, 1.05, bz), [step * 0.62, 1.0, step * 0.62], cols[sid], sections=10, **VS)
+            ctx.add(f"{n}_{sid}_Cap", "cylinder", P(lx, 2.4, bz), [step * 0.8, 0.2, step * 0.8], "chrome", sections=10, **VS)
+        elif kind == "Top":  # a bin of coloured toppings
+            ctx.add(f"Station_{sid}", "box", P(lx, 1.0, bz + 0.2), [step * 0.85, 0.45, 0.9], "bin_white", rot=[0, yaw, 0], **ST)
+            for k_ in range(3): ctx.add(f"{n}_{sid}_Ball_{k_}", "ball", P(lx - step * 0.2 + k_ * step * 0.2, 1.45, bz + 0.2), [step * 0.22, step * 0.18, step * 0.22], cols[sid], **VS)
+        elif kind == "Milk":
+            ctx.add(f"Station_{sid}", "cylinder", P(lx, 1.0, bz), [step * 0.6, 1.1, step * 0.6], "neon_white" if sid == "Milk_Whole" else "oat", sections=8, **ST)
+        elif kind in ("Ice", "Sweet"):
+            ctx.add(f"Station_{sid}", "box", P(lx, 1.0, bz), [step * 0.8, 0.6, 0.8], "ice_blue" if kind == "Ice" else "syrup", rot=[0, yaw, 0], **ST)
+            ctx.add(f"{n}_{sid}_Label", "panel", P(lx, 1.12, bz + 0.43), [step * 0.7, 0.35, 0], "neon_cyan" if kind == "Ice" else "neon_pink", rot=[0, yaw, 0],
+                    roblox_text={"text": sid.split("_")[1].replace("None", "No").replace("Regular", "Reg") + ("%" if kind == "Sweet" else ""), "color": "#FFFFFF", "font": "FredokaOne"}, **VS)
+        elif sid == "Cup":
+            ctx.add("Station_Cup", "cylinder", P(lx, 1.0, bz), [step * 0.6, 1.3, step * 0.6], "cup_glass", sections=8, **ST)
+        else:  # Sealer
+            ctx.add("Station_Sealer", "box", P(lx, 1.0, bz), [step * 0.9, 1.3, 1.0], "chrome", rot=[0, yaw, 0], **ST)
+            ctx.add(f"{n}_SealerLight", "box", P(lx, 2.3, bz), [step * 0.9, 0.12, 1.0], "neon_cyan", rot=[0, yaw, 0], **VS)
+    ctx.add("Station_Bin", "cylinder", P(W / 2 - 2.0, 0, fz - 2.0), [0.9, 1.0, 0.9], "bat_black", sections=8, **ST)
+    for k_ in range(3):  # order boards over the back bar
+        ctx.add(f"OrderBoard_{k_ + 1}", "panel", P(-W / 3 + k_ * W / 3, 2.6, -D / 2 + 0.155), [6.0, 1.4, 0], "screen_glow", rot=[0, yaw, 0],
+                roblox_text={"text": "BOBA TEA RUSH", "color": "#FFFFFF", "font": "FredokaOne"}, **VS)
+    for k_, (tx_, tz_) in enumerate(((-W / 2 + 3.0, 1.0), (-W / 2 + 3.0, -2.5))):  # a couple of stools for breaks
+        ctx.add(f"{n}_Stool_{k_}", "cylinder", P(tx_, 0, tz_), [0.8, 0.75, 0.8], "neon_pink", sections=8, **ST)
+
+
+@structure("queue_lane", pad=False)
+def queue_lane(ctx, s, x, y, z, yaw):
+    """The customer queue on the boardwalk: chrome stanchions with neon rope in a switchback (local x along the
+    boardwalk, rows towards +z), QueueSpot_NN markers (invisible, the NPCs stand on them, spot 1 at the window),
+    NPCSpawn and NPCExit."""
+    n = s["id"]; rows, L, gap = int(s.get("rows", 3)), float(s.get("length", 16.0)), float(s.get("gap", 1.8)); P = _P(x, y, z, yaw)
+    for r in range(rows + 1):
+        zz = r * gap
+        for j in range(int(L / 2.0) + 1):
+            ctx.add(f"{n}_Post_{r}{j:02d}", "cylinder", P(-L / 2 + j * 2.0, 0, zz), [0.18, 1.0, 0.18], "chrome", sections=6, **VS)
+            ctx.add(f"{n}_Base_{r}{j:02d}", "cylinder", P(-L / 2 + j * 2.0, 0, zz), [0.5, 0.06, 0.5], "chrome", sections=8, **VS)
+        lo, hi = (-L / 2 + (2.4 if r % 2 else 0)), (L / 2 - (0 if r % 2 else 2.4))
+        if 0 < r < rows: ctx.add(f"{n}_Rope_{r}", "box", P((lo + hi) / 2, 0.9, zz), [hi - lo, 0.07, 0.07], "neon_pink" if r % 2 else "neon_cyan", rot=[0, yaw, 0], **VS)
+    k = 0
+    for r in range(rows):  # spots: row 0 nearest the window, walking back and forth
+        zz = (r + 0.5) * gap; xs = [L / 2 - 1.0 - i * 2.0 for i in range(int(L / 2.0))]
+        if r % 2: xs = xs[::-1]
+        for xx in xs:
+            k += 1; ctx.add(f"QueueSpot_{k:02d}", "box", P(xx, 0.0, zz), [1.0, 0.1, 1.0], "_invisible", rot=[0, yaw, 0], **FL)
+    ctx.add("NPCSpawn", "box", P(-L / 2 - 3.0, 0.0, rows * gap / 2), [1.5, 0.1, 1.5], "_invisible", **FL)
+    ctx.add("NPCExit", "box", P(L / 2 + 6.0, 0.0, rows * gap + 2.0), [1.5, 0.1, 1.5], "_invisible", **FL)
+    ctx.notes.append(f"{n}: {k} queue spots")
+
+
+# ------------------------------------------------------------------ terrace, garden, waterfalls
+@structure("utopia_terrace", pad=False)
+def utopia_terrace(ctx, s, x, y, z, yaw):
+    """Terrace dressing: two glass bubble pods with pink sofas, cherry trees in planters, string lights on posts, neon
+    stars, a telescope."""
+    n = s["id"]; W, D = s.get("area", [20.0, 22.0])[:2]; P = _P(x, y, z, yaw); rg = np.random.default_rng(8)
+    for k, (lx, lz) in enumerate(((W / 2 - 4.0, -D / 2 + 5.0), (W / 2 - 4.0, D / 2 - 6.0))):
+        ctx.add(f"{n}_PodBase_{k}", "cylinder", P(lx, 0, lz), [4.4, 0.3, 4.4], "chrome", sections=16, **ST)
+        ctx.add(f"{n}_Pod_{k}", "ball", P(lx, 0.3, lz), [4.2, 4.2, 4.2], "bubble_glass", collision=False, outline=False, mobile={"static": True})
+        ctx.add(f"{n}_Sofa_{k}", "box", P(lx, 0.3, lz - 0.6), [2.6, 0.7, 1.2], "sofa_pink", rot=[0, yaw, 0], **ST)
+        ctx.add(f"{n}_SofaBack_{k}", "box", P(lx, 0.3, lz - 1.2), [2.6, 1.4, 0.4], "sofa_pink", rot=[0, yaw, 0], **ST)
+        ctx.add(f"{n}_PodLight_{k}", "ball", P(lx, 3.7, lz), [0.5, 0.5, 0.5], "neon_pink", **FL)
+    for k, (lx, lz) in enumerate(((-W / 2 + 2.5, -D / 2 + 3.0), (-W / 2 + 2.5, D / 2 - 3.0), (0.0, 0.0))):
+        ctx.add(f"{n}_Planter_{k}", "box", P(lx, 0, lz), [2.4, 0.8, 2.4], "check_black", rot=[0, yaw, 0], **ST)
+        q = P(lx, 0.8, lz); _cherry(ctx, f"{n}_Tree_{k}", q[0], q[1], q[2], 0.9, rg, deep=k == 2)
+    for k in range(6):  # string-light posts with stars
+        lx = -W / 2 + 1.0 + k * (W - 2.0) / 5; lz = D / 2 - 0.8
+        ctx.add(f"{n}_LightPost_{k}", "box", P(lx, 0, lz), [0.2, 3.6, 0.2], "timber", rot=[0, yaw, 0], **VS)
+        _star(ctx, f"{n}_PostStar_{k}", P(lx, 4.2, lz), 0.55, yaw, "neon_pink" if k % 2 else "neon_cyan", th=0.08)
+        if k < 5:
+            for j in range(5): ctx.add(f"{n}_Bulb_{k}{j}", "ball", P(lx + (j + 0.5) * (W - 2.0) / 25, 3.3 - 0.35 * math.sin(math.pi * (j + 0.5) / 5), lz), [0.22, 0.22, 0.22], "neon_yellow", **FL)
+    ctx.add(n + "_Scope", "cylinder", P(W / 2 - 1.5, 1.3, 0.0), [0.35, 1.6, 0.35], "chrome", rot=[0, 0, -60], sections=8, **VS)
+    ctx.add(n + "_ScopeLeg", "cylinder", P(W / 2 - 1.5, 0, 0.0), [0.15, 1.35, 0.15], "timber", sections=6, **VS)
+
+
+@structure("island_garden", pad=False)
+def island_garden(ctx, s, x, y, z, yaw):
+    """The floating island garden under the platform "on": a rock underside tapering into the void, a big cherry tree,
+    a swing, lanterns and a neon heart arch."""
+    n = s["id"]; R = float(s.get("radius", 8.0)); P = _P(x, y, z, yaw); rg = np.random.default_rng(21)
+    for k in range(5):  # the rock underside, tiers shrinking downwards
+        rr = R * (1.0 - 0.18 * k); ctx.add(f"{n}_Rock_{k}", "cylinder", P(0, -2.0 - 2.0 * k, 0), [2 * rr, 2.1, 2 * rr], "rock" if k % 2 else "rock_dark", rot=[0, 17 * k, 0], sections=8, **ST)
+    ctx.add(n + "_Point", "spire", P(0, -9.9, 0), [R * 0.6, 6.0, R * 0.6], "rock_dark", rot=[180, 0, 0], intentional=["floating"], **ST)  # (the island floats)
+    q = P(-2.5, 0.1, -2.0); _cherry(ctx, n + "_Tree", q[0], q[1], q[2], 1.6, rg, deep=True)
+    ctx.add(n + "_SwingBeam", "box", P(3.0, 3.3, 2.0), [3.4, 0.25, 0.25], "timber", rot=[0, yaw, 0], **VS)
+    for sd in (-1, 1):
+        ctx.add(f"{n}_SwingPost{'LR'[sd > 0]}", "box", P(3.0 + sd * 1.6, 0.1, 2.0), [0.25, 3.3, 0.25], "timber", rot=[0, yaw, 0], **ST)
+        ctx.add(f"{n}_SwingRope{'LR'[sd > 0]}", "box", P(3.0 + sd * 0.6, 1.0, 2.0), [0.05, 2.3, 0.05], "neon_pink", rot=[0, yaw, 0], **VS)
+    ctx.add(n + "_SwingSeat", "box", P(3.0, 0.9, 2.0), [1.5, 0.12, 0.5], "sofa_pink", rot=[0, yaw, 0], **ST)
+    _heart(ctx, n + "_ArchHeart", P(0, 4.3, R - 1.2), 1.0, yaw, "neon_pink")
+    for sd in (-1, 1): ctx.add(f"{n}_ArchPost{'LR'[sd > 0]}", "box", P(sd * 2.0, 0.1, R - 1.2), [0.3, 4.2, 0.3], "neon_cyan", rot=[0, yaw, 0], **VS)
+    ctx.add(n + "_ArchTop", "box", P(0, 4.2, R - 1.2), [4.3, 0.3, 0.3], "neon_cyan", rot=[0, yaw, 0], **VS)
+    ctx.add("Unlock_BatPlush", "ball", P(-4.0, 0.1, 3.0), [1.2, 1.1, 1.0], "bat_black", **VS)
+
+
+@structure("cliff_waterfall", pad=False)
+def cliff_waterfall(ctx, s, x, y, z, yaw):
+    """A glowing waterfall pouring off the cliff: a channel on the deck ("from" y), a curtain of translucent cyan
+    sheets down to "to" y, foam balls and a splash pool. Faces local +z (the drop side)."""
+    n = s["id"]; W = float(s.get("width", 4.0)); y1 = float(s.get("drop_to", -47.5)); H = y - y1; P = _P(x, y, z, yaw)
+    ctx.add(n + "_Channel", "box", P(0, -0.3, -1.0), [W + 0.6, 0.35, 3.0], "rock_dark", rot=[0, yaw, 0], **ST)
+    ctx.add(n + "_Flow", "box", P(0, 0.02, -1.0), [W, 0.08, 2.9], "water_glow", rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True})
+    for k in range(3):  # layered curtain, slightly spread as it falls
+        ctx.add(f"{n}_Sheet_{k}", "box", P(0, -H, 0.6 + k * 0.5), [W * (1.0 + 0.12 * k), H, 0.2], "water_glow" if k == 0 else "water_sheet", rot=[0, yaw, 0],
+                collision=False, outline=False, mobile={"static": True})
+    for k in range(7):
+        ctx.add(f"{n}_Foam_{k}", "ball", P(-W / 2 + k * W / 6, -H - 0.6, 1.6 + (k % 2) * 0.8), [2.2, 1.6, 2.2], "foam", collision=False, outline=False, mobile={"static": True})
+    ctx.add(n + "_Pool", "cylinder", P(0, -H - 0.4, 3.5), [W * 3.0, 0.3, W * 2.2], "water", sections=16, collision=False, outline=False, mobile={"static": True})
+    ctx.waterfalls = getattr(ctx, "waterfalls", []) + [dict(id=n, top=[round(v, 2) for v in P(0, 0, 0.8)], bottom=[round(v, 2) for v in P(0, -H, 1.5)], width=W)]
+
+
+# ------------------------------------------------------------------ the valley (scenery)
+@structure("fantasy_valley", pad=False)
+def fantasy_valley(ctx, s, x, y, z, yaw):
+    """The scenery the mansion overlooks (east / south / north, below the cliff at "floor"): a valley floor, glowing
+    lakes and a river, tiers of distant cliffs with waterfalls, cherry blossom groves, stone aqueduct bridges, floating
+    islands, a distant neon city with a giant arch ring, a huge planet. Not walkable (except by falling)."""
+    n = s["id"]; F = float(s.get("floor", -48.0)); rg = np.random.default_rng(int(s.get("seed", 9))); ox, oz = s.get("origin", [150.0, 0.0])
+    ctx.add(n + "_Floor", "box", [ox, F - 2.0, oz], [360.0, 2.0, 420.0], "valley_grass", **ST)
+    for k, (lx, lz, w, d) in enumerate(((95, -10, 70, 46), (175, 60, 60, 40), (130, 95, 40, 26), (210, -60, 80, 50))):  # lakes
+        ctx.add(f"{n}_Lake_{k}", "box", [lx, F + 0.05, lz], [w, 0.1, d], "lake", collision=False, outline=False, mobile={"static": True})
+        ctx.add(f"{n}_LakeRim_{k}", "box", [lx, F - 0.5, lz], [w + 4, 0.6, d + 4], "moss", **ST)
+    pts = [(60, 40), (100, 30), (140, 18), (180, -5), (230, -30), (300, -40)]  # a river between the lakes
+    for k, (a, b) in enumerate(zip(pts, pts[1:])):
+        L = math.hypot(b[0] - a[0], b[1] - a[1]); ctx.add(f"{n}_River_{k}", "box", [(a[0] + b[0]) / 2, F + 0.08, (a[1] + b[1]) / 2], [7.0, 0.1, L + 3.0], "lake",
+                                                         rot=[0, math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])), 0], collision=False, outline=False, mobile={"static": True})
+    for k in range(int(s.get("cliffs", 9))):  # distant cliff tiers with waterfalls
+        a = math.radians(-70 + k * 140 / max(1, int(s.get("cliffs", 9)) - 1)); R = rg.uniform(230, 280); cx, cz = R * math.cos(a), R * math.sin(a); h = rg.uniform(30, 70)
+        ctx.add(f"{n}_Cliff_{k}", "box", [cx, F, cz], [rg.uniform(40, 70), h, 30], "rock", rot=[0, math.degrees(math.atan2(cx, cz)), 0], **ST)
+        ctx.add(f"{n}_CliffTop_{k}", "box", [cx, F + h, cz], [rg.uniform(40, 66), 1.5, 30], "moss", rot=[0, math.degrees(math.atan2(cx, cz)), 0], **ST)
+        if k % 2 == 0:
+            ix, iz = cx - 16 * math.cos(a), cz - 16 * math.sin(a)
+            ctx.add(f"{n}_Fall_{k}", "box", [ix, F, iz], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, math.degrees(math.atan2(cx, cz)), 0], collision=False, outline=False, mobile={"static": True})
+    for k in range(int(s.get("trees", 60))):  # cherry blossom groves on the valley floor
+        r = rg.uniform(70, 220); a = rg.uniform(-1.3, 1.3); tx, tz = r * math.cos(a), r * math.sin(a)
+        _cherry(ctx, f"{n}_Cherry_{k:02d}", tx, F, tz, rg.uniform(1.6, 2.6), rg)
+    for k, (ax, az, bx, bz) in enumerate(((80, -60, 160, -20), (150, 40, 205, 90), (60, 70, 120, 120))):  # aqueduct bridges
+        L = math.hypot(bx - ax, bz - az); yw = math.degrees(math.atan2(bx - ax, bz - az)); hb = 18.0
+        ctx.add(f"{n}_Bridge_{k}", "box", [(ax + bx) / 2, F + hb, (az + bz) / 2], [4.0, 1.8, L], "stone", rot=[0, yw, 0], **ST)
+        for j in range(int(L / 12) + 1):
+            t = j / max(1, int(L / 12)); ctx.add(f"{n}_Pier_{k}_{j}", "box", [ax + (bx - ax) * t, F, az + (bz - az) * t], [3.0, hb, 3.0], "stone", rot=[0, yw, 0], **ST)
+        ctx.add(f"{n}_BridgeGlow_{k}", "box", [(ax + bx) / 2, F + hb + 1.8, (az + bz) / 2], [0.2, 0.2, L], "neon_cyan", rot=[0, yw, 0], **VS)
+    for k in range(int(s.get("islands", 6))):  # floating islands over the valley
+        a = rg.uniform(-1.2, 1.2); r = rg.uniform(90, 200); ix, iz = r * math.cos(a), r * math.sin(a); iy = rg.uniform(-10, 30); rr = rg.uniform(6, 14)
+        for t in range(3): ctx.add(f"{n}_Isle_{k}_{t}", "cylinder", [ix, iy - 3.0 - 3.0 * t, iz], [2 * rr * (1 - 0.3 * t), 3.0, 2 * rr * (1 - 0.3 * t)], "rock" if t else "moss", sections=8, **ST)
+        _cherry(ctx, f"{n}_IsleTree_{k}", ix, iy, iz, rg.uniform(1.2, 2.0), rg)
+        if k % 2: ctx.add(f"{n}_IsleFall_{k}", "box", [ix + rr * 0.7, iy - 29.8, iz], [2.0, 30.0, 0.5], "water_sheet", collision=False, outline=False, mobile={"static": True})
+    cx_, cz_ = s.get("city", [330.0, 20.0])  # the distant neon city + its giant arch ring
+    for k in range(18):
+        a = rg.uniform(-0.6, 0.6); r = rg.uniform(0, 60); bx, bz = cx_ + r * math.cos(a) * 0.5, cz_ + rg.uniform(-120, 120); h = rg.uniform(30, 110)
+        ctx.add(f"{n}_Tower_{k:02d}", "box", [bx, F, bz], [rg.uniform(8, 16), h, rg.uniform(8, 16)], "city", **ST)
+        ctx.add(f"{n}_TowerGlow_{k:02d}", "box", [bx, F + h, bz], [rg.uniform(8, 16) * 0.7, 1.0, 1.0], "neon_pink" if k % 2 else "neon_cyan", **VS)
+    Rr, segs = 70.0, 28
+    for k in range(segs):
+        a = math.pi * k / (segs - 1); ax_, ay_ = cx_ - 30, F + Rr * math.sin(a)
+        ctx.add(f"{n}_Arch_{k:02d}", "box", [ax_, ay_ - 2.0, cz_ + Rr * math.cos(a)], [6.0 - 0.3 * (k % 2), 4.0 - 0.3 * (k % 2), 2 * Rr * math.sin(math.pi / (segs - 1) / 2) * 1.04 + 0.6], "neon_violet" if k % 2 else "neon_pink",
+                rot=[math.degrees(a) - 90, 0, 0], **FL)
+    pl = s.get("planet", [520.0, 230.0, -260.0, 150.0])
+    ctx.add(n + "_Planet", "ball", [pl[0], pl[1] - pl[3] / 2, pl[2]], [pl[3], pl[3], pl[3]], "planet", **FL)
+    ctx.add(n + "_PlanetRing", "cylinder", [pl[0], pl[1] - 2.0, pl[2]], [pl[3] * 1.7, 2.0, pl[3] * 1.7], "planet_ring", rot=[18, 0, 12], sections=24, hole=pl[3] * 0.62, hole_res=24, **FL)
+    ctx.notes.append(f"{n}: valley scenery (lakes, cliffs, falls, {int(s.get('trees', 60))} cherry trees, bridges, islands, city, arch, planet)")
+
+
+@structure("stair_flight", pad=False)
+def stair_flight(ctx, s, x, y, z, yaw):
+    """An explicit flight of stairs (base centre x, y, z; climbs towards local +z after "yaw"): "width", "rise", "run"."""
+    n = s["id"]
+    ctx.add(n, "stairs", [x, y, z], [float(s.get("width", 2.5)), float(s["rise"]), float(s["run"])], s.get("material", "boards"), rot=[0, yaw, 0], connector=True, **ST)
+    for sd in (-1, 1):  # neon handrails
+        q = local(sd * (float(s.get("width", 2.5)) / 2 + 0.05), 0, yaw); ang = math.degrees(math.atan2(float(s["rise"]), float(s["run"])))
+        ctx.add(f"{n}_Rail{'LR'[sd > 0]}", "box", [x + q[0], y + float(s["rise"]) / 2 + 0.95, z + q[1]], [0.08, 0.08, math.hypot(float(s["rise"]), float(s["run"]))], "neon_pink",
+                rot=[-ang, yaw, 0], **FL)
+
+
+def deck_on_posts(ctx, p, base_y, centre):
+    """Platform style "deck": a 0.4 m boardwalk slab at "top" on timber posts at the corners and back middle, a beam
+    along the open front and a neon rail on the sides named in "rails" (n/e/s/w, default "nes") - you can walk
+    underneath (the café queue runs under the Scene Utopia balcony)."""
+    n, (cx, cz), (w, d), top = p["id"], p["center"], p["size"], p["top"]
+    g = ctx.add(n, "group", [cx, 0, cz]); th = 0.4
+    ctx.floor_of[n] = ctx.add(n + "_Deck", "box", [0, top - th, 0], [w, th, d], p.get("material", "boards"), g, mobile={"static": True})
+    ctx.add(n + "_Beam", "box", [0, top - th - 0.35, d / 2 - 0.15], [w, 0.35, 0.3], "timber", g, **VS)
+    posts = [(-w / 2 + 0.2, -d / 2 + 0.2), (w / 2 - 0.2, -d / 2 + 0.2), (-w / 2 + 0.2, d / 2 - 0.2), (w / 2 - 0.2, d / 2 - 0.2), (0, -d / 2 + 0.2)]
+    for i, (px, pz) in enumerate(posts):
+        ctx.add(f"{n}_Post_{i}", "box", [px, base_y, pz], [0.3, top - th - base_y, 0.3], "timber", g, mobile={"static": True})
+    hr = 1.0
+    for side in p.get("rails", "nes"):
+        if side in "ns":
+            zz = (-1 if side == "n" else 1) * (d / 2 - 0.05); L_, pos, sz = w, lambda t: [t, top, zz], lambda L: [L, 0.1, 0.1]
+        else:
+            xx = (-1 if side == "w" else 1) * (w / 2 - 0.05); L_, pos, sz = d - 0.25, lambda t: [xx, top, t], lambda L: [0.1, 0.1, L]
+        ctx.add(f"{n}_Rail_{side}", "box", [pos(0)[0], top + hr - 0.1, pos(0)[2]], sz(L_), "neon_pink" if side in "ns" else "neon_cyan", g, **VS)
+        ctx.add(f"{n}_Guard_{side}", "box", [pos(0)[0], top, pos(0)[2]], [min(sz(L_)[0], 0.06) if side in "ew" else L_ - 0.04, hr - 0.12, min(sz(L_)[2], 0.06) if side in "ns" else L_ - 0.04], "_invisible", g, outline=False, mobile={"static": True})
+        k_n = max(2, int(L_ / 1.5))
+        for k in range(k_n + 1):
+            t = -L_ / 2 + 0.1 + k * (L_ - 0.2) / k_n
+            ctx.add(f"{n}_Baluster_{side}{k:02d}", "box", pos(t), [0.08, hr - 0.1, 0.08], "timber", g, **VS)
+    ctx.walkable.append(A._walk_rect(p, top))
+
+
+A.PLATFORM_STYLES["deck"] = deck_on_posts

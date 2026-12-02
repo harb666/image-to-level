@@ -914,6 +914,11 @@ def sticker3d(w, h, d, o):
     m.metadata["uv"] = np.c_[(m.vertices[:, 0] + w / 2) / w, m.vertices[:, 1] / h]; return m
 
 
+def ball(w, h, d, o):
+    """Stage 192: an ellipsoid w x h x d, base at y 0 (a Roblox Ball / Sphere-mesh Part on export)."""
+    m = trimesh.creation.icosphere(subdivisions=int(o.get("subdiv", 2)), radius=0.5); m.apply_scale([w, h, d]); m.apply_translation([0, h / 2, 0]); return m
+
+
 def gem(w, h, d, o):
     """Stage 191: a brilliant-cut gem - octagonal table, crown, girdle and a deep pavilion to a point at y 0; w across,
     h tall. Closed (convex hull); faceted (flat shading)."""
@@ -947,7 +952,7 @@ def ribbon(w, h, d, o):
     m = trimesh.Trimesh(np.array(V, float), np.array(F), process=False); m.metadata["uv"] = np.array(UV); return m
 
 
-SHAPES = dict(sticker3d=sticker3d, gem=gem, gear=gear, spike_ball=spike_ball, pole=pole, mace=mace, mace_tips=mace_tips, saw_blade=saw_blade, prism=prism, tv_body=tv_body, fan_rotor=fan_rotor, railing=railing, rail_run=rail_run, ibeam=ibeam, rock=rock, cliff=cliff, arch=arch, pipe_elbow=pipe_elbow, vent=vent, tank=tank, machinery=machinery,
+SHAPES = dict(ball=ball, sticker3d=sticker3d, gem=gem, gear=gear, spike_ball=spike_ball, pole=pole, mace=mace, mace_tips=mace_tips, saw_blade=saw_blade, prism=prism, tv_body=tv_body, fan_rotor=fan_rotor, railing=railing, rail_run=rail_run, ibeam=ibeam, rock=rock, cliff=cliff, arch=arch, pipe_elbow=pipe_elbow, vent=vent, tank=tank, machinery=machinery,
               hip_roof=hip_roof, round_arch=round_arch, battlement=battlement, wedge=wedge,
               stream=stream, channel=channel, berm=berm, rock_arch=rock_arch, cave=cave, overhang=overhang, crystals=crystals, frustum=frustum, dome=dome, pipe_path=pipe_path)
 
