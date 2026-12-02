@@ -445,7 +445,7 @@ local function startOrJoin(player)
 		shift = Shift.new(1, rngInt, rand)
 		for _, pl in ipairs(Players:GetPlayers()) do
 			if pl ~= player then
-				toast(pl, player.DisplayName .. " opened the Boba Tea Bar - come help!", "info")
+				toast(pl, player.DisplayName .. " opened Boba Tea Utopia - come help!", "info")
 			end
 		end
 	end
@@ -482,7 +482,7 @@ end
 for _, st in ipairs(Recipes.Stations) do
 	local part = findPart("Station_" .. st.id)
 	if part then
-		prompt(part, st.label, "Boba Bar").Triggered:Connect(function(player)
+		prompt(part, st.label, "Boba Tea Utopia").Triggered:Connect(function(player)
 			if not (shift and guarded(player)) then
 				if not shift then
 					toast(player, "Start a shift at the counter first!", "bad")
@@ -501,7 +501,7 @@ end
 
 local binPart = findPart("Station_Bin")
 if binPart then
-	prompt(binPart, "Bin Drink", "Boba Bar").Triggered:Connect(function(player)
+	prompt(binPart, "Bin Drink", "Boba Tea Utopia").Triggered:Connect(function(player)
 		if shift and guarded(player) then
 			local ok, msg = Shift.bin(shift, player.UserId)
 			toast(player, msg, ok and "info" or "bad")

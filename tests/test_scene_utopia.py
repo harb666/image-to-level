@@ -115,7 +115,7 @@ class RobloxExport(unittest.TestCase):
 
     def test_point_lights_and_streaming(self):
         lights = [it for it in self.tree.iter("Item") if it.get("class") == "PointLight"]
-        self.assertEqual(len(lights), 8); self.assertEqual(self.rep["lights"], 8)  # Cafe 3 + Terrace 2 + Lounge 3 (the spec's point_light effects)
+        self.assertEqual(len(lights), 9); self.assertEqual(self.rep["lights"], 9)  # Cafe 3 + Terrace 2 + Lounge 3 + Fountain 1 (Stage 193) - the spec's point_light effects
         for it in lights:
             P = it.find("Properties"); self.assertEqual(P.find("bool[@name='Shadows']").text, "false")
             self.assertLessEqual(float(P.find("float[@name='Range']").text), 60.0)  # Roblox's PointLight range cap

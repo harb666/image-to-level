@@ -12,21 +12,21 @@
  },
  "totals": {
   "performance": {
-   "max_particles": 17,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 122,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   },
   "balanced": {
-   "max_particles": 140,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 390,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   },
   "quality": {
-   "max_particles": 224,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 631,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   }
  },
@@ -220,6 +220,47 @@
     "Valley_TowerGlow_05",
     "Valley_TowerGlow_03",
     "Valley_TowerGlow_01",
+    "Fountain_Glow",
+    "Plaza_String_11_09",
+    "Plaza_String_11_05",
+    "Plaza_String_11_01",
+    "Plaza_String_10_09",
+    "Plaza_String_10_05",
+    "Plaza_String_10_01",
+    "Plaza_String_9_09",
+    "Plaza_String_9_05",
+    "Plaza_String_9_01",
+    "Plaza_String_8_09",
+    "Plaza_String_8_05",
+    "Plaza_String_8_01",
+    "Plaza_String_7_09",
+    "Plaza_String_7_05",
+    "Plaza_String_7_01",
+    "Plaza_String_6_09",
+    "Plaza_String_6_05",
+    "Plaza_String_6_01",
+    "Plaza_String_4_09",
+    "Plaza_String_4_05",
+    "Plaza_String_4_01",
+    "Plaza_String_2_09",
+    "Plaza_String_2_05",
+    "Plaza_String_2_01",
+    "Plaza_String_1_09",
+    "Plaza_String_1_05",
+    "Plaza_String_1_01",
+    "Plaza_String_0_09",
+    "Plaza_String_0_05",
+    "Plaza_String_0_01",
+    "Plaza_Lantern_12",
+    "Plaza_Lantern_10",
+    "Plaza_Lantern_8",
+    "Plaza_Lantern_6",
+    "Plaza_Lantern_4",
+    "Plaza_Lantern_2",
+    "Plaza_Lantern_0",
+    "Plaza_DomeRing_2",
+    "Plaza_DomeRing_1",
+    "Plaza_DomeRing_0",
     "Island_Garden_ArchHeart_Point",
     "Island_Garden_ArchHeart_LobeR",
     "Island_Garden_ArchHeart_LobeL",
@@ -326,6 +367,11 @@
     "Mansion_RoofStar_1_03",
     "Mansion_RoofStar_1_02",
     "Mansion_RoofStar_1_01",
+    "Mansion_RakeNeon_EF",
+    "Mansion_RakeNeon_EB",
+    "Mansion_RakeNeon_WF",
+    "Mansion_RakeNeon_WB",
+    "Mansion_RidgeNeon",
     "Mansion_EaveNeon",
     "Mansion_RakeR",
     "Mansion_RakeL",
@@ -461,8 +507,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 0.8,
       "range": 12.0
@@ -478,8 +524,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 1.3,
       "range": 16
@@ -495,8 +541,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 1.3,
       "range": 16
@@ -619,8 +665,670 @@
      "enabled": true,
      "params": {
       "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 1.2,
+      "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 1.2,
+      "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Rainbow_Falls",
+   "type": "liquid_flow",
+   "category": "surface_shader",
+   "glb_contains": "static texture",
+   "godot_runtime": "ShaderMaterial liquid_flow.gdshader (UV scroll along the fall/pipe)",
+   "target_material": "fall_rainbow",
+   "targets": [
+    "Valley_IsleFall_5",
+    "Valley_IsleFall_3",
+    "Valley_IsleFall_1",
+    "Valley_MesaFall_8",
+    "Valley_MesaFall_6",
+    "Valley_MesaFall_4",
+    "Valley_MesaFall_2",
+    "Valley_MesaFall_0",
+    "Falls_SW_Sheet_0",
+    "Falls_SW_Flow",
+    "Falls_SE_Sheet_0",
+    "Falls_SE_Flow",
+    "Falls_NE_Sheet_0",
+    "Falls_NE_Flow",
+    "Falls_NW_Sheet_0",
+    "Falls_NW_Flow",
+    "Falls_S_Sheet_0",
+    "Falls_S_Flow",
+    "Falls_N_Sheet_0",
+    "Falls_N_Flow"
+   ],
+   "material_tile_m": 6.0,
+   "flow_uv": [
+    0.0,
+    1.0
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Lake_Shimmer",
+   "type": "liquid_surface",
+   "category": "surface_shader",
+   "glb_contains": "static base colour + emissive texture",
+   "godot_runtime": "ShaderMaterial liquid_surface.gdshader on target meshes (albedo from the GLB texture)",
+   "targets": [
+    "Valley_Water"
+   ],
+   "material_tile_m": 4.0,
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.0,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.0,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.01,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.4,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.01,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.4,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Falls_Mist",
+   "type": "steam",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, small sphere emitter, slow rise, growing soft puffs",
+   "emitters": [
+    {
+     "pos": [
+      55.0,
+      -47.7,
+      -24.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_NE_Pool"
+    },
+    {
+     "pos": [
+      -12.0,
+      -47.7,
+      -45.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_NW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      3.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_N_Pool"
+    },
+    {
+     "pos": [
+      16.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 8.38,
+     "of": "Falls_SE_Pool"
+    },
+    {
+     "pos": [
+      -22.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_SW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      16.0
+     ],
+     "radius": 7.6,
+     "of": "Falls_S_Pool"
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 2.4,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
        0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 60,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 6.0,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
+       0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 144,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 9.6,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
+       0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 234,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    }
+   },
+   "merge_emitters": true
+  },
+  {
+   "id": "Falls_Splash",
+   "type": "splash",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, point emitter, gravity",
+   "emitters": [
+    {
+     "pos": [
+      55.0,
+      -47.7,
+      -24.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_NE_Pool"
+    },
+    {
+     "pos": [
+      -12.0,
+      -47.7,
+      -45.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_NW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      3.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_N_Pool"
+    },
+    {
+     "pos": [
+      16.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 8.38,
+     "of": "Falls_SE_Pool"
+    },
+    {
+     "pos": [
+      -22.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_SW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      16.0
+     ],
+     "radius": 7.6,
+     "of": "Falls_S_Pool"
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 5.6,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 36,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 14.0,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 84,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 22.4,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 138,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    }
+   },
+   "merge_emitters": true
+  },
+  {
+   "id": "Fountain_Splash",
+   "type": "splash",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, point emitter, gravity",
+   "emitters": [
+    {
+     "pos": [
+      -8.0,
+      0.8,
+      17.0
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 9.6,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 9,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 24.0,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 22,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 38.4,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 35,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "Fountain_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      -8.0,
+      3.0,
+      17.0
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
        0.5,
+       0.9,
        1.0
       ],
       "energy": 0.8,
@@ -636,11 +1344,11 @@
      "enabled": true,
      "params": {
       "color": [
-       0.85,
        0.5,
+       0.9,
        1.0
       ],
-      "energy": 1.2,
+      "energy": 1.4,
       "range": 14
      },
      "cost_estimate": {
@@ -653,12 +1361,217 @@
      "enabled": true,
      "params": {
       "color": [
-       0.85,
        0.5,
+       0.9,
        1.0
       ],
-      "energy": 1.2,
+      "energy": 1.4,
       "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Fountain_Star_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "neon_yellow",
+   "targets": [
+    "Fountain_StarBack",
+    "Fountain_Star",
+    "Plaza_String_11_08",
+    "Plaza_String_11_04",
+    "Plaza_String_10_12",
+    "Plaza_String_10_08",
+    "Plaza_String_10_04",
+    "Plaza_String_9_12",
+    "Plaza_String_9_08",
+    "Plaza_String_9_04",
+    "Plaza_String_8_12",
+    "Plaza_String_8_08",
+    "Plaza_String_8_04",
+    "Plaza_String_7_12",
+    "Plaza_String_7_08",
+    "Plaza_String_7_04",
+    "Plaza_String_6_12",
+    "Plaza_String_6_08",
+    "Plaza_String_6_04",
+    "Plaza_String_4_12",
+    "Plaza_String_4_08",
+    "Plaza_String_4_04",
+    "Plaza_String_2_12",
+    "Plaza_String_2_08",
+    "Plaza_String_2_04",
+    "Plaza_String_1_12",
+    "Plaza_String_1_08",
+    "Plaza_String_1_04",
+    "Plaza_String_0_12",
+    "Plaza_String_0_08",
+    "Plaza_String_0_04",
+    "Terrace_Dressing_Bulb_44",
+    "Terrace_Dressing_Bulb_43",
+    "Terrace_Dressing_Bulb_42",
+    "Terrace_Dressing_Bulb_41",
+    "Terrace_Dressing_Bulb_40",
+    "Terrace_Dressing_Bulb_34",
+    "Terrace_Dressing_Bulb_33",
+    "Terrace_Dressing_Bulb_32",
+    "Terrace_Dressing_Bulb_31",
+    "Terrace_Dressing_Bulb_30",
+    "Terrace_Dressing_Bulb_24",
+    "Terrace_Dressing_Bulb_23",
+    "Terrace_Dressing_Bulb_22",
+    "Terrace_Dressing_Bulb_21",
+    "Terrace_Dressing_Bulb_20",
+    "Terrace_Dressing_Bulb_14",
+    "Terrace_Dressing_Bulb_13",
+    "Terrace_Dressing_Bulb_12",
+    "Terrace_Dressing_Bulb_11",
+    "Terrace_Dressing_Bulb_10",
+    "Terrace_Dressing_Bulb_04",
+    "Terrace_Dressing_Bulb_03",
+    "Terrace_Dressing_Bulb_02",
+    "Terrace_Dressing_Bulb_01",
+    "Terrace_Dressing_Bulb_00",
+    "Unlock_GoldCup_Plaque",
+    "Unlock_StarCurtain_Bulb_62",
+    "Unlock_StarCurtain_Bulb_50",
+    "Unlock_StarCurtain_Bulb_41",
+    "Unlock_StarCurtain_Bulb_32",
+    "Unlock_StarCurtain_Bulb_20",
+    "Unlock_StarCurtain_Bulb_11",
+    "Unlock_StarCurtain_Bulb_02",
+    "Lounge_Book_13",
+    "Lounge_Book_04",
+    "Lounge_Cushion_2",
+    "Lounge_Fairy_11",
+    "Lounge_Fairy_08",
+    "Lounge_Fairy_05",
+    "Lounge_Fairy_02",
+    "Cafe_Top_Stars_Ball_2",
+    "Cafe_Top_Stars_Ball_1",
+    "Cafe_Top_Stars_Ball_0",
+    "Mansion_Fairy_35",
+    "Mansion_Fairy_34",
+    "Mansion_Fairy_32",
+    "Mansion_Fairy_31",
+    "Mansion_Fairy_29",
+    "Mansion_Fairy_28",
+    "Mansion_Fairy_26",
+    "Mansion_Fairy_25",
+    "Mansion_Fairy_23",
+    "Mansion_Fairy_22",
+    "Mansion_Fairy_20",
+    "Mansion_Fairy_19",
+    "Mansion_Fairy_17",
+    "Mansion_Fairy_16",
+    "Mansion_Fairy_14",
+    "Mansion_Fairy_13",
+    "Mansion_Fairy_11",
+    "Mansion_Fairy_10",
+    "Mansion_Fairy_08",
+    "Mansion_Fairy_07",
+    "Mansion_Fairy_05",
+    "Mansion_Fairy_04",
+    "Mansion_Fairy_02",
+    "Mansion_Fairy_01",
+    "Mansion_SillGlow_-14",
+    "Mansion_SillGlow_-30"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Lantern_Flicker",
+   "type": "flicker",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier random flicker (rate Hz)",
+   "target_material": "lantern_glow",
+   "targets": [
+    "Plaza_Lantern_11",
+    "Plaza_Lantern_9",
+    "Plaza_Lantern_7",
+    "Plaza_Lantern_5",
+    "Plaza_Lantern_3",
+    "Plaza_Lantern_1"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
      },
      "cost_estimate": {
       "max_particles": 0,

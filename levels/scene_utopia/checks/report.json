@@ -1,68 +1,68 @@
 {
  "level": "scene_utopia",
  "assets_kb": {
-  "level.glb": 10317,
-  "mobile/level_mobile.glb": 2890,
-  "mobile/collision.json": 200,
+  "level.glb": 10754,
+  "mobile/level_mobile.glb": 3495,
+  "mobile/collision.json": 221,
   "environment.json": 4,
   "background.glb": 66,
-  "effects.json": 13
+  "effects.json": 30
  },
  "complexity": {
-  "triangles": 197730,
-  "nodes": 1759,
-  "materials": 59,
+  "triangles": 222848,
+  "nodes": 2159,
+  "materials": 66,
   "heaviest": [
    [
     "Valley_Terrain_Top",
-    4275
-   ],
-   [
-    "Cliffs_Strata_016",
-    416
-   ],
-   [
-    "Cliffs_Strata_029",
-    409
+    4254
    ],
    [
     "Valley_Terrain",
+    426
+   ],
+   [
+    "Cliffs_Strata_013",
     405
    ],
    [
-    "Cliffs_Strata_007",
-    399
+    "Cliffs_Strata_006",
+    398
+   ],
+   [
+    "Cliffs_Strata_010",
+    395
    ]
   ]
  },
  "performance": {
   "dev": {
-   "glb_kb": 10317,
-   "triangles": 197610,
-   "draw_calls": 1759,
-   "tex_mem_gpu_mb_est": 2.53
+   "glb_kb": 10754,
+   "triangles": 222728,
+   "draw_calls": 2159,
+   "tex_mem_gpu_mb_est": 7.36
   },
   "mobile": {
    "profile": "balanced",
-   "glb_kb": 2890,
-   "triangles": 179247,
-   "draw_calls": 140,
-   "visible_draw_calls_est": 72.8,
-   "visible_draw_calls_max_est": 127,
-   "tex_mem_gpu_mb_est": 2.53,
-   "materials": 56,
-   "nodes": 141,
+   "glb_kb": 3495,
+   "triangles": 204501,
+   "draw_calls": 143,
+   "visible_draw_calls_est": 78.2,
+   "visible_draw_calls_max_est": 131,
+   "tex_mem_gpu_mb_est": 4.36,
+   "materials": 62,
+   "nodes": 144,
    "colliders": {
-    "colliders": 392,
+    "colliders": 452,
     "hazards": 0,
-    "glb_kb": 231
+    "glb_kb": 269
    },
    "background_kb": 54
   },
   "effects": {
-   "max_particles": 140,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 390,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   },
   "note": "sizes/counts measured from files; visible draw calls and GPU memory are ESTIMATES (no device benchmark)"
@@ -70,20 +70,20 @@
  "geometry": {
   "counts": {
    "ERROR": 0,
-   "WARNING": 6,
-   "INTENTIONAL": 65
+   "WARNING": 8,
+   "INTENTIONAL": 89
   },
   "relations": {
    "explicit": 6,
    "inferred": 0
   },
-  "repairable": 5,
+  "repairable": 7,
   "passed": true
  },
  "navigation": {
-  "standable_area_m2": 176760.8,
-  "reachable_area_m2": 8798.3,
-  "components": 769,
+  "standable_area_m2": 176187.7,
+  "reachable_area_m2": 7631.2,
+  "components": 743,
   "spawns": [
    {
     "id": "spawn",
@@ -95,13 +95,13 @@
     "standable": true,
     "clearance_m": 10.88,
     "headroom_m": 99.0,
-    "component": 17210
+    "component": 17205
    }
   ],
   "intended_areas": [
    {
     "name": "Ground",
-    "standable_m2": 6234.8,
+    "standable_m2": 6099.8,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -113,7 +113,7 @@
    },
    {
     "name": "Boardwalk",
-    "standable_m2": 596.2,
+    "standable_m2": 585.0,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -199,13 +199,35 @@
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Cliffs_Spur_036",
+   "object": "Cliffs_Spur_034",
    "pos": [
     -62.47,
     -35.65,
-    -33.21
+    -14.21
    ],
-   "message": "Cliffs_Spur_036 and Cliffs_Strata_036 share coplanar faces (0.45 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Cliffs_Spur_034 and Cliffs_Strata_034 share coplanar faces (0.45 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Cliffs_Spur_020",
+   "pos": [
+    33.66,
+    -41.5,
+    54.01
+   ],
+   "message": "Cliffs_Spur_020 and Cliffs_Strata_020 share coplanar faces (0.36 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+  },
+  {
+   "kind": "geo_overlap",
+   "severity": "warning",
+   "object": "Cliffs_Spur_005",
+   "pos": [
+    -4.8,
+    -40.51,
+    -50.13
+   ],
+   "message": "Cliffs_Spur_005 and Cliffs_Strata_006 share coplanar faces (0.32 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
@@ -232,38 +254,38 @@
   {
    "kind": "mobile_draw_calls",
    "severity": "warning",
-   "message": "mobile draw calls 140 (> 80)"
+   "message": "mobile draw calls 143 (> 80)"
   },
   {
    "kind": "mobile_visible_draw_calls",
    "severity": "warning",
-   "message": "~73 visible draw calls (estimate, > 60)"
+   "message": "~78 visible draw calls (estimate, > 60)"
   },
   {
    "kind": "triangle_budget",
    "severity": "warning",
-   "message": "197730 triangles (> budget 40000)"
+   "message": "222848 triangles (> budget 40000)"
   },
   {
    "kind": "dev_size",
    "severity": "info",
-   "message": "dev GLB 10317 KB (> 6000)"
+   "message": "dev GLB 10754 KB (> 6000)"
   },
   {
    "kind": "low_ceiling",
    "severity": "info",
-   "object": "Mansion_Floor_Base",
+   "object": "Fountain_Basin",
    "pos": [
     -21.3,
     0.29,
     -12.3
    ],
-   "message": "2 m\u00b2 reachable floor has < 3.2 m headroom (cramped camera): Mansion_Floor_Base"
+   "message": "8 m\u00b2 reachable floor has < 3.2 m headroom (cramped camera): Fountain_Basin, Mansion_Floor_Base"
   }
  ],
  "counts": {
   "error": 0,
-  "warning": 9,
+  "warning": 11,
   "info": 2
  },
  "passed": true,

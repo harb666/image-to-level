@@ -10,7 +10,7 @@
     {
       "file": "references/concept.png",
       "view": "perspective",
-      "notes": "concept sheet: hero view (cliffside scene mansion + Boba Tea Bar, queue, terrace, waterfalls, valley), 4 panels (bedroom, serving, kitchen stations, valley overlook), Boba Tea Rush feature card"
+      "notes": "concept sheet: hero view (cliffside scene mansion + Boba Tea Utopia, queue, terrace, waterfalls, valley), 4 panels (bedroom, serving, kitchen stations, valley overlook), Boba Tea Rush feature card"
     },
     {
       "file": "references/panels/hero.png",
@@ -26,7 +26,7 @@
     }
   ],
   "interpretation": {
-    "summary": "An extravagant scene-kid cliffside mansion with the Boba Tea Bar on its ground floor, a stanchion queue along the front boardwalk, a terrace cantilevered over a fantasy valley of waterfalls, lakes, cherry blossoms, bridges and floating islands.",
+    "summary": "An extravagant scene-kid cliffside mansion with the Boba Tea Utopia on its ground floor, a stanchion queue along the front boardwalk, a terrace cantilevered over a fantasy valley of waterfalls, lakes, cherry blossoms, bridges and floating islands.",
     "scale_basis": "Roblox avatar: 5 studs = 1.4 m (0.28 m / stud); storeys 4.2 m (15 studs); doors 3 m",
     "camera": "hero view looks north-east at the mansion's south front with the valley to the east",
     "assumptions": [
@@ -36,7 +36,7 @@
     ],
     "visible": [
       "scene mansion",
-      "Boba Tea Bar",
+      "Boba Tea Utopia",
       "queue with stanchions",
       "terrace over the cliff",
       "glass bubble pods",
@@ -216,7 +216,11 @@
       "length": 60,
       "depth": 20,
       "cafe_x0": 0.0,
-      "source": "visible"
+      "source": "visible",
+      "storefront": true,
+      "neon_roof": true,
+      "anime_mural": true,
+      "sign_text": "BOBA TEA UTOPIA"
     },
     {
       "id": "Cafe",
@@ -316,7 +320,8 @@
       "yaw": 90,
       "width": 3.5,
       "source": "visible",
-      "drop_to": -47.6
+      "drop_to": -47.6,
+      "core": "fall_rainbow"
     },
     {
       "id": "Falls_S",
@@ -329,7 +334,194 @@
       "yaw": 90,
       "width": 4.5,
       "source": "visible",
-      "drop_to": -47.6
+      "drop_to": -47.6,
+      "core": "fall_rainbow"
+    },
+    {
+      "id": "Falls_NW",
+      "kind": "cliff_waterfall",
+      "position": [
+        -12.0,
+        0.0,
+        -41.5
+      ],
+      "yaw": 180,
+      "width": 3.5,
+      "spout": true,
+      "spout_len": 4.5,
+      "core": "fall_rainbow",
+      "drop_to": -47.6,
+      "seed": 56,
+      "source": "inferred",
+      "notes": "Stage 193: rainbow fall bursting from the cliff face (concept image 2)"
+    },
+    {
+      "id": "Falls_NE",
+      "kind": "cliff_waterfall",
+      "position": [
+        51.5,
+        0.0,
+        -24.0
+      ],
+      "yaw": 90,
+      "width": 4.0,
+      "spout": true,
+      "spout_len": 4.5,
+      "core": "fall_rainbow",
+      "drop_to": -47.6,
+      "seed": 56,
+      "source": "inferred",
+      "notes": "Stage 193: rainbow fall bursting from the cliff face (concept image 2)"
+    },
+    {
+      "id": "Falls_SE",
+      "kind": "cliff_waterfall",
+      "position": [
+        16.0,
+        0.0,
+        41.5
+      ],
+      "yaw": 0,
+      "width": 5.0,
+      "spout": true,
+      "spout_len": 4.5,
+      "core": "fall_rainbow",
+      "drop_to": -47.6,
+      "seed": 56,
+      "source": "inferred",
+      "notes": "Stage 193: rainbow fall bursting from the cliff face (concept image 2)"
+    },
+    {
+      "id": "Falls_SW",
+      "kind": "cliff_waterfall",
+      "position": [
+        -22.0,
+        0.0,
+        41.5
+      ],
+      "yaw": 0,
+      "width": 4.0,
+      "spout": true,
+      "spout_len": 4.5,
+      "core": "fall_rainbow",
+      "drop_to": -47.6,
+      "seed": 56,
+      "source": "inferred",
+      "notes": "Stage 193: rainbow fall bursting from the cliff face (concept image 2)"
+    },
+    {
+      "id": "Plaza",
+      "kind": "plaza_dressing",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source": "visible",
+      "domes": [
+        [
+          -26.0,
+          31.0
+        ],
+        [
+          12.0,
+          31.0
+        ],
+        [
+          22.0,
+          12.0
+        ]
+      ],
+      "tables": [
+        [
+          -19.0,
+          10.0
+        ],
+        [
+          3.0,
+          10.0
+        ],
+        [
+          -19.0,
+          25.0
+        ],
+        [
+          3.0,
+          25.0
+        ],
+        [
+          -30.0,
+          14.0
+        ]
+      ],
+      "lanterns": [
+        [
+          -44.0,
+          -3.5
+        ],
+        [
+          -32.0,
+          -3.5
+        ],
+        [
+          -20.0,
+          -3.5
+        ],
+        [
+          -8.0,
+          -3.5
+        ],
+        [
+          16.0,
+          -3.5
+        ],
+        [
+          28.0,
+          -3.5
+        ],
+        [
+          -40.0,
+          35.5
+        ],
+        [
+          -28.0,
+          35.5
+        ],
+        [
+          -16.0,
+          35.5
+        ],
+        [
+          -4.0,
+          35.5
+        ],
+        [
+          8.0,
+          35.5
+        ],
+        [
+          20.0,
+          35.5
+        ],
+        [
+          30.0,
+          35.5
+        ]
+      ],
+      "notes": "Stage 193: dining domes, parasol tables, lanterns + fairy lights (concept image 2)"
+    },
+    {
+      "id": "Fountain",
+      "kind": "star_fountain",
+      "position": [
+        -8.0,
+        0.0,
+        17.0
+      ],
+      "yaw": 0,
+      "radius": 4.6,
+      "source": "visible",
+      "notes": "Stage 193: the illuminated star fountain (concept image 2)"
     },
     {
       "id": "Cliffs",
@@ -348,7 +540,39 @@
       "base": -48.0,
       "seed": 3,
       "source": "inferred",
-      "style": "strata"
+      "style": "strata",
+      "notches": [
+        [
+          48.0,
+          3.0,
+          7.0
+        ],
+        [
+          48.0,
+          16.0,
+          8.0
+        ],
+        [
+          -22.0,
+          38.0,
+          7.0
+        ],
+        [
+          16.0,
+          38.0,
+          8.0
+        ],
+        [
+          48.0,
+          -24.0,
+          7.0
+        ],
+        [
+          -12.0,
+          -38.0,
+          6.0
+        ]
+      ]
     },
     {
       "id": "Valley",
@@ -373,7 +597,46 @@
       ],
       "organic": true,
       "ponds": 7,
-      "mesas": 9
+      "mesas": 9,
+      "fall_core": "fall_rainbow",
+      "plunge_pools": [
+        [
+          57.0,
+          3.0,
+          10.0,
+          8.0
+        ],
+        [
+          57.0,
+          16.0,
+          10.0,
+          8.0
+        ],
+        [
+          56.0,
+          -24.0,
+          10.0,
+          8.0
+        ],
+        [
+          -22.0,
+          46.0,
+          9.0,
+          10.0
+        ],
+        [
+          16.0,
+          46.0,
+          10.0,
+          10.0
+        ],
+        [
+          -12.0,
+          -46.0,
+          9.0,
+          9.0
+        ]
+      ]
     },
     {
       "id": "Rail_W",
@@ -700,15 +963,26 @@
         "rough": 0.6
       },
       "ground": {
-        "type": "concrete",
-        "plain": true,
+        "type": "neon_checker",
         "color": [
+          0.3,
           0.2,
-          0.42,
-          0.28
+          0.44
         ],
-        "metal": 0.05,
-        "rough": 0.6
+        "accent": [
+          0.72,
+          0.52,
+          0.86
+        ],
+        "grout": [
+          0.62,
+          0.36,
+          0.74
+        ],
+        "cells": 2,
+        "tile_glow": 0.0,
+        "tile_m": 2.6,
+        "res": 256
       },
       "deck": {
         "type": "concrete",
@@ -847,15 +1121,14 @@
         "rough": 0.6
       },
       "roof_slate": {
-        "type": "concrete",
-        "plain": true,
+        "type": "roof_tiles",
         "color": [
-          0.24,
+          0.3,
           0.16,
-          0.32
+          0.42
         ],
-        "metal": 0.05,
-        "rough": 0.6
+        "tile_m": 2.2,
+        "res": 256
       },
       "ceiling_dark": {
         "type": "concrete",
@@ -986,7 +1259,7 @@
       },
       "sign_boba": {
         "type": "neon_text",
-        "text": "BOBA TEA BAR",
+        "text": "BOBA TEA UTOPIA",
         "color": [
           1.0,
           0.3,
@@ -1071,33 +1344,34 @@
       "lake": {
         "type": "concrete",
         "color": [
-          0.2,
-          0.85,
+          0.15,
+          0.8,
           1.0
         ],
         "tile_m": 4.0,
         "res": 16,
-        "alpha": 0.82,
+        "alpha": 0.86,
         "emissive": [
-          0.1,
-          0.55,
-          0.75
-        ]
+          0.12,
+          0.62,
+          0.85
+        ],
+        "rough": 0.08
       },
       "water_sheet": {
         "type": "concrete",
         "color": [
-          0.6,
-          0.95,
+          0.7,
+          0.9,
           1.0
         ],
         "tile_m": 4.0,
         "res": 16,
-        "alpha": 0.45,
+        "alpha": 0.2,
         "emissive": [
-          0.3,
-          0.7,
-          0.8
+          0.12,
+          0.28,
+          0.38
         ]
       },
       "water": {
@@ -1468,6 +1742,111 @@
         ],
         "metal": 0.9,
         "rough": 0.25
+      },
+      "fall_rainbow": {
+        "type": "rainbow_falls",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "tile_m": 6.0,
+        "res": 256,
+        "emissive": [
+          1,
+          1,
+          1
+        ]
+      },
+      "shop_glass": {
+        "type": "concrete",
+        "color": [
+          0.95,
+          0.85,
+          1.0
+        ],
+        "tile_m": 4.0,
+        "res": 16,
+        "alpha": 0.16,
+        "emissive": [
+          0.3,
+          0.18,
+          0.25
+        ]
+      },
+      "dome_glass": {
+        "type": "concrete",
+        "color": [
+          0.85,
+          0.9,
+          1.0
+        ],
+        "tile_m": 4.0,
+        "res": 16,
+        "alpha": 0.2,
+        "emissive": [
+          0.12,
+          0.08,
+          0.2
+        ]
+      },
+      "fountain_stone": {
+        "type": "concrete",
+        "plain": true,
+        "color": [
+          0.78,
+          0.7,
+          0.88
+        ],
+        "metal": 0.05,
+        "rough": 0.35
+      },
+      "fountain_water": {
+        "type": "glow",
+        "color": [
+          0.3,
+          0.95,
+          1.0
+        ],
+        "tile_m": 2.0,
+        "res": 32,
+        "emissive": [
+          0.3,
+          0.95,
+          1.0
+        ]
+      },
+      "lantern_glow": {
+        "type": "glow",
+        "color": [
+          1.0,
+          0.78,
+          0.35
+        ],
+        "tile_m": 2.0,
+        "res": 32,
+        "emissive": [
+          1.0,
+          0.78,
+          0.35
+        ]
+      },
+      "anime_mural": {
+        "type": "anime_mural",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "aspect": 1.6,
+        "res": 1024,
+        "glow": 0.45,
+        "emissive": [
+          1,
+          1,
+          1
+        ],
+        "tile_m": 8.0
       }
     },
     "srgb_plain": true
@@ -1582,8 +1961,8 @@
         ],
         "color": [
           1.0,
-          0.45,
-          0.8
+          0.6,
+          0.62
         ],
         "energy": 1.3,
         "range": 16
@@ -1632,12 +2011,140 @@
           ]
         ],
         "color": [
-          0.85,
-          0.5,
-          1.0
+          1.0,
+          0.72,
+          0.42
         ],
         "energy": 1.2,
         "range": 14
+      },
+      {
+        "id": "Rainbow_Falls",
+        "type": "liquid_flow",
+        "target_material": "fall_rainbow",
+        "speed": 2.2,
+        "glow_energy": 1.4,
+        "wobble": 0.01
+      },
+      {
+        "id": "Lake_Shimmer",
+        "type": "liquid_surface",
+        "targets_glob": "Valley_Water",
+        "scroll": [
+          0.012,
+          0.006
+        ],
+        "swirl": 0.01,
+        "pulse_speed": 0.15,
+        "pulse_amount": 0.12,
+        "ripple": 0.6,
+        "drops": 0.4,
+        "ripple_color": [
+          0.7,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "id": "Falls_Mist",
+        "type": "steam",
+        "at_targets_glob": "Falls_*_Pool",
+        "anchor": "top",
+        "color": [
+          0.85,
+          0.9,
+          1.0
+        ],
+        "rate": 6.0,
+        "lifetime": 4.0,
+        "size": [
+          2.5,
+          6.0
+        ],
+        "speed": [
+          0.4,
+          1.0
+        ],
+        "alpha": 0.28
+      },
+      {
+        "id": "Falls_Splash",
+        "type": "splash",
+        "at_targets_glob": "Falls_*_Pool",
+        "anchor": "top",
+        "color": [
+          0.75,
+          0.95,
+          1.0
+        ],
+        "rate": 14.0,
+        "speed": [
+          2.0,
+          4.5
+        ],
+        "size": [
+          0.6,
+          0.2
+        ],
+        "lifetime": 1.0
+      },
+      {
+        "id": "Fountain_Splash",
+        "type": "splash",
+        "positions": [
+          [
+            -8.0,
+            0.8,
+            17.0
+          ]
+        ],
+        "color": [
+          0.7,
+          1.0,
+          1.0
+        ],
+        "rate": 24.0,
+        "speed": [
+          1.5,
+          3.0
+        ],
+        "size": [
+          0.4,
+          0.15
+        ],
+        "lifetime": 0.9
+      },
+      {
+        "id": "Fountain_Light",
+        "type": "point_light",
+        "positions": [
+          [
+            -8.0,
+            3.0,
+            17.0
+          ]
+        ],
+        "color": [
+          0.5,
+          0.9,
+          1.0
+        ],
+        "energy": 1.4,
+        "range": 14
+      },
+      {
+        "id": "Fountain_Star_Pulse",
+        "type": "pulse_light",
+        "target_material": "neon_yellow",
+        "speed": 0.5,
+        "amount": 0.3
+      },
+      {
+        "id": "Lantern_Flicker",
+        "type": "flicker",
+        "target_material": "lantern_glow",
+        "rate": 6,
+        "amount": 0.12
       }
     ]
   }

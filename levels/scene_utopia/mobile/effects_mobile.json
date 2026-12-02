@@ -12,21 +12,21 @@
  },
  "totals": {
   "performance": {
-   "max_particles": 17,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 122,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   },
   "balanced": {
-   "max_particles": 140,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 390,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   },
   "quality": {
-   "max_particles": 224,
-   "emitters": 1,
-   "extra_draw_calls": 1,
+   "max_particles": 631,
+   "emitters": 14,
+   "extra_draw_calls": 4,
    "transparent_area_m2": 0
   }
  },
@@ -322,8 +322,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 0.8,
       "range": 12.0
@@ -339,8 +339,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 1.3,
       "range": 16
@@ -356,8 +356,8 @@
      "params": {
       "color": [
        1.0,
-       0.45,
-       0.8
+       0.6,
+       0.62
       ],
       "energy": 1.3,
       "range": 16
@@ -480,8 +480,651 @@
      "enabled": true,
      "params": {
       "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 1.2,
+      "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       1.0,
+       0.72,
+       0.42
+      ],
+      "energy": 1.2,
+      "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Rainbow_Falls",
+   "type": "liquid_flow",
+   "category": "surface_shader",
+   "glb_contains": "static texture",
+   "godot_runtime": "ShaderMaterial liquid_flow.gdshader (UV scroll along the fall/pipe)",
+   "target_material": "fall_rainbow",
+   "targets": [
+    "FX_Rainbow_Falls"
+   ],
+   "material_tile_m": 6.0,
+   "flow_uv": [
+    0.0,
+    1.0
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 2.2,
+      "glow_energy": 1.4,
+      "wobble": 0.01
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Lake_Shimmer",
+   "type": "liquid_surface",
+   "category": "surface_shader",
+   "glb_contains": "static base colour + emissive texture",
+   "godot_runtime": "ShaderMaterial liquid_surface.gdshader on target meshes (albedo from the GLB texture)",
+   "targets": [
+    "Valley_Water"
+   ],
+   "material_tile_m": 4.0,
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.0,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.0,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.01,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.4,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "scroll": [
+       0.012,
+       0.006
+      ],
+      "swirl": 0.01,
+      "pulse_speed": 0.15,
+      "pulse_amount": 0.12,
+      "glow_energy": 1.0,
+      "ripple": 0.6,
+      "drops": 0.4,
+      "ripple_color": [
+       0.7,
+       1.0,
+       1.0
+      ]
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Falls_Mist",
+   "type": "steam",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, small sphere emitter, slow rise, growing soft puffs",
+   "emitters": [
+    {
+     "pos": [
+      55.0,
+      -47.7,
+      -24.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_NE_Pool"
+    },
+    {
+     "pos": [
+      -12.0,
+      -47.7,
+      -45.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_NW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      3.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_N_Pool"
+    },
+    {
+     "pos": [
+      16.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 8.38,
+     "of": "Falls_SE_Pool"
+    },
+    {
+     "pos": [
+      -22.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_SW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      16.0
+     ],
+     "radius": 7.6,
+     "of": "Falls_S_Pool"
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 2.4,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
        0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 60,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 6.0,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
+       0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 144,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 9.6,
+      "lifetime": 4.0,
+      "speed": [
+       0.4,
+       1.0
+      ],
+      "gravity": 0.15,
+      "size": [
+       2.5,
+       6.0
+      ],
+      "alpha": 0.28,
+      "color": [
+       0.85,
+       0.9,
+       1.0
+      ],
+      "texture": "puff",
+      "blend": "alpha",
+      "spread": 15,
+      "radius": 0.8
+     },
+     "cost_estimate": {
+      "max_particles": 234,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    }
+   },
+   "merge_emitters": true
+  },
+  {
+   "id": "Falls_Splash",
+   "type": "splash",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, point emitter, gravity",
+   "emitters": [
+    {
+     "pos": [
+      55.0,
+      -47.7,
+      -24.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_NE_Pool"
+    },
+    {
+     "pos": [
+      -12.0,
+      -47.7,
+      -45.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_NW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      3.0
+     ],
+     "radius": 6.04,
+     "of": "Falls_N_Pool"
+    },
+    {
+     "pos": [
+      16.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 8.38,
+     "of": "Falls_SE_Pool"
+    },
+    {
+     "pos": [
+      -22.0,
+      -47.7,
+      45.0
+     ],
+     "radius": 6.82,
+     "of": "Falls_SW_Pool"
+    },
+    {
+     "pos": [
+      56.1,
+      -47.7,
+      16.0
+     ],
+     "radius": 7.6,
+     "of": "Falls_S_Pool"
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 5.6,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 36,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 14.0,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 84,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 22.4,
+      "lifetime": 1.0,
+      "speed": [
+       2.0,
+       4.5
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.6,
+       0.2
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.75,
+       0.95,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 138,
+      "emitters": 6,
+      "extra_draw_calls": 1
+     }
+    }
+   },
+   "merge_emitters": true
+  },
+  {
+   "id": "Fountain_Splash",
+   "type": "splash",
+   "category": "particles",
+   "glb_contains": "nothing",
+   "godot_runtime": "CPUParticles3D, point emitter, gravity",
+   "emitters": [
+    {
+     "pos": [
+      -8.0,
+      0.8,
+      17.0
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 9.6,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 9,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 24.0,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 22,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 38.4,
+      "lifetime": 0.9,
+      "speed": [
+       1.5,
+       3.0
+      ],
+      "gravity": -9.8,
+      "kill_below_spawn": true,
+      "size": [
+       0.4,
+       0.15
+      ],
+      "alpha": 1.0,
+      "color": [
+       0.7,
+       1.0,
+       1.0
+      ],
+      "texture": "mote",
+      "blend": "add",
+      "spread": 40
+     },
+     "cost_estimate": {
+      "max_particles": 35,
+      "emitters": 1,
+      "extra_draw_calls": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "Fountain_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      -8.0,
+      3.0,
+      17.0
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
        0.5,
+       0.9,
        1.0
       ],
       "energy": 0.8,
@@ -497,11 +1140,11 @@
      "enabled": true,
      "params": {
       "color": [
-       0.85,
        0.5,
+       0.9,
        1.0
       ],
-      "energy": 1.2,
+      "energy": 1.4,
       "range": 14
      },
      "cost_estimate": {
@@ -514,12 +1157,114 @@
      "enabled": true,
      "params": {
       "color": [
-       0.85,
        0.5,
+       0.9,
        1.0
       ],
-      "energy": 1.2,
+      "energy": 1.4,
       "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Fountain_Star_Pulse",
+   "type": "pulse_light",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier = base * (1 + amount*sin(2*pi*speed*t + phase))",
+   "target_material": "neon_yellow",
+   "targets": [
+    "M_neon_yellow_0_1",
+    "M_neon_yellow_0_2"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "speed": 0.5,
+      "amount": 0.3,
+      "phase": 0.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Lantern_Flicker",
+   "type": "flicker",
+   "category": "material_animation",
+   "glb_contains": "emissive at base strength",
+   "godot_runtime": "script: emission_energy_multiplier random flicker (rate Hz)",
+   "target_material": "lantern_glow",
+   "targets": [
+    "M_lantern_glow_0_2"
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "rate": 6,
+      "amount": 0.12
      },
      "cost_estimate": {
       "max_particles": 0,

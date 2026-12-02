@@ -1,4 +1,4 @@
-"""Stage 192: Scene Utopia (a Roblox world) - a scene-kid cliffside mansion with the Boba Tea Bar, its queue, a terrace
+"""Stage 192: Scene Utopia (a Roblox world) - a scene-kid cliffside mansion with Boba Tea Utopia (the cafe), its queue, a terrace
 over a fantasy valley. Built ONLY from Roblox-friendly primitives (box / cylinder / dome / ball / panel / roof / spire)
 in flat colours, so the browser preview and the exported Roblox place (pipeline/export_roblox.py) look alike.
 
@@ -74,6 +74,8 @@ def _strata_cliffs(ctx, s, n, x0, z0, x1, z1, base, rg):
         for i in range(m):
             t = (i + 0.5) / m; px, pz = ax + (bx - ax) * t, az + (bz - az) * t; w = L / m; dep = rg.uniform(10.0, 16.0); k += 1
             top = -rg.uniform(0.7, 1.0); off = dep / 2 - rg.uniform(1.5, 3.0)
+            if any(abs(px - nx_) + abs(pz - nz_) < nw / 2 + w / 2 for nx_, nz_, nw in s.get("notches", [])):  # Stage 193: recessed gorge behind a waterfall
+                dep = rg.uniform(5.0, 7.0); off = dep / 2 - 2.5
             ctx.add(f"{n}_Strata_{k:03d}", "strata_rock", [px + nx * off, base, pz + nz * off], [w * rg.uniform(1.5, 1.9), top - base, dep], "rock",
                     rot=[0, yaw_ + rg.uniform(-6, 6), 0], seed=int(rg.integers(1, 9999)), layers=int(rg.integers(5, 9)), taper=round(float(rg.uniform(-0.05, 0.18)), 3),
                     overhang=round(float(rg.uniform(0.04, 0.12)) if rg.random() < 0.35 else 0.0, 3), top_material="moss" if rg.random() < 0.7 else "blossom_deep",
@@ -107,7 +109,7 @@ def edge_rail(ctx, s, x, y, z, yaw):
 def scene_mansion(ctx, s, x, y, z, yaw):
     """The scene mansion, front (+z) on the boardwalk: two storeys of black timber framing with pink plaster and
     checkered panels, a café hall (east, open service window), a lounge + bedroom wing (west) under steep slate gables
-    with neon rake trim and neon star outlines, a tower with a stepped spire, glowing windows, wisteria, the BOBA TEA BAR
+    with neon rake trim and neon star outlines, a tower with a stepped spire, glowing windows, wisteria, the BOBA TEA UTOPIA
     sign with a 3D cup, the Boba Bat mascot and a graffiti mural. "length" (x), "depth" (z), floor "y"."""
     n = s["id"]; W, D = float(s.get("length", 60)), float(s.get("depth", 20)); H1, H2 = 4.2, 4.2; P = _P(x, y, z, yaw)
     cafe_x0 = float(s.get("cafe_x0", 0.0))  # local x where the cafe starts (east part)
@@ -121,7 +123,15 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     fz = D / 2 - t / 2
     dw = 3.0; lw0, lw1 = -W / 2, cafe_x0
     for a_, b_ in ((lw0 + t, -W / 4 - dw / 2), (-W / 4 + dw / 2, lw1 - 2.6)):  # leave a lounge door and a staff door into the cafe
-        ctx.add(f"{n}_Front_{a_:.0f}", "box", P((a_ + b_) / 2, 0, fz), [b_ - a_, H1, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+        if s.get("storefront"):  # Stage 193: big storefront windows into the lounge - a sill, a tall glass pane (same footprint + collision), a header, mullions
+            ctx.add(f"{n}_Front_{a_:.0f}", "box", P((a_ + b_) / 2, 0, fz), [b_ - a_, 0.8, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+            ctx.add(f"{n}_Glass_{a_:.0f}", "box", P((a_ + b_) / 2, 0.8, fz), [b_ - a_, H1 - 1.4, 0.12], "shop_glass", rot=[0, yaw, 0], outline=False, double_sided=True, mobile={"static": True})
+            ctx.add(f"{n}_Header_{a_:.0f}", "box", P((a_ + b_) / 2, H1 - 0.6, fz), [b_ - a_, 0.6, t], "plaster_pink", rot=[0, yaw, 0], **ST)
+            for j in range(1, int((b_ - a_) / 2.4) + 1):
+                ctx.add(f"{n}_Mullion_{a_:.0f}_{j}", "box", P(a_ + j * (b_ - a_) / (int((b_ - a_) / 2.4) + 1), 0.8, fz + 0.1), [0.14, H1 - 1.4, 0.12], "timber", rot=[0, yaw, 0], **VS)
+            ctx.add(f"{n}_SillGlow_{a_:.0f}", "box", P((a_ + b_) / 2, 0.8, fz + 0.2), [b_ - a_, 0.08, 0.08], "neon_yellow", rot=[0, yaw, 0], **VS)
+        else:
+            ctx.add(f"{n}_Front_{a_:.0f}", "box", P((a_ + b_) / 2, 0, fz), [b_ - a_, H1, t], "plaster_pink", rot=[0, yaw, 0], **ST)
     ctx.add(n + "_LoungeLintel", "box", P(-W / 4, 3.0, fz), [dw, H1 - 3.0, t], "plaster_pink", rot=[0, yaw, 0], **ST)
     ctx.add(n + "_StaffLintel", "box", P(lw1 - 1.3, 3.0, fz), [2.6, H1 - 3.0, t], "plaster_pink", rot=[0, yaw, 0], **ST)
     ctx.add(n + "_CafeHeader", "box", P((cafe_x0 + W / 2) / 2, 3.1, fz), [W / 2 - cafe_x0, H1 - 3.1, t], "plaster_violet", rot=[0, yaw, 0], **ST)
@@ -155,6 +165,17 @@ def scene_mansion(ctx, s, x, y, z, yaw):
         ang = math.degrees(math.atan2(7.5, 4.5)); ctx.add(f"{n}_Rake{'LR'[sd > 0]}", "box", P(gx + sd * 2.25, H1 + H2 - 0.6 + 3.75 - 0.07, D / 2 + 5.1), [math.hypot(4.5, 7.5), 0.14, 0.14], "neon_pink", rot=[0, yaw, -sd * ang], **VS)
     _star(ctx, n + "_GableStar", P(gx, H1 + H2 + 2.0, D / 2 + 5.2), 1.5, yaw, "neon_cyan")
     ctx.add(n + "_EaveNeon", "box", P(0, H1 + H2 - 0.1, D / 2 + 0.85), [W + 1.0, 0.12, 0.12], "neon_pink", rot=[0, yaw, 0], **VS)
+    if s.get("neon_roof"):  # Stage 193: neon outlines on the main roof - ridge, back eave, both gable rakes
+        rr, rh = (D + 1.6) / 2, 7.0; ang = math.degrees(math.atan2(rh, rr)); Lr = math.hypot(rr, rh)
+        ctx.add(n + "_RidgeNeon", "box", P(0, H1 + H2 + rh - 0.02, 0), [W + 1.2, 0.16, 0.16], "neon_pink", rot=[0, yaw, 0], **VS)
+        ctx.add(n + "_BackEaveNeon", "box", P(0, H1 + H2 - 0.1, -D / 2 - 0.85), [W + 1.0, 0.12, 0.12], "neon_violet", rot=[0, yaw, 0], **VS)
+        for ex in (-1, 1):
+            for sz_ in (-1, 1):
+                ctx.add(f"{n}_RakeNeon_{'WE'[ex > 0]}{'BF'[sz_ > 0]}", "box", P(ex * (W / 2 + 0.62), H1 + H2 + rh / 2 - 0.07, sz_ * rr / 2), [0.14, 0.14, Lr], "neon_pink",
+                        rot=[sz_ * ang, yaw, 0], **VS)
+        for i in range(int(W / 1.6)):  # fairy lights hanging in loops under the front eave
+            lx = -W / 2 + 0.8 + i * 1.6; sag = 0.35 * math.sin(math.pi * ((i % 5) / 4.0))
+            ctx.add(f"{n}_Fairy_{i:02d}", "ball", P(lx, H1 + H2 - 0.45 - sag, D / 2 + 0.95), [0.2, 0.2, 0.2], "neon_yellow" if i % 3 else "neon_white", subdiv=1, **FL)
     for i, lx in enumerate((-W / 2 + 4, -W / 2 + 14, 8.0, W / 2 - 5)):
         _star(ctx, f"{n}_RoofStar_{i}", P(lx, H1 + H2 + 8.6, 0.0), 1.2 + 0.25 * (i % 2), yaw, ["neon_white", "neon_pink", "neon_cyan", "neon_pink"][i])  # standing on the ridge
     # tower (west) with a stepped spire and a star
@@ -168,12 +189,12 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     for i in range(18):
         lx = -W / 2 + 2 + i * (W - 4) / 17; L_ = rg.uniform(0.9, 2.2)
         ctx.add(f"{n}_Wisteria_{i:02d}", "cylinder", P(lx, H1 + H2 + 0.05 - L_, D / 2 + 0.7), [0.55, L_, 0.55], "wisteria" if i % 3 else "wisteria_glow", sections=6, **FL)  # hangs from the eave
-    # the BOBA TEA BAR sign + a 3D boba cup
+    # the sign (BOBA TEA UTOPIA) + a 3D boba cup
     sx_ = cafe_x0 + 9.0
     ctx.add(n + "_SignBack", "box", P(sx_, 5.0, fz + 0.55), [10.5, 3.0, 0.3], "check_black", rot=[0, yaw, 0], **VS)
     ctx.add(n + "_SignFrame", "box", P(sx_, 4.85, fz + 0.52), [10.9, 3.3, 0.2], "neon_pink", rot=[0, yaw, 0], **VS)
     ctx.add(n + "_Sign", "panel", P(sx_, 5.1, fz + 0.72), [10.0, 2.8, 0], "sign_boba", rot=[0, yaw, 0], uv_region="boba",
-            roblox_text={"text": "BOBA TEA BAR", "color": "#FF4FD8", "font": "FredokaOne", "stroke": 0.0, "brightness": 3}, **VS)
+            roblox_text={"text": s.get("sign_text", "BOBA TEA BAR"), "color": "#FF4FD8", "font": "FredokaOne", "stroke": 0.0, "brightness": 3}, **VS)
     cx_ = sx_ + 7.2
     ctx.add(n + "_CupBody", "cylinder", P(cx_, 4.6, fz + 1.0), [1.7, 2.6, 1.7], "cup_glass", sections=12, **VS)
     ctx.add(n + "_CupTea", "cylinder", P(cx_, 4.7, fz + 1.0), [1.5, 1.9, 1.5], "tea_pink", sections=12, **VS)
@@ -185,6 +206,14 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     ctx.add(n + "_Mural", "panel", P(mx_, 0.6, fz + 0.21), [8.0, 3.2, 0], "mural", rot=[0, yaw, 0], uv_region="mural",
             roblox_text={"text": "XOXO * STAY SCENE", "color": "#00F5FF", "font": "PermanentMarker", "stroke": 0.0, "brightness": 2}, **VS)
     _heart(ctx, n + "_MuralHeart", P(mx_ + 4.6, 2.2, fz + 0.5), 0.9, yaw, "neon_pink")
+    if s.get("anime_mural"):  # Stage 193: an original anime-style mural over the whole west end wall, neon framed
+        q = local(-W / 2 - 0.06, 0.0, yaw); mh = H1 + H2 - 1.4; mw = min(D - 3.0, mh * 1.6)  # the art is drawn at 1.6 : 1
+        ctx.add(n + "_AnimeMural", "panel", [x + q[0], y + 0.7, z + q[1]], [mw, mh, 0], "anime_mural", rot=[0, yaw - 90, 0], uv_region="anime",
+                roblox_text={"text": "<3 BOBA DREAMS <3", "color": "#FF8FE8", "font": "FredokaOne", "stroke": 0.0, "brightness": 2}, **VS)
+        for sd in (-1, 1):
+            q = local(-W / 2 - 0.12, sd * mw / 2, yaw); ctx.add(f"{n}_MuralFrame{'LR'[sd > 0]}", "box", [x + q[0], y + 0.6, z + q[1]], [0.16, mh + 0.2, 0.16], "neon_cyan", rot=[0, yaw, 0], **VS)
+        for k_, hy in enumerate((0.6, 0.7 + mh)):
+            q = local(-W / 2 - 0.12, 0.0, yaw); ctx.add(f"{n}_MuralFrame_{k_}", "box", [x + q[0], y + hy - 0.08, z + q[1]], [0.16, 0.16, mw + 0.3], "neon_cyan", rot=[0, yaw, 0], **VS)
     _boba_bat(ctx, n + "_Mascot", P(gx + 4.5, H1 + H2 + 0.2, D / 2 + 1.2), 1.0, yaw)
 
 
@@ -202,7 +231,7 @@ def _boba_bat(ctx, nm, c, s, yaw):
     ctx.add(nm + "_CupStraw", "cylinder", P(0.06 * s, 0.8 * s, 0.95 * s), [0.08 * s, 0.4 * s, 0.08 * s], "neon_cyan", sections=6, **VS)
 
 
-# ------------------------------------------------------------------ the Boba Tea Bar (gameplay stations)
+# ------------------------------------------------------------------ the cafe, Boba Tea Utopia (gameplay stations)
 @structure("boba_cafe", pad=False)
 def boba_cafe(ctx, s, x, y, z, yaw):
     """The Boba Tea Rush cafe inside the mansion's east wing (local +z = the front / service window): checker floor
@@ -330,12 +359,21 @@ def island_garden(ctx, s, x, y, z, yaw):
 def cliff_waterfall(ctx, s, x, y, z, yaw):
     """A glowing waterfall pouring off the cliff: a channel on the deck ("from" y), a curtain of translucent cyan
     sheets down to "to" y, foam balls and a splash pool. Faces local +z (the drop side)."""
-    n = s["id"]; W = float(s.get("width", 4.0)); y1 = float(s.get("drop_to", -47.5)); H = y - y1; P = _P(x, y, z, yaw)
-    ctx.add(n + "_Channel", "box", P(0, -0.3, -1.0), [W + 0.6, 0.35, 3.0], "rock_dark", rot=[0, yaw, 0], **ST)
-    ctx.add(n + "_Flow", "box", P(0, 0.02, -1.0), [W, 0.08, 2.9], "water_glow", rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True})
-    for k in range(3):  # layered curtain, slightly spread as it falls
-        ctx.add(f"{n}_Sheet_{k}", "box", P(0, -H, 0.6 + k * 0.5), [W * (1.0 + 0.12 * k), H, 0.2], "water_glow" if k == 0 else "water_sheet", rot=[0, yaw, 0],
-                collision=False, outline=False, mobile={"static": True})
+    n = s["id"]; W = float(s.get("width", 4.0)); y1 = float(s.get("drop_to", -47.5)); H = y - y1; P = _P(x, y, z, yaw); core = s.get("core", "water_glow")
+    if s.get("spout"):  # Stage 193: no deck channel - the water bursts from a rock spout just under the rim and falls from there
+        sp = float(s.get("spout_y", -1.4)); L_ = float(s.get("spout_len", 4.0))
+        ctx.add(n + "_Spout", "strata_rock", P(0, sp - 1.6, 0.4 - L_ / 2), [W + 2.4, 1.6, L_], "rock_dark", rot=[0, yaw, 0], seed=int(s.get("seed", 7)), layers=2, taper=0.1,
+                top_material="moss", engines=["glb"], intentional=["floating"], **ST)
+        ctx.add(n + "_Flow", "box", P(0, sp + 0.02, 0.4 - L_ / 2), [W, 0.08, L_ - 0.4], core, rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True}, intentional=["floating"])
+        H = sp - y1; P0 = P; P = lambda lx, ly, lz: P0(lx, ly + sp, lz)
+    else:
+        ctx.add(n + "_Channel", "box", P(0, -0.3, -1.0), [W + 0.6, 0.35, 3.0], "rock_dark", rot=[0, yaw, 0], **ST)
+        ctx.add(n + "_Flow", "box", P(0, 0.02, -1.0), [W, 0.08, 2.9], core, rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True})
+    for k in range(3 if core == "water_glow" else 2):  # layered curtain, slightly spread as it falls: an opaque glowing core, then translucent sheet(s) in front
+        if k and core != "water_glow": ctx.add(f"{n}_Sheet_{k}", "box", P(0, -H, 0.75), [W * 0.6, H, 0.12], "water_sheet", rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True},
+                                               **({"intentional": ["floating"]} if s.get("spout") else {})); continue  # Stage 193: rainbow core: one narrow veil, the colours stay readable
+        ctx.add(f"{n}_Sheet_{k}", "box", P(0, -H, 0.6 + k * 0.5), [W * (1.0 + 0.12 * k), H, 0.2], core if k == 0 else "water_sheet", rot=[0, yaw, 0],
+                collision=False, outline=False, mobile={"static": True}, **({"intentional": ["floating"]} if s.get("spout") else {}))
     for k in range(7):
         ctx.add(f"{n}_Foam_{k}", "ball", P(-W / 2 + k * W / 6, -H - 0.6, 1.6 + (k % 2) * 0.8), [2.2, 1.6, 2.2], "foam", collision=False, outline=False, mobile={"static": True})
     ctx.add(n + "_Pool", "cylinder", P(0, -H - 0.4, 3.5), [W * 3.0, 0.3, W * 2.2], "water", sections=16, collision=False, outline=False, mobile={"static": True})
@@ -356,7 +394,8 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
     if ORG:  # one heightfield (lake basins + river channels carved below the water line) under ONE water plane: organic, linked lakes
         rg2 = np.random.default_rng(int(s.get("seed", 9)) + 1)
         basins = [[lx - ox, lz - oz, w * 0.62, d * 0.62, 3.0] for lx, lz, w, d in LAKES] + \
-                 [[float(rg2.uniform(-120, 160)), float(rg2.uniform(-180, 180)), float(rg2.uniform(10, 24)), float(rg2.uniform(8, 18)), 2.0] for _ in range(int(s.get("ponds", 7)))]
+                 [[float(rg2.uniform(-120, 160)), float(rg2.uniform(-180, 180)), float(rg2.uniform(10, 24)), float(rg2.uniform(8, 18)), 2.0] for _ in range(int(s.get("ponds", 7)))] + \
+                 [[bx - ox, bz - oz, rx, rz, 2.5] for bx, bz, rx, rz in s.get("plunge_pools", [])]  # Stage 193: under the plateau's waterfalls
         ctx.add(n + "_Terrain", "valley_floor", [ox, F, oz], [360.0, 7.0, 420.0], "rock_dark", top_material="valley_grass", seed=int(s.get("seed", 9)), res=8.0,
                 basins=basins, channels=[[[[a - ox, b - oz] for a, b in pts], 9.0, 2.0]], **EG, **ST)
         ctx.add(n + "_Water", "box", [ox, F + 0.05, oz], [344.0, 0.1, 404.0], "lake", collision=False, outline=False, mobile={"static": True}, **EG)
@@ -374,7 +413,7 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
             ctx.add(f"{n}_Mesa_{k}", "strata_rock", [cx, F - 2.0, cz], [cw * 1.4, h + 2.0, md], "rock", rot=[0, yw, 0], seed=100 + k,
                     layers=int(rg.integers(5, 8)), taper=tp, overhang=0.06 if k % 3 == 0 else 0.0, top_material="moss", intentional=["floating"], **EG, **ST)
             if k % 2 == 0:
-                fo = md / 2 * (1 - tp * 0.5) + 0.5; ctx.add(f"{n}_MesaFall_{k}", "box", [cx - fo * math.cos(a), F, cz - fo * math.sin(a)], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, yw, 0],
+                fo = md / 2 * (1 - tp * 0.5) + 0.5; ctx.add(f"{n}_MesaFall_{k}", "box", [cx - fo * math.cos(a), F, cz - fo * math.sin(a)], [7.0, h - 1.0, 1.0], s.get("fall_core", "water_glow"), rot=[0, yw, 0],
                                                             collision=False, outline=False, mobile={"static": True}, intentional=["floating"], **EG)
         ctx.add(f"{n}_Cliff_{k}", "box", [cx, F, cz], [cw, h, 30], "rock", rot=[0, yw, 0], **ER, **ST)
         ctx.add(f"{n}_CliffTop_{k}", "box", [cx, F + h, cz], [ctw, 1.5, 30], "moss", rot=[0, yw, 0], **ER, **ST)
@@ -396,7 +435,7 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
                         point=rg.uniform(1.4, 2.4), top_material="moss", intentional=["floating"], **EG, **ST)
         for t in range(3): ctx.add(f"{n}_Isle_{k}_{t}", "cylinder", [ix, iy - 3.0 - 3.0 * t, iz], [2 * rr * (1 - 0.3 * t), 3.0, 2 * rr * (1 - 0.3 * t)], "rock" if t else "moss", sections=8, **ER, **ST)
         _cherry(ctx, f"{n}_IsleTree_{k}", ix, iy, iz, rg.uniform(1.2, 2.0), rg)
-        if k % 2: ctx.add(f"{n}_IsleFall_{k}", "box", [ix + rr * 0.7, iy - 29.8, iz], [2.0, 30.0, 0.5], "water_sheet", collision=False, outline=False, mobile={"static": True})
+        if k % 2: ctx.add(f"{n}_IsleFall_{k}", "box", [ix + rr * 0.7, iy - 29.8, iz], [2.0, 30.0, 0.5], s.get("fall_core", "water_sheet") if ORG else "water_sheet", collision=False, outline=False, mobile={"static": True})
     for k in range(int(s.get("mesas", 0))):  # Stage 193: far layered mesas: silhouettes stepping back into the haze
         a = math.radians(-80 + k * 160 / max(1, int(s["mesas"]) - 1) + rg.uniform(-6, 6)); R = rg.uniform(330, 430); cx, cz = R * math.cos(a), R * math.sin(a)
         ctx.add(f"{n}_FarMesa_{k}", "strata_rock", [cx, F - 4.0, cz], [rg.uniform(60, 120), rg.uniform(60, 150), rg.uniform(50, 90)], "rock_dark", rot=[0, rg.uniform(0, 360), 0],
@@ -415,6 +454,65 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
     ctx.add(n + "_Planet", "ball", [pl[0], pl[1] - pl[3] / 2, pl[2]], [pl[3], pl[3], pl[3]], "planet", **FL, **EN)
     ctx.add(n + "_PlanetRing", "cylinder", [pl[0], pl[1] - 2.0, pl[2]], [pl[3] * 1.7, 2.0, pl[3] * 1.7], "planet_ring", rot=[18, 0, 12], sections=24, hole=pl[3] * 0.62, hole_res=24, **FL, **EN)
     ctx.notes.append(f"{n}: valley scenery (lakes, cliffs, falls, {int(s.get('trees', 60))} cherry trees, bridges, islands, city, arch, planet)")
+
+
+@structure("star_fountain", pad=False)
+def star_fountain(ctx, s, x, y, z, yaw):
+    """Stage 193: the plaza's centrepiece - a star-shaped stone basin edged in neon, glowing water, a pedestal with a
+    bowl pouring a ring curtain, and a big glowing star on top. "radius" (star tip radius)."""
+    n = s["id"]; r = float(s.get("radius", 4.5)); P = _P(x, y, z, yaw)
+    # sticker3d stars lie flat with rot x -90: they span y +-d/2 and z -size..0 about the node, hence the offsets
+    ctx.add(n + "_Glow", "sticker3d", P(0, 0.29, r + 0.3), [2 * r + 0.6, 2 * r + 0.6, 0.5], "neon_pink", icon="star", rot=[-90, yaw, 0], **VS)
+    ctx.add(n + "_Basin", "sticker3d", P(0, 0.36, r), [2 * r, 2 * r, 0.7], "fountain_stone", icon="star", rot=[-90, yaw, 0], **ST)
+    ctx.add(n + "_Water", "sticker3d", P(0, 0.74, r - 0.5), [2 * r - 1.0, 2 * r - 1.0, 0.06], "fountain_water", icon="star", rot=[-90, yaw, 0], collision=False, outline=False, mobile={"static": True})
+    ctx.add(n + "_Pedestal", "cylinder", P(0, 0.7, 0), [1.0, 2.4, 1.0], "fountain_stone", sections=10, **ST)
+    ctx.add(n + "_Bowl", "cylinder", P(0, 3.1, 0), [3.2, 0.35, 3.2], "fountain_stone", sections=14, **ST)
+    ctx.add(n + "_BowlWater", "cylinder", P(0, 3.42, 0), [2.9, 0.06, 2.9], "fountain_water", sections=14, collision=False, outline=False, mobile={"static": True})
+    ctx.add(n + "_Curtain", "cylinder", P(0, 0.75, 0), [3.1, 2.35, 3.1], "water_sheet", sections=14, hole=1.45, hole_res=14, collision=False, outline=False, mobile={"static": True})
+    ctx.add(n + "_Column", "cylinder", P(0, 3.45, 0), [0.4, 1.4, 0.4], "fountain_stone", sections=8, **VS)
+    ctx.add(n + "_Star", "sticker3d", P(0, 4.8, 0), [2.4, 2.4, 0.5], "neon_yellow", icon="star", rot=[0, yaw, 0], intentional=["floating"], **VS)
+    ctx.add(n + "_StarBack", "sticker3d", P(0, 4.8, 0), [2.4, 2.4, 0.5], "neon_yellow", icon="star", rot=[0, yaw + 90, 0], intentional=["floating"], **VS)
+
+
+@structure("plaza_dressing", pad=False)
+def plaza_dressing(ctx, s, x, y, z, yaw):
+    """Stage 193: outdoor cafe dressing - transparent dining domes (glass shells with a table, stools and a neon ring;
+    open: walk in), parasol tables, lantern posts with paper lanterns and fairy-light strings between them.
+    Positions are absolute [x, z] lists: "domes", "tables", "lanterns" (posts in order: strings run post to post)."""
+    n = s["id"]; rg = np.random.default_rng(int(s.get("seed", 12)))
+    for k, (dx, dz) in enumerate(s.get("domes", [])):
+        ctx.add(f"{n}_Dome_{k}", "dome_shell", [dx, y, dz], [5.6, 3.4, 5.6], "dome_glass", double_sided=True, sections=24, rings=7, collision=False, outline=False, mobile={"static": True})
+        ctx.add(f"{n}_DomeRing_{k}", "cylinder", [dx, y, dz], [5.8, 0.16, 5.8], "neon_pink", sections=24, hole=2.75, hole_res=24, **VS)
+        ctx.add(f"{n}_DomeTop_{k}", "ball", [dx, y + 3.3, dz], [0.35, 0.35, 0.35], "neon_cyan", subdiv=1, **FL)
+        ctx.add(f"{n}_DomeTable_{k}", "cylinder", [dx, y, dz], [1.3, 0.75, 1.3], "counter", sections=10, **ST)
+        ctx.add(f"{n}_DomeTableTop_{k}", "cylinder", [dx, y + 0.75, dz], [1.5, 0.06, 1.5], "plaster_pink", sections=12, **VS)
+        for j in range(4):
+            a = j * math.pi / 2 + 0.4; ctx.add(f"{n}_DomeStool_{k}_{j}", "cylinder", [dx + 1.4 * math.cos(a), y, dz + 1.4 * math.sin(a)], [0.6, 0.45, 0.6], "sofa_pink", sections=8, **ST)
+        ctx.add(f"{n}_DomeCup_{k}", "cylinder", [dx + 0.2, y + 0.81, dz], [0.2, 0.32, 0.2], "tea_taro", sections=8, **VS)
+    for k, (tx, tz) in enumerate(s.get("tables", [])):
+        ctx.add(f"{n}_Table_{k}", "cylinder", [tx, y, tz], [0.25, 0.74, 0.25], "timber", sections=6, **ST)
+        ctx.add(f"{n}_TableTop_{k}", "cylinder", [tx, y + 0.74, tz], [1.2, 0.06, 1.2], "check_pink" if k % 2 else "plaster_violet", sections=12, **VS)
+        ctx.add(f"{n}_Pole_{k}", "cylinder", [tx, y + 0.8, tz], [0.08, 1.7, 0.08], "timber", sections=6, **VS)
+        ctx.add(f"{n}_Parasol_{k}", "dome", [tx, y + 2.45, tz], [2.6, 0.7, 2.6], ["blossom_deep", "plaster_violet", "neon_cyan"][k % 3] if k % 3 != 2 else "blossom", sections=10, **FL)
+        for j in range(3):
+            a = j * 2 * math.pi / 3 + rg.uniform(0, 1); ctx.add(f"{n}_Chair_{k}_{j}", "cylinder", [tx + 1.05 * math.cos(a), y, tz + 1.05 * math.sin(a)], [0.5, 0.45, 0.5], "sofa_pink" if j % 2 else "plaster_violet", sections=8, **ST)
+    L = s.get("lanterns", [])
+    for k, (lx, lz) in enumerate(L):
+        ctx.add(f"{n}_LampPost_{k}", "cylinder", [lx, y, lz], [0.18, 3.4, 0.18], "timber", sections=6, **ST)
+        ctx.add(f"{n}_LampArm_{k}", "box", [lx, y + 3.3, lz], [0.9, 0.1, 0.1], "timber", **VS)
+        ctx.add(f"{n}_Lantern_{k}", "ball", [lx + 0.35, y + 2.75, lz], [0.55, 0.7, 0.55], "lantern_glow" if k % 2 else "neon_pink", subdiv=1, **FL)
+        ctx.add(f"{n}_LanternCap_{k}", "cylinder", [lx + 0.35, y + 3.08, lz], [0.3, 0.1, 0.3], "timber", sections=6, **FL)
+    for k in range(len(L) - 1):  # fairy-light strings, a catenary from post k to post k+1
+        (ax, az), (bx, bz) = L[k], L[k + 1]; dist = math.hypot(bx - ax, bz - az)
+        if dist > 16: continue
+        m = max(3, int(dist / 0.9))
+        for j in range(1, m):
+            t = j / m; sag = 0.9 * 4 * t * (1 - t)
+            ctx.add(f"{n}_String_{k}_{j:02d}", "ball", [ax + (bx - ax) * t, y + 3.35 - sag, az + (bz - az) * t], [0.16, 0.16, 0.16], ["neon_yellow", "neon_pink", "neon_cyan", "neon_white"][j % 4], subdiv=1, **FL)
+        for j in range(4):  # the wire: four straight pieces along the sag
+            t0, t1 = j / 4, (j + 1) / 4; p0 = [ax + (bx - ax) * t0, y + 3.35 - 0.9 * 4 * t0 * (1 - t0), az + (bz - az) * t0]; p1 = [ax + (bx - ax) * t1, y + 3.35 - 0.9 * 4 * t1 * (1 - t1), az + (bz - az) * t1]
+            seg = math.dist(p0, p1); pit = math.degrees(math.asin((p1[1] - p0[1]) / seg)); yw = math.degrees(math.atan2(bx - ax, bz - az))
+            ctx.add(f"{n}_Wire_{k}_{j}", "box", [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 0.02, (p0[2] + p1[2]) / 2], [0.04, 0.04, seg + 0.05], "timber", rot=[-pit, yw, 0], **FL)
 
 
 @structure("stair_flight", pad=False)

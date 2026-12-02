@@ -344,6 +344,80 @@ def k_glow(S, rng, c, m):
     return dict(alb=alb, h=core, rough=0.2, metal=0.0, emit=np.clip(0.4 + core, 0, 1), nstr=0.3)
 
 
+def k_rainbow_falls(S, rng, c, m):
+    """Stage 193: a waterfall sheet in hue bands across u (cyclic palette: cyan / magenta / violet / gold by default),
+    with long vertical streaks and white-hot highlights; tiles both ways (u: integer frequencies, v: streaks only
+    vary slowly). Scrolled down by a liquid_flow effect; strongly emissive (the falls glow in the dusk)."""
+    x, y = _xy(S); pal = np.array(m.get("palette", [[0.2, 0.95, 1.0], [1.0, 0.3, 0.8], [0.62, 0.35, 1.0], [1.0, 0.82, 0.3]]), float); n = len(pal)
+    f = (x * n * int(m.get("bands", 1))) % n; i0 = np.floor(f).astype(int) % n; t = f - np.floor(f); t = t * t * (3 - 2 * t)
+    col = pal[i0] * (1 - t[..., None]) + pal[(i0 + 1) % n] * t[..., None]
+    st = np.zeros((S, S))
+    for k in range(9):
+        fq = int(rng.integers(6, 40)); ph = rng.uniform(0, 1); amp = rng.uniform(0.3, 1.0)
+        st += amp * np.cos(2 * np.pi * (fq * x + ph + 0.05 * np.sin(2 * np.pi * (y * int(rng.integers(1, 3)) + rng.uniform(0, 1)))))
+    st = (st - st.min()) / (np.ptp(st) + 1e-6)
+    wave = 0.5 + 0.5 * np.cos(2 * np.pi * (y * 3 + 0.3 * np.cos(2 * np.pi * x * 2)))  # foam bands moving down with the scroll
+    hi = np.clip((st - 0.72) * 3.5, 0, 1) * (0.6 + 0.4 * wave)
+    alb = np.clip(col * (0.55 + 0.6 * st)[..., None] + hi[..., None] * 0.6, 0, 1)
+    return dict(alb=alb, h=st, rough=0.15, metal=0.0, emit=np.clip(0.55 + 0.6 * st + hi, 0, 1), nstr=0.0)
+
+
+def k_anime_mural(S, rng, c, m):
+    """Stage 193: an ORIGINAL anime-style mural (no existing character): a girl with long lavender-pink hair and
+    twin tails, big starry eyes and a blush, in a black hoodie with pink trim, holding a boba cup - over a starry
+    purple sky with a pale moon, sparkles and hearts, outlined in neon. Drawn with PIL shapes at the panel's
+    proportions ("aspect" w/h) and stretched back to square. Lightly emissive (it glows a little at dusk)."""
+    asp = float(m.get("aspect", 1.6)); W = S; H = int(S / asp); k = W / 1024.0
+    img = Image.new("RGB", (W, H)); px = img.load(); d = ImageDraw.Draw(img)
+    for yy in range(H):  # sky gradient
+        t = yy / max(1, H - 1); col = tuple(int(255 * v) for v in (0.16 + 0.5 * t ** 1.6, 0.06 + 0.12 * t, 0.32 + 0.18 * t))
+        d.line([(0, yy), (W, yy)], fill=col)
+    P = lambda x, y: (x * k, y * k)  # design space 1024 x 640
+    def E(cx, cy, rx, ry, **kw): d.ellipse([P(cx - rx, cy - ry), P(cx + rx, cy + ry)], **kw)
+    def poly(pts, **kw): d.polygon([P(x, y) for x, y in pts], **kw)
+    for _ in range(70):  # stars + sparkles
+        x, y, r = rng.uniform(0, 1024), rng.uniform(0, 420), rng.uniform(1.5, 4)
+        E(x, y, r, r, fill=(255, 240, 255))
+        if r > 3.2: poly([(x, y - 14), (x + 3, y - 3), (x + 14, y), (x + 3, y + 3), (x, y + 14), (x - 3, y + 3), (x - 14, y), (x - 3, y - 3)], fill=(255, 250, 220))
+    E(760, 170, 120, 120, fill=(255, 214, 238))  # the moon
+    E(740, 150, 26, 22, fill=(246, 192, 226)); E(800, 210, 18, 15, fill=(246, 192, 226))
+    def heart(x, y, s, col):
+        E(x - s * 0.5, y, s * 0.55, s * 0.55, fill=col); E(x + s * 0.5, y, s * 0.55, s * 0.55, fill=col); poly([(x - s * 1.02, y + s * 0.18), (x + s * 1.02, y + s * 0.18), (x, y + s * 1.35)], fill=col)
+    for x, y, s in ((140, 120, 26), (900, 380, 22), (210, 470, 18), (860, 70, 16), (110, 360, 14)): heart(x, y, s, (255, 80, 190))
+    cx = 470
+    hair, hair_d = (214, 150, 236), (168, 104, 210)
+    poly([(cx - 190, 250), (cx - 290, 420), (cx - 300, 600), (cx - 250, 640), (cx - 200, 470), (cx - 150, 300)], fill=hair_d)  # twin tails
+    poly([(cx + 190, 250), (cx + 290, 420), (cx + 300, 600), (cx + 250, 640), (cx + 200, 470), (cx + 150, 300)], fill=hair_d)
+    E(cx - 185, 250, 40, 34, fill=(255, 70, 170)); E(cx + 185, 250, 40, 34, fill=(255, 70, 170))  # bows
+    E(cx, 300, 205, 215, fill=hair)  # hair back
+    poly([(cx - 200, 330), (cx - 230, 560), (cx - 120, 600), (cx - 120, 360)], fill=hair); poly([(cx + 200, 330), (cx + 230, 560), (cx + 120, 600), (cx + 120, 360)], fill=hair)
+    poly([(cx - 230, 640), (cx - 170, 540), (cx + 170, 540), (cx + 230, 640)], fill=(26, 16, 34))  # hoodie
+    d.line([P(cx - 175, 548), P(cx + 175, 548)], fill=(255, 70, 170), width=int(10 * k))
+    poly([(cx - 40, 520), (cx + 40, 520), (cx + 30, 560), (cx - 30, 560)], fill=(255, 226, 222))  # neck
+    E(cx, 380, 150, 160, fill=(255, 230, 226))  # face
+    for i in range(7):  # bangs
+        x0 = cx - 170 + i * 52; poly([(x0, 220), (x0 + 70, 220), (x0 + 40 + rng.uniform(-8, 8), 330 + rng.uniform(-14, 18))], fill=hair)
+    poly([(cx - 175, 215), (cx + 175, 215), (cx + 150, 260), (cx - 150, 260)], fill=hair)
+    for sd in (-1, 1):  # eyes: dark rim, gradient iris, highlights, lashes
+        ex = cx + sd * 66; E(ex, 395, 46, 56, fill=(40, 12, 60)); E(ex, 400, 38, 46, fill=(170, 40, 200)); E(ex, 412, 30, 32, fill=(80, 210, 255))
+        E(ex, 405, 14, 18, fill=(30, 8, 50)); E(ex - sd * 14, 378, 12, 12, fill=(255, 255, 255)); E(ex + sd * 12, 425, 6, 6, fill=(255, 255, 255))
+        poly([(ex - 6, 432), (ex, 418), (ex + 6, 432), (ex, 446)], fill=(255, 255, 230))
+        d.line([P(ex - 48, 350), P(ex + 48, 346)], fill=(40, 12, 60), width=int(8 * k))
+        E(ex + sd * 28, 462, 26, 12, fill=(255, 160, 200))  # blush
+    d.arc([P(cx - 22, 452), P(cx + 22, 482)], 20, 160, fill=(150, 40, 90), width=int(6 * k))  # smile
+    bx, by = cx + 120, 520  # the boba cup in her hand
+    poly([(bx - 46, by - 70), (bx + 46, by - 70), (bx + 36, by + 70), (bx - 36, by + 70)], fill=(250, 190, 225))
+    for j in range(8): E(bx - 26 + (j % 4) * 17, by + 40 + (j // 4) * 16, 8, 8, fill=(40, 20, 34))
+    E(bx, by - 72, 50, 14, fill=(255, 255, 255)); d.line([P(bx + 10, by - 72), P(bx + 30, by - 150)], fill=(0, 240, 255), width=int(12 * k))
+    E(bx - 50, by + 10, 26, 22, fill=(255, 230, 226))  # hand
+    a = np.asarray(img, float) / 255.0
+    lum = a.max(-1); edge = np.abs(np.gradient(lum)[0]) + np.abs(np.gradient(lum)[1])
+    glow = _blur(np.clip(edge * 3, 0, 1), S / 300)[..., None] * np.array(m.get("glow_color", [1.0, 0.35, 0.85]))
+    a = np.clip(a + glow * 0.8, 0, 1)
+    a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS), float) / 255.0
+    return dict(alb=a, h=np.full((S, S), 0.5), rough=0.5, metal=0.0, emit=np.clip(a.max(-1) * float(m.get("glow", 0.45)), 0, 1), nstr=0.0)
+
+
 def k_machinery_panel(S, rng, c, m):
     """Dark industrial panels with recessed lights: red indicator blocks + white vertical light slots (emissive)."""
     d, k = _panels(S, rng, c, m)
