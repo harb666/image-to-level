@@ -1,16 +1,16 @@
 {
  "level": "scene_utopia",
  "assets_kb": {
-  "level.glb": 10754,
-  "mobile/level_mobile.glb": 3495,
-  "mobile/collision.json": 221,
+  "level.glb": 7812,
+  "mobile/level_mobile.glb": 3083,
+  "mobile/collision.json": 223,
   "environment.json": 4,
   "background.glb": 66,
-  "effects.json": 30
+  "effects.json": 31
  },
  "complexity": {
-  "triangles": 222848,
-  "nodes": 2159,
+  "triangles": 165168,
+  "nodes": 2871,
   "materials": 66,
   "heaviest": [
    [
@@ -37,25 +37,25 @@
  },
  "performance": {
   "dev": {
-   "glb_kb": 10754,
-   "triangles": 222728,
-   "draw_calls": 2159,
+   "glb_kb": 7812,
+   "triangles": 165048,
+   "draw_calls": 2871,
    "tex_mem_gpu_mb_est": 7.36
   },
   "mobile": {
    "profile": "balanced",
-   "glb_kb": 3495,
-   "triangles": 204501,
-   "draw_calls": 143,
-   "visible_draw_calls_est": 78.2,
-   "visible_draw_calls_max_est": 131,
-   "tex_mem_gpu_mb_est": 4.36,
-   "materials": 62,
-   "nodes": 144,
+   "glb_kb": 3083,
+   "triangles": 141761,
+   "draw_calls": 65,
+   "visible_draw_calls_est": 37.5,
+   "visible_draw_calls_max_est": 61,
+   "tex_mem_gpu_mb_est": 4.37,
+   "materials": 27,
+   "nodes": 66,
    "colliders": {
-    "colliders": 452,
+    "colliders": 458,
     "hazards": 0,
-    "glb_kb": 269
+    "glb_kb": 273
    },
    "background_kb": 54
   },
@@ -71,7 +71,7 @@
   "counts": {
    "ERROR": 0,
    "WARNING": 8,
-   "INTENTIONAL": 89
+   "INTENTIONAL": 92
   },
   "relations": {
    "explicit": 6,
@@ -81,9 +81,9 @@
   "passed": true
  },
  "navigation": {
-  "standable_area_m2": 176187.7,
-  "reachable_area_m2": 7631.2,
-  "components": 743,
+  "standable_area_m2": 176144.4,
+  "reachable_area_m2": 7587.9,
+  "components": 745,
   "spawns": [
    {
     "id": "spawn",
@@ -93,7 +93,7 @@
      22
     ],
     "standable": true,
-    "clearance_m": 10.88,
+    "clearance_m": 7.88,
     "headroom_m": 99.0,
     "component": 17205
    }
@@ -101,7 +101,7 @@
   "intended_areas": [
    {
     "name": "Ground",
-    "standable_m2": 6099.8,
+    "standable_m2": 6056.4,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -172,29 +172,29 @@
     -42.44,
     -155.64
    ],
-   "message": "Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.10 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.83 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Valley_Cherry_36_Bloom_4",
+   "object": "Valley_Cherry_46_Bloom_4",
    "pos": [
-    138.35,
-    -41.64,
-    135.42
+    85.38,
+    -40.94,
+    143.65
    ],
-   "message": "Valley_Cherry_36_Bloom_4 and Valley_Cherry_36_Bloom_5 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_46_Bloom_4 and Valley_Cherry_46_Bloom_5 share coplanar faces (0.04 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Valley_Cherry_09_Bloom_3",
+   "object": "Valley_Cherry_04_Bloom_3",
    "pos": [
-    63.05,
-    -40.51,
-    -193.67
+    65.31,
+    -39.43,
+    137.7
    ],
-   "message": "Valley_Cherry_09_Bloom_3 and Valley_Cherry_09_Bloom_4 share coplanar faces (0.02 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_04_Bloom_3 and Valley_Cherry_04_Bloom_4 share coplanar faces (0.03 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
@@ -252,24 +252,14 @@
    "message": "Unlock_BatPlush is not supported or attached (0.10 m above Island_Base)"
   },
   {
-   "kind": "mobile_draw_calls",
-   "severity": "warning",
-   "message": "mobile draw calls 143 (> 80)"
-  },
-  {
-   "kind": "mobile_visible_draw_calls",
-   "severity": "warning",
-   "message": "~78 visible draw calls (estimate, > 60)"
-  },
-  {
    "kind": "triangle_budget",
    "severity": "warning",
-   "message": "222848 triangles (> budget 40000)"
+   "message": "165168 triangles (> budget 40000)"
   },
   {
    "kind": "dev_size",
    "severity": "info",
-   "message": "dev GLB 10754 KB (> 6000)"
+   "message": "dev GLB 7812 KB (> 6000)"
   },
   {
    "kind": "low_ceiling",
@@ -285,7 +275,7 @@
  ],
  "counts": {
   "error": 0,
-  "warning": 11,
+  "warning": 9,
   "info": 2
  },
  "passed": true,

@@ -90,24 +90,24 @@ The scripts find parts by name anywhere under `Workspace.Level`. Rename or move 
   and Roblox's default walk speed and jump work. This scale is not verified in Studio. If it feels off, change
   `metres_per_stud` and re-export.
 - **Measured export:**
-  - 1,869 Parts (including 8 invisible light holders) and 2,439 instances, against our own target of 5,000 parts or
+  - 2,940 Parts (including 9 invisible light holders) and 4,129 instances, against our own target of 5,000 parts or
     fewer (not a Roblox limit).
-  - 394 Neon parts and 70 transparent parts.
-  - 15 SurfaceGui labels and 8 PointLights (café 3, lounge 3, terrace 2; no shadows).
+  - 828 Neon parts and 92 transparent parts.
+  - 16 SurfaceGui labels and 9 PointLights (café 3, lounge 3, terrace 2, star fountain 1; no shadows).
   - No textures or meshes: everything is flat-colour Parts.
-  - The `.rbxlx` file is 1.9 MB.
+  - The `.rbxlx` file is 3.0 MB.
 - **Lighting:** ShadowMap, chosen as the lighter mode for phones. It was not measured against Future. Set
   `lighting.technology` in `roblox.json` to change it.
 - **Other mobile choices:**
-  - StreamingEnabled is off. The place is small (under 2,000 parts), and the valley backdrop reaches about 2,400 studs
+  - StreamingEnabled is off. The place is small (under 3,000 parts), and the valley backdrop reaches about 2,400 studs
     from the café, beyond the default 1,024-stud streaming radius, so streaming would hide the vista.
   - Every part is anchored.
   - Decor has collision turned off.
   - There are at most 8 mist emitters and 10 petal emitters.
   - Customers are 8 or 9 simple parts each, with no physics.
-- **Browser preview:** these budgets apply to the web preview, not to Roblox. The pipeline's checks count 170k
-  triangles in `level.glb` and 111 mobile draw calls, against budgets of 40k and 80. The mobile preview's own HUD
-  shows about 161k triangles.
+- **Browser preview:** these budgets apply to the web preview, not to Roblox. The pipeline's checks count 165k
+  triangles in `level.glb` and 65 mobile draw calls (143 before the palette atlas below), against budgets of 40k and 80.
+  The mobile GLB is 3,083 KB and has 141.8k triangles.
 
 ## What was checked, and what was not
 
@@ -140,13 +140,29 @@ The Roblox Luau toolchain could not be run here (running the downloaded `luau` b
 - That the Cylinder axis is local X (the export is built that way and the round-trip check agrees, but no Studio check
   was run).
 
-The browser preview looks richer than the raw place:
-- The BOBA TEA BAR sign, the sticker mural and the glitch screens are generated textures in the preview. In Roblox they
-  are flat colours plus SurfaceGui text.
-- The mountain-ring background, the drifting petal cloud and the neon pulse animation exist only in the preview. In
-  Roblox the server adds a few petal and mist emitters instead, and the sky is Roblox's default with tinted lighting.
-- The preview always shows every unlockable decoration. In Roblox they appear only while someone present owns them.
-- The preview's sunset haze makes the green lawn look pale grey-green.
+The browser preview looks richer than the raw place. The level data is shared: every structure (cliffs, valley, falls,
+fountain, plaza, planting) is generated once and both engines read it. Objects can be tagged `"engines": ["glb"]` or
+`["roblox"]` when one engine needs its own version. These parts are **preview-only** (Roblox gets the simpler
+equivalent shown):
+- **Cosmic sky:** the gas giant with rings, the moon, the nebula and the star field are a painted sky texture plus a
+  sky-body sprite. Roblox keeps its default sky with tinted lighting.
+- **Layered cliffs, mesas and islands:** these are faceted strata meshes. Roblox gets stacked rock blocks
+  (`Cliffs_Rock_*`, `_Strata` replaced by boxes).
+- **Valley:** the valley floor is a heightfield with carved lakes and channels, under one shared water plane. Roblox
+  gets the earlier flat floor, lake and river parts.
+- **Rainbow waterfalls:** the scrolling, glowing rainbow texture, the lake shimmer, the falls mist and splash particles,
+  and the fountain spray are all preview-only. In Roblox the falls are flat Neon parts.
+- **Textures:** the BOBA TEA UTOPIA sign, the anime mural, the tiled roofs, the lavender plaza tiles and the glitch
+  screens are generated textures. In Roblox they are flat colours plus SurfaceGui text.
+- **Preview-only animation and backdrop:** the mountain-ring background, the drifting petal cloud, the neon and
+  lantern pulse, and the star-fountain pulse. In Roblox the server adds a few petal and mist emitters instead.
+- **Mobile preview performance features:**
+  - a palette atlas: the flat colours share one textured material, giving fewer draw calls;
+  - adaptive render resolution: the pixel ratio steps between 0.75 and the chosen quality's cap to hold about
+    55 FPS.
+  Roblox does its own batching and resolution scaling.
+- **Unlockables:** the preview always shows every unlockable decoration. In Roblox they appear only while someone
+  present owns them.
 
 ## Original content
 

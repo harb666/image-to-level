@@ -1,10 +1,10 @@
 # Geometry: scene_utopia - PASSED
 
-{'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 89} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 7
+{'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 92} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 7
 
-- **WARNING** [overlap] Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.10 m², different materials): z-fighting flicker (repair: nudge)
-- **WARNING** [overlap] Valley_Cherry_36_Bloom_4 and Valley_Cherry_36_Bloom_5 share coplanar faces (0.12 m², different materials): z-fighting flicker (repair: nudge)
-- **WARNING** [overlap] Valley_Cherry_09_Bloom_3 and Valley_Cherry_09_Bloom_4 share coplanar faces (0.02 m², different materials): z-fighting flicker (repair: nudge)
+- **WARNING** [overlap] Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.83 m², different materials): z-fighting flicker (repair: nudge)
+- **WARNING** [overlap] Valley_Cherry_46_Bloom_4 and Valley_Cherry_46_Bloom_5 share coplanar faces (0.04 m², different materials): z-fighting flicker (repair: nudge)
+- **WARNING** [overlap] Valley_Cherry_04_Bloom_3 and Valley_Cherry_04_Bloom_4 share coplanar faces (0.03 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Cliffs_Spur_034 and Cliffs_Strata_034 share coplanar faces (0.45 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Cliffs_Spur_020 and Cliffs_Strata_020 share coplanar faces (0.36 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Cliffs_Spur_005 and Cliffs_Strata_006 share coplanar faces (0.32 m², different materials): z-fighting flicker (repair: nudge)
@@ -71,9 +71,12 @@
 - **INTENTIONAL** [support] Terrace_Dressing_Bulb_43 floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_Bulb_44 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Mesa_8 floats (declared intentional)
+- **INTENTIONAL** [support] Valley_Cherry_09_Bloom_2 floats (declared intentional)
+- **INTENTIONAL** [support] Valley_Cherry_41_Bloom_1 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Cherry_51_Bloom_4 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Isle_1 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_Isle_2 floats (declared intentional)
+- **INTENTIONAL** [support] Valley_IsleTree_2_Bloom_4 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_IsleTree_4_Bloom_1 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_FarMesa_0 floats (declared intentional)
 - **INTENTIONAL** [support] Valley_FarMesa_1 floats (declared intentional)

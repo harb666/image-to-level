@@ -36,12 +36,12 @@ def _heart(ctx, nm, c, r, yaw, mat, **kw):
     ctx.add(nm + "_Point", "box", P(0, -r * 0.35, 0), [r * 1.22, r * 1.22, r * 0.62], mat, rot=[0, yaw, 45], **kv)
 
 
-def _cherry(ctx, nm, x, y, z, s, rg, deep=False):
+def _cherry(ctx, nm, x, y, z, s, rg, deep=False, sub=None):
     """A cherry blossom tree: a leaning trunk, two branches, 4-6 blossom balls."""
     ctx.add(nm + "_Trunk", "cylinder", [x, y, z], [0.5 * s, 3.2 * s, 0.5 * s], "bark", sections=6, rot=[rg.uniform(-6, 6), 0, rg.uniform(-6, 6)], **ST)
     for k in range(int(rg.integers(4, 7))):
         a = rg.uniform(0, 2 * math.pi); rr = rg.uniform(0.6, 1.6) * s; hy = y + rg.uniform(2.8, 4.2) * s; d = rg.uniform(1.6, 2.6) * s
-        ctx.add(f"{nm}_Bloom_{k + 1}", "ball", [x + rr * math.cos(a), hy - d / 2, z + rr * math.sin(a)], [d, d * 0.85, d], "blossom_deep" if (deep or k % 3 == 0) else "blossom", **FL)
+        ctx.add(f"{nm}_Bloom_{k + 1}", "ball", [x + rr * math.cos(a), hy - d / 2, z + rr * math.sin(a)], [d, d * 0.85, d], "blossom_deep" if (deep or k % 3 == 0) else "blossom", **({"subdiv": sub} if sub is not None else {}), **FL)
 
 
 # ------------------------------------------------------------------ cliffs + edges
@@ -194,7 +194,7 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     ctx.add(n + "_SignBack", "box", P(sx_, 5.0, fz + 0.55), [10.5, 3.0, 0.3], "check_black", rot=[0, yaw, 0], **VS)
     ctx.add(n + "_SignFrame", "box", P(sx_, 4.85, fz + 0.52), [10.9, 3.3, 0.2], "neon_pink", rot=[0, yaw, 0], **VS)
     ctx.add(n + "_Sign", "panel", P(sx_, 5.1, fz + 0.72), [10.0, 2.8, 0], "sign_boba", rot=[0, yaw, 0], uv_region="boba",
-            roblox_text={"text": s.get("sign_text", "BOBA TEA BAR"), "color": "#FF4FD8", "font": "FredokaOne", "stroke": 0.0, "brightness": 3}, **VS)
+            roblox_text={"text": s.get("sign_text", "BOBA TEA UTOPIA"), "color": "#FF4FD8", "font": "FredokaOne", "stroke": 0.0, "brightness": 3}, **VS)
     cx_ = sx_ + 7.2
     ctx.add(n + "_CupBody", "cylinder", P(cx_, 4.6, fz + 1.0), [1.7, 2.6, 1.7], "cup_glass", sections=12, **VS)
     ctx.add(n + "_CupTea", "cylinder", P(cx_, 4.7, fz + 1.0), [1.5, 1.9, 1.5], "tea_pink", sections=12, **VS)
@@ -422,7 +422,7 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
             ctx.add(f"{n}_Fall_{k}", "box", [ix, F, iz], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, math.degrees(math.atan2(cx, cz)), 0], collision=False, outline=False, mobile={"static": True}, **ER)
     for k in range(int(s.get("trees", 60))):  # cherry blossom groves on the valley floor
         r = rg.uniform(70, 220); a = rg.uniform(-1.3, 1.3); tx, tz = r * math.cos(a), r * math.sin(a)
-        _cherry(ctx, f"{n}_Cherry_{k:02d}", tx, F, tz, rg.uniform(1.6, 2.6), rg)
+        _cherry(ctx, f"{n}_Cherry_{k:02d}", tx, F, tz, rg.uniform(1.6, 2.6), rg, sub=s.get("tree_subdiv"))  # Stage 193: "tree_subdiv" 1 = 80-tri blooms (seen from 50 m+)
     for k, (ax, az, bx, bz) in enumerate(((80, -60, 160, -20), (150, 40, 205, 90), (60, 70, 120, 120))):  # aqueduct bridges
         L = math.hypot(bx - ax, bz - az); yw = math.degrees(math.atan2(bx - ax, bz - az)); hb = 18.0
         ctx.add(f"{n}_Bridge_{k}", "box", [(ax + bx) / 2, F + hb, (az + bz) / 2], [4.0, 1.8, L], "stone", rot=[0, yw, 0], **ST)
@@ -434,7 +434,7 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
         if ORG: ctx.add(f"{n}_Isle_{k}", "strata_rock", [ix, iy - 6.0, iz], [2 * rr, 6.0, 2 * rr * rg.uniform(0.75, 1.0)], "rock", seed=200 + k, layers=3, taper=-0.5,
                         point=rg.uniform(1.4, 2.4), top_material="moss", intentional=["floating"], **EG, **ST)
         for t in range(3): ctx.add(f"{n}_Isle_{k}_{t}", "cylinder", [ix, iy - 3.0 - 3.0 * t, iz], [2 * rr * (1 - 0.3 * t), 3.0, 2 * rr * (1 - 0.3 * t)], "rock" if t else "moss", sections=8, **ER, **ST)
-        _cherry(ctx, f"{n}_IsleTree_{k}", ix, iy, iz, rg.uniform(1.2, 2.0), rg)
+        _cherry(ctx, f"{n}_IsleTree_{k}", ix, iy, iz, rg.uniform(1.2, 2.0), rg, sub=s.get("tree_subdiv"))
         if k % 2: ctx.add(f"{n}_IsleFall_{k}", "box", [ix + rr * 0.7, iy - 29.8, iz], [2.0, 30.0, 0.5], s.get("fall_core", "water_sheet") if ORG else "water_sheet", collision=False, outline=False, mobile={"static": True})
     for k in range(int(s.get("mesas", 0))):  # Stage 193: far layered mesas: silhouettes stepping back into the haze
         a = math.radians(-80 + k * 160 / max(1, int(s["mesas"]) - 1) + rg.uniform(-6, 6)); R = rg.uniform(330, 430); cx, cz = R * math.cos(a), R * math.sin(a)
@@ -513,6 +513,47 @@ def plaza_dressing(ctx, s, x, y, z, yaw):
             t0, t1 = j / 4, (j + 1) / 4; p0 = [ax + (bx - ax) * t0, y + 3.35 - 0.9 * 4 * t0 * (1 - t0), az + (bz - az) * t0]; p1 = [ax + (bx - ax) * t1, y + 3.35 - 0.9 * 4 * t1 * (1 - t1), az + (bz - az) * t1]
             seg = math.dist(p0, p1); pit = math.degrees(math.asin((p1[1] - p0[1]) / seg)); yw = math.degrees(math.atan2(bx - ax, bz - az))
             ctx.add(f"{n}_Wire_{k}_{j}", "box", [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 0.02, (p0[2] + p1[2]) / 2], [0.04, 0.04, seg + 0.05], "timber", rot=[-pit, yw, 0], **FL)
+
+
+def _glow_plant(ctx, nm, x, y, z, s, rg):
+    """A bioluminescent plant: 3-5 thin stems with glowing bulbs (cyan / violet / pink)."""
+    for k in range(int(rg.integers(3, 6))):
+        a = rg.uniform(0, 2 * math.pi); r = rg.uniform(0.05, 0.35) * s; h = rg.uniform(0.4, 1.1) * s
+        ctx.add(f"{nm}_Stem_{k}", "cylinder", [x + r * math.cos(a), y, z + r * math.sin(a)], [0.05 * s, h, 0.05 * s], "moss", sections=4, **VS)
+        ctx.add(f"{nm}_Bulb_{k}", "ball", [x + r * math.cos(a), y + h - 0.05, z + r * math.sin(a)], [0.22 * s, 0.26 * s, 0.22 * s], ["neon_cyan", "neon_violet", "wisteria_glow", "neon_pink"][int(rg.integers(0, 4))], subdiv=0, **FL)
+
+
+@structure("utopia_flora", pad=False)
+def utopia_flora(ctx, s, x, y, z, yaw):
+    """Stage 193: the plateau's planting. "rect" [x0, z0, x1, z1] (the cliff rim): hanging wisteria / blossom curtains
+    and flower clumps all along the rim hide the plateau's edge (skipping "skip" [[x0, z0, x1, z1], ...] where decks and
+    waterfalls are); "beds" [[x0, z0, x1, z1], ...] low flower beds; "trees" [[x, z, scale], ...] cherry trees;
+    "glow" bioluminescent plants per bed. Decor has no collision (tree trunks do)."""
+    n = s["id"]; rg = np.random.default_rng(int(s.get("seed", 17))); x0, z0, x1, z1 = s["rect"]; sk = s.get("skip", [])
+    inside = lambda px, pz: any(a <= px <= c and b <= pz <= d for a, b, c, d in sk)
+    hang = ["wisteria", "wisteria_glow", "blossom_deep", "wisteria", "blossom"]; k = 0
+    for (ax, az, bx, bz, nx, nz) in ((x0, z0, x1, z0, 0, -1), (x1, z0, x1, z1, 1, 0), (x1, z1, x0, z1, 0, 1), (x0, z1, x0, z0, -1, 0)):
+        L = math.hypot(bx - ax, bz - az); m = int(L / float(s.get("spacing", 1.3)))
+        for i in range(m):
+            t = (i + rg.uniform(0.2, 0.8)) / m; px, pz = ax + (bx - ax) * t + nx * rg.uniform(0.3, 0.9), az + (bz - az) * t + nz * rg.uniform(0.3, 0.9)
+            if inside(px, pz): continue
+            k += 1; Lh = rg.uniform(1.0, 4.2)
+            ctx.add(f"{n}_Hang_{k:03d}", "cylinder", [px, y - 0.15 - Lh, pz], [rg.uniform(0.35, 0.6), Lh, rg.uniform(0.35, 0.6)], hang[int(rg.integers(0, len(hang)))], sections=5, **FL)
+            if i % 2 == 0:
+                d = rg.uniform(0.9, 1.7); ctx.add(f"{n}_Clump_{k:03d}", "ball", [px + nx * 0.3, y - d * 0.55, pz + nz * 0.3], [d * 1.3, d, d * 1.3],
+                                                   ["blossom", "blossom_deep", "moss", "wisteria"][int(rg.integers(0, 4))], subdiv=1, **FL)
+            if rg.random() < 0.06: _glow_plant(ctx, f"{n}_RimGlow_{k:03d}", px + nx * 0.6, y - 0.6, pz + nz * 0.6, 1.2, rg)
+    for b, (bx0, bz0, bx1, bz1) in enumerate(s.get("beds", [])):
+        cx, cz, w, d = (bx0 + bx1) / 2, (bz0 + bz1) / 2, bx1 - bx0, bz1 - bz0
+        ctx.add(f"{n}_Bed_{b}", "box", [cx, y, cz], [w, 0.12, d], "moss", **VS)
+        ctx.add(f"{n}_BedRim_{b}", "box", [cx, y, cz], [w + 0.3, 0.08, d + 0.3], "neon_violet", **VS)
+        for j in range(int(w * d / 1.4)):
+            fx, fz = rg.uniform(bx0 + 0.3, bx1 - 0.3), rg.uniform(bz0 + 0.3, bz1 - 0.3); fs = rg.uniform(0.3, 0.55)
+            ctx.add(f"{n}_Flower_{b}_{j:02d}", "ball", [fx, y + 0.1, fz], [fs, fs * 0.8, fs], ["blossom", "blossom_deep", "wisteria", "tea_mango", "neon_white"][int(rg.integers(0, 5))], subdiv=0, **VS)
+        for j in range(int(s.get("glow", 2))):
+            _glow_plant(ctx, f"{n}_Glow_{b}_{j}", rg.uniform(bx0 + 0.5, bx1 - 0.5), y + 0.12, rg.uniform(bz0 + 0.5, bz1 - 0.5), 1.0, rg)
+    for t, (tx, tz, sc) in enumerate(s.get("trees", [])):
+        _cherry(ctx, f"{n}_Tree_{t}", tx, y, tz, sc, rg, deep=t % 2 == 1, sub=1)
 
 
 @structure("stair_flight", pad=False)

@@ -68,6 +68,25 @@ def dedupe_images(path):
     return len(imgs) - len(keep)
 
 
+def quantize_uv(path, prefix):
+    """Stage 193: TEXCOORD_0 of the primitives whose material name starts with prefix -> normalized UNSIGNED_SHORT VEC2
+    (glTF core; 4 bytes a vertex instead of 8). Made for the palette atlas, whose UVs are texel-block centres."""
+    import numpy as np
+    g, binary = _read(path); new, done, vu = {}, set(), {}
+    for a in g.get("accessors", []): vu[a.get("bufferView")] = vu.get(a.get("bufferView"), 0) + 1
+    for me in g.get("meshes", []):
+        for p in me["primitives"]:
+            ai = p["attributes"].get("TEXCOORD_0"); mat = g["materials"][p["material"]] if "material" in p else {}
+            if ai is None or ai in done or not mat.get("name", "").startswith(prefix): continue
+            a = g["accessors"][ai]; bv = g["bufferViews"][a["bufferView"]]
+            if a["componentType"] != 5126 or bv.get("byteStride") or vu[a["bufferView"]] != 1: continue
+            uv = np.frombuffer(_view(binary, bv), "<f4", count=a["count"] * 2, offset=a.get("byteOffset", 0))
+            new[a["bufferView"]] = np.round(np.clip(uv, 0, 1) * 65535).astype("<u2").tobytes()
+            a.update(componentType=5123, normalized=True); [a.pop(k, None) for k in ("byteOffset", "min", "max")]; done.add(ai)
+    if new: _write(path, g, _repack(g, binary, new))
+    return len(done)
+
+
 def _repack(g, binary, new_views):
     """Rebuild the binary chunk; new_views: {bufferView index: replacement bytes}."""
     out, bvs = bytearray(), g["bufferViews"]

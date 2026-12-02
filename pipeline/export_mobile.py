@@ -246,6 +246,32 @@ def _joint_weights(o, V, joints):
     J[:, 0], J[:, 1] = names.index(j[0]), names.index(j[1]); W[:, 0], W[:, 1] = 1 - t, t; return J, W
 
 
+def plain_palette(L, FX, block=8, per_row=16):
+    """Stage 193 (opt-in "mobile": {"plain_atlas": true}): every PLAIN (flat colour, untextured), non-emissive material
+    that no effect animates becomes one 8x8 block of a small sRGB palette texture; materials sharing metal / rough
+    share ONE atlas material, so ~40 flat colours cost ~2 draw calls per cell instead of ~40. Returns
+    {material: (atlas index, uv)} and the atlas materials [(name, PIL image, metal, rough)]."""
+    from PIL import Image
+    fx_mats = {e.get("target_material") for e in FX.get("effects", [])} - {None}
+    cand = sorted(k for k, m in L["materials"].items() if m.get("plain") and not m.get("emissive") and k not in fx_mats and k != "ink" and m.get("alpha") is None)
+    groups = {}
+    for k in cand:
+        m = L["materials"][k]; groups.setdefault((round(float(m.get("metal", 0.2)), 2), round(float(m.get("rough", 0.55)), 2)), []).append(k)
+    out, atlases = {}, []
+    for gi, ((metal, rough), ks) in enumerate(sorted(groups.items())):
+        if len(ks) < 2: continue  # a lone colour gains nothing
+        rows = (len(ks) + per_row - 1) // per_row; S = block * per_row; img = Image.new("RGB", (S, max(block, block * rows))); px = img.load()
+        for i, k in enumerate(ks):
+            mk = L["materials"][k]; cl = [min(1.0, max(0.0, float(v))) for v in mk.get("color", [0.5, 0.5, 0.5])[:3]]
+            if not mk.get("srgb"): cl = [12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055 for v in cl]  # a linear factor -> sRGB texel
+            c = tuple(int(round(v * 255)) for v in cl); bx, by = (i % per_row) * block, (i // per_row) * block
+            for yy in range(by, by + block):
+                for xx in range(bx, bx + block): px[xx, yy] = c
+            out[k] = (len(atlases), ((bx + block / 2) / S, 1 - (by + block / 2) / img.size[1]))  # texel-block centre (trimesh v up)
+        atlases.append((f"plain_atlas_{gi}", img, metal, rough))
+    return out, atlases
+
+
 def export(level_dir, profile=None):
     L = json.load(open(os.path.join(level_dir, "level.json"))); mob = L.get("mobile", {})
     profile = profile or mob.get("profile") or L.get("environment", {}).get("quality", "balanced")
@@ -266,6 +292,9 @@ def export(level_dir, profile=None):
     occ = _occluders(L, level_dir, keep, P) if mob.get("cull_hidden", True) else []
     src = trimesh.load(os.path.join(level_dir, "level.glb"), force="scene")
     scene = trimesh.Scene(); groups, removed, removed_hidden, gone = {}, 0, 0, set(); separate = []; terrain_nodes = []
+    PAL, PMAT = ({}, [])
+    if mob.get("plain_atlas"):
+        PAL, at = plain_palette(L, FX); PMAT = [trimesh.visual.material.PBRMaterial(name=nm, baseColorTexture=img, metallicFactor=mt, roughnessFactor=rf) for nm, img, mt, rf in at]
     for node in src.graph.nodes_geometry:
         M, g = src.graph[node]; m0 = src.geometry[g]; mat = getattr(getattr(m0.visual, "material", None), "name", "")
         if node.startswith("Boundary") or mat == "Collider_invisible": continue  # invisible walls live in collision only
@@ -286,6 +315,8 @@ def export(level_dir, profile=None):
             if hid.any():
                 removed_hidden += int(hid.sum()); m.update_faces(~hid); m.remove_unreferenced_vertices()
                 if not len(m.faces): gone.add(node); continue  # wholly covered: never visible
+        if mat in PAL:  # Stage 193: flat colour -> its palette block in the shared atlas material
+            ai, uv = PAL[mat]; m.visual = trimesh.visual.TextureVisuals(uv=np.tile(uv, (len(m.vertices), 1)), material=PMAT[ai]); mat = PMAT[ai].name
         size = np.ptp(m.bounds, 0); c = m.bounds.mean(0)
         small = size.max() < P["small"] and not by.get(node, {}).get("mobile", {}).get("static")  # "mobile": {"static": true} = architectural detail, merged with the static cell
         if mat == "ink":  # cartoon outline shells: untextured + cheap -> coarse cells (4x), never split off as props (fewer draw calls)
@@ -359,6 +390,9 @@ def export(level_dir, profile=None):
     from glb_tools import slim  # Stage 16: 16-bit indices, no normal / ORM maps on toon materials, unused images dropped
     toon = {k for k, v in L["materials"].items() if v.get("toon")} | {"bg_" + l["id"].lower() for l in L.get("environment", {}).get("background", []) if l.get("toon")}
     slim_report = {os.path.basename(f): slim(f, toon, drop_extras=("source_objects",), webp=P["webp"] or None) for f in (lg, bg) if f}  # Stage 25: merge lists live in the manifest / pick.json
+    if PMAT:
+        from glb_tools import quantize_uv
+        quantize_uv(lg, "plain_atlas_")  # Stage 193: palette UVs as 16-bit
     cols, haz = colliders(L, level_dir)
     json.dump(dict(note="World-space colliders generated from level.json shapes. Godot: BoxShape3D / CylinderShape3D / ConvexPolygonShape3D / "
                         "HeightMapShape3D (cell size = 'cell'). Hazards are areas (Area3D), not solid. Triggers (level exits) are areas too.",

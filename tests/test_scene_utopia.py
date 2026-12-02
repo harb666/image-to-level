@@ -203,3 +203,53 @@ class RobloxApi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UtopiaOverhaul(unittest.TestCase):
+    """Stage 193 (concept image 2 overhaul): mobile palette atlas (fewer draw calls), 16-bit palette UVs, adaptive
+    resolution, deterministic planting without collision."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.L = level(); cls.man = json.load(open(os.path.join(LVL, "mobile", "mobile_manifest.json")))
+        sys.path.insert(0, PIPE)
+        from glb_tools import _read
+        cls.glb = os.path.join(LVL, "mobile", "level_mobile.glb"); cls.g, _ = _read(cls.glb)
+
+    def test_mobile_budget(self):
+        self.assertTrue(self.L["mobile"].get("plain_atlas"))
+        self.assertLessEqual(len(self.man["nodes"]), 80)  # was 143 before the atlas
+        self.assertLessEqual(os.path.getsize(self.glb), 4000 * 1024)
+        self.assertLessEqual(sum(n["triangles"] for n in self.man["nodes"]), 180000)
+
+    def test_palette_atlas_colours_and_uvs(self):
+        from export_mobile import plain_palette
+        fx = json.load(open(os.path.join(LVL, "effects.json")))
+        pal, atl = plain_palette(self.L, fx); self.assertGreaterEqual(len(pal), 20)
+        for k in ("rock", "moss", "bark"):
+            if k not in pal: continue
+            ai, (u, v) = pal[k]; img = atl[ai][1]; px = img.getpixel((int(u * img.size[0]), int((1 - v) * img.size[1])))
+            want = [round(c * 255) for c in self.L["materials"][k]["color"][:3]]  # srgb_plain: the spec colour IS sRGB
+            self.assertTrue(all(abs(a - b) <= 1 for a, b in zip(px, want)), (k, px, want))
+        for k in pal: self.assertFalse(self.L["materials"][k].get("emissive"), k)  # glow keeps its own material
+        mats = [m["name"] for m in self.g["materials"]]; at = [i for i, n in enumerate(mats) if n.startswith("plain_atlas_")]
+        self.assertTrue(at)
+        uv = [self.g["accessors"][p["attributes"]["TEXCOORD_0"]] for me in self.g["meshes"] for p in me["primitives"] if p.get("material") in at]
+        self.assertTrue(uv and all(a["componentType"] == 5123 and a.get("normalized") for a in uv))
+
+    def test_adaptive_resolution_step(self):
+        import shutil, subprocess
+        if not shutil.which("node"): self.skipTest("node not installed")
+        js = ("global.window={};const s=require('fs').readFileSync(process.argv[1],'utf8');"
+              "eval(s.match(/window\\.nextDpr=[\\s\\S]*?return Math\\.min\\(cap,cur\\);\\};/)[0]);const f=window.nextDpr;"
+              "console.log(JSON.stringify([f(1.5,30,1.5),f(1.5,17,1.5),f(1,10,1.5),f(0.75,40,1.5),f(2,5,1.5)]))")
+        r = subprocess.run(["node", "-e", js, os.path.join(PIPE, "viewer.html")], capture_output=True, text=True)
+        self.assertEqual(json.loads(r.stdout), [1.25, 1.5, 1.25, 0.75, 1.5], r.stderr[-300:])  # slow: down; ok: stay; fast: up; floor; cap
+        self.assertIn("adaptive_dpr", self.L["environment"]["render"])
+
+    def test_planting_is_decor(self):
+        fl = [o for o in self.L["objects"] if o["name"].startswith("Flora_")]
+        self.assertGreaterEqual(len(fl), 300)
+        decor = [o for o in fl if not o["name"].split("_")[1] == "Tree"]
+        self.assertTrue(all(o.get("collision") is False for o in decor))
+        self.assertTrue(any("_Tree_" in o["name"] and o["name"].endswith("_Trunk") and o.get("collision", True) for o in fl))

@@ -524,6 +524,134 @@
       "notes": "Stage 193: the illuminated star fountain (concept image 2)"
     },
     {
+      "id": "Flora",
+      "kind": "utopia_flora",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "source": "visible",
+      "seed": 17,
+      "rect": [
+        -48,
+        -38,
+        48,
+        38
+      ],
+      "spacing": 1.3,
+      "glow": 2,
+      "skip": [
+        [
+          46,
+          -3,
+          50,
+          23
+        ],
+        [
+          36,
+          36,
+          48,
+          40
+        ],
+        [
+          -26,
+          36,
+          -18,
+          40
+        ],
+        [
+          12,
+          36,
+          20,
+          40
+        ],
+        [
+          46,
+          -28,
+          50,
+          -20
+        ],
+        [
+          -16,
+          -40,
+          -8,
+          -36
+        ]
+      ],
+      "beds": [
+        [
+          -46.5,
+          33.0,
+          -30.0,
+          36.0
+        ],
+        [
+          -14.0,
+          33.0,
+          6.0,
+          36.0
+        ],
+        [
+          16.0,
+          33.0,
+          34.0,
+          36.0
+        ],
+        [
+          -46.5,
+          2.0,
+          -43.5,
+          16.0
+        ],
+        [
+          -46.5,
+          26.0,
+          -43.5,
+          30.0
+        ],
+        [
+          32.0,
+          22.5,
+          35.0,
+          33.0
+        ]
+      ],
+      "trees": [
+        [
+          -45.0,
+          0.0,
+          1.8
+        ],
+        [
+          -40.5,
+          35.0,
+          2.0
+        ],
+        [
+          -6.0,
+          35.0,
+          1.7
+        ],
+        [
+          28.0,
+          35.0,
+          1.9
+        ],
+        [
+          -45.0,
+          22.0,
+          1.6
+        ],
+        [
+          27.5,
+          24.0,
+          1.6
+        ]
+      ],
+      "notes": "Stage 193: hanging flowers over the rim, flower beds, cherry trees, glowing plants (concept image 2)"
+    },
+    {
       "id": "Cliffs",
       "kind": "cliff_plateau",
       "position": [
@@ -636,7 +764,8 @@
           9.0,
           9.0
         ]
-      ]
+      ],
+      "tree_subdiv": 1
     },
     {
       "id": "Rail_W",
@@ -911,7 +1040,12 @@
         "extent": 2.6,
         "quality": 86
       },
-      "env_intensity": 0.5
+      "env_intensity": 0.5,
+      "adaptive_dpr": {
+        "fps": 55,
+        "min": 0.75,
+        "step": 0.25
+      }
     }
   },
   "spawns": [
@@ -935,7 +1069,8 @@
     "max_passes": 2
   },
   "mobile": {
-    "cell": 160
+    "cell": 160,
+    "plain_atlas": true
   },
   "materials": {
     "variation": false,
