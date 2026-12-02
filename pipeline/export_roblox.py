@@ -225,6 +225,7 @@ def export(level_dir, out=None):
     skip = set(cfg.get("skip_prefixes", [])); min_size = float(cfg.get("min_part_m", 0.0))
     for o in L["objects"]:
         if o["type"] == "group" or not o.get("size") or any(o["name"].startswith(p) for p in skip): continue
+        if "roblox" not in o.get("engines", ("roblox",)): continue  # Stage 193: per-object engine flag (e.g. preview-only sky dressing)
         if min_size and max(o["size"]) < min_size and o["type"] != "boundary": continue
         prims, ap = parts_for(o, Mw(o["name"]), k)
         if ap: approx.append(o["name"])

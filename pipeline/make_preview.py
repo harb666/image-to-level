@@ -38,6 +38,7 @@ envp = os.path.join(lvl, "environment.json")
 if os.path.exists(envp):
     env = json.load(open(envp)); glob["ENV"] = env
     glob["SKY"] = "data:image/jpeg;base64," + b64(os.path.join(lvl, env["sky"]["image"]))
+    if env["sky"].get("bodies"): glob["SKYBODIES"] = {b["id"]: "data:image/webp;base64," + b64(os.path.join(lvl, b["image"])) for b in env["sky"]["bodies"]}  # Stage 193
     if env["files"].get("background"):
         glob["BGGLB"] = b64(P("background.glb")); add_glb_textures(P("background.glb"))
 fxp = P("effects.json")

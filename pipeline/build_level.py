@@ -110,6 +110,9 @@ def outline_hull(m, w):
     vn = h.vertex_normals; h.vertices = h.vertices + vn * w; h.invert(); return h
 
 
+TOP_SPLIT = ("strata_rock", "valley_floor")  # Stage 193: shapes whose flat faces take the object's "top_material" (ledges -> moss / blossom)
+
+
 def build(level_dir):
     L = json.load(open(os.path.join(level_dir, "level.json")))
     TERR = isinstance(L.get("terrain"), dict)  # Stage 9 world terrain (terrain.py): definition in level.json, meshes derived
@@ -131,10 +134,12 @@ def build(level_dir):
         world[o["name"]] = (world.get(parent, np.eye(4)) if parent != base else np.eye(4)) @ T
         if o["type"] == "group":
             scene.graph.update(frame_from=parent, frame_to=o["name"], matrix=T); continue
+        if "glb" not in o.get("engines", ("glb",)): continue  # Stage 193: engine-specific object (e.g. Roblox-only: the preview paints it in the sky)
         mk = "_invisible" if o["type"] == "boundary" else o["material"]
         tile = L["materials"].get(mk, {}).get("tile_m", 2.0)
-        if o["type"] == "terrain":  # smooth-shaded; split into rock (steep) + top material (flat)
+        if o["type"] == "terrain" or (o["type"] in TOP_SPLIT and o.get("top_material")):  # smooth-shaded; split into rock (steep) + top material (flat)
             m = shape(o); uv = m.vertices[:, [0, 2]] / 4.0
+            if o["type"] != "terrain": m = m.copy(); m.unmerge_vertices(); uv = m.vertices[:, [0, 2]] / L["materials"].get(o.get("top_material"), {}).get("tile_m", 4.0)  # Stage 193: faceted
             flat = m.face_normals[:, 1] > 0.85
             for suffix, sel, mm in (("", ~flat, mk), ("_Top", flat, o.get("top_material", mk))):
                 if not sel.any(): continue

@@ -1540,8 +1540,9 @@ def make_material(name, m):
     if name == "_invisible":
         return trimesh.visual.material.PBRMaterial(name="Collider_invisible", baseColorFactor=[1, 0, 0, 0], alphaMode="BLEND"), []
     if m.get("plain"):  # Stage 92: a flat colour, no textures (the mobile slim then drops the UVs and welds the vertices)
-        kw = dict(name=name, baseColorFactor=list(m.get("color", [0.5, 0.5, 0.5])[:3]) + [1.0], metallicFactor=float(m.get("metal", 0.2)), roughnessFactor=float(m.get("rough", 0.55)))
-        if m.get("emissive"): kw["emissiveFactor"] = list(m["emissive"][:3])
+        lin = (lambda c: [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]) if m.get("srgb") else (lambda c: list(c))  # Stage 193: glTF factors are LINEAR
+        kw = dict(name=name, baseColorFactor=lin(m.get("color", [0.5, 0.5, 0.5])[:3]) + [1.0], metallicFactor=float(m.get("metal", 0.2)), roughnessFactor=float(m.get("rough", 0.55)))
+        if m.get("emissive"): kw["emissiveFactor"] = lin(m["emissive"][:3])
         return trimesh.visual.material.PBRMaterial(**kw), []
     d = maps(m); alb = np.clip(d["alb"], 0, 1)
     ao = _ao(d["h"]) if d["nstr"] > 0 else np.ones_like(d["rough"])

@@ -50,6 +50,7 @@ def cliff_plateau(ctx, s, x, y, z, yaw):
     """Rock cliffs dropping from the plateau ("rect" [x0, z0, x1, z1], top y 0) to "base" (the valley floor), jagged
     blocks with mossy lips; "skip" [[x0, z0, x1, z1], ...] leaves gaps (where a terrace juts out)."""
     n = s["id"]; x0, z0, x1, z1 = s["rect"]; base = float(s.get("base", -48.0)); rg = np.random.default_rng(int(s.get("seed", 3))); k = 0
+    if s.get("style") == "strata": return _strata_cliffs(ctx, s, n, x0, z0, x1, z1, base, rg)
     for (ax, az, bx, bz, nx, nz) in ((x0, z0, x1, z0, 0, -1), (x1, z0, x1, z1, 1, 0), (x1, z1, x0, z1, 0, 1), (x0, z1, x0, z0, -1, 0)):
         L = math.hypot(bx - ax, bz - az); m = max(1, int(L / 7.0))
         for i in range(m):
@@ -62,6 +63,29 @@ def cliff_plateau(ctx, s, x, y, z, yaw):
                 ctx.add(f"{n}_Ledge_{k:03d}", "box", [px + nx * (dep - 0.5), ly, pz + nz * (dep - 0.5)], [w * rg.uniform(0.4, 0.8), rg.uniform(2, 5), rg.uniform(2, 4)], "rock_dark", rot=[0, yaw_ + rg.uniform(-10, 10), 0], **ST)
                 ctx.add(f"{n}_Moss_{k:03d}", "box", [px + nx * (dep - 0.5), ly + 4.9, pz + nz * (dep - 0.5)], [w * 0.5, 0.3, 2.0], "moss", rot=[0, yaw_, 0], **VS)
             ctx.add(f"{n}_Lip_{k:03d}", "box", [px + nx * 0.4, -0.35, pz + nz * 0.4], [w, 0.5, 1.6], "moss", rot=[0, yaw_, 0], **VS)
+
+
+def _strata_cliffs(ctx, s, n, x0, z0, x1, z1, base, rg):
+    """Stage 193: organic layered cliffs round the plateau - overlapping strata_rock buttresses (ledges take moss /
+    blossom), lower spurs jutting into the valley, an occasional overhanging crag; tops stay just under the deck."""
+    k = 0; roblox_box = s.get("roblox_boxes", True)
+    for (ax, az, bx, bz, nx, nz) in ((x0, z0, x1, z0, 0, -1), (x1, z0, x1, z1, 1, 0), (x1, z1, x0, z1, 0, 1), (x0, z1, x0, z0, -1, 0)):
+        L = math.hypot(bx - ax, bz - az); m = max(1, int(L / 9.0)); yaw_ = math.degrees(math.atan2(nx, nz))
+        for i in range(m):
+            t = (i + 0.5) / m; px, pz = ax + (bx - ax) * t, az + (bz - az) * t; w = L / m; dep = rg.uniform(10.0, 16.0); k += 1
+            top = -rg.uniform(0.7, 1.0); off = dep / 2 - rg.uniform(1.5, 3.0)
+            ctx.add(f"{n}_Strata_{k:03d}", "strata_rock", [px + nx * off, base, pz + nz * off], [w * rg.uniform(1.5, 1.9), top - base, dep], "rock",
+                    rot=[0, yaw_ + rg.uniform(-6, 6), 0], seed=int(rg.integers(1, 9999)), layers=int(rg.integers(5, 9)), taper=round(float(rg.uniform(-0.05, 0.18)), 3),
+                    overhang=round(float(rg.uniform(0.04, 0.12)) if rg.random() < 0.35 else 0.0, 3), top_material="moss" if rg.random() < 0.7 else "blossom_deep",
+                    engines=["glb"], **ST)
+            if roblox_box:  # Roblox keeps a plain block per segment (the strata mesh is preview-only; the exporter would only box it)
+                ctx.add(f"{n}_Rock_{k:03d}", "box", [px + nx * (dep / 2 - 1.0), base, pz + nz * (dep / 2 - 1.0)], [w + 1.5, -base - 0.3, dep], "rock",
+                        rot=[0, yaw_, 0], engines=["roblox"], **ST)
+            if rg.random() < 0.45:  # a lower spur jutting further out, its ledges green
+                sh = -base * rg.uniform(0.25, 0.6); so = dep + rg.uniform(2.0, 7.0)
+                ctx.add(f"{n}_Spur_{k:03d}", "strata_rock", [px + nx * so, base, pz + nz * so], [w * rg.uniform(0.7, 1.2), sh, rg.uniform(8, 14)], "rock_dark",
+                        rot=[0, yaw_ + rg.uniform(-25, 25), 0], seed=int(rg.integers(1, 9999)), layers=int(rg.integers(3, 6)), taper=0.3, top_material="moss",
+                        engines=["glb"], **ST)
 
 
 @structure("edge_rail", pad=False)
@@ -283,9 +307,13 @@ def island_garden(ctx, s, x, y, z, yaw):
     """The floating island garden under the platform "on": a rock underside tapering into the void, a big cherry tree,
     a swing, lanterns and a neon heart arch."""
     n = s["id"]; R = float(s.get("radius", 8.0)); P = _P(x, y, z, yaw); rg = np.random.default_rng(21)
+    EG, ER = ({"engines": ["glb"]}, {"engines": ["roblox"]}) if s.get("organic") else ({}, {})
+    if s.get("organic"):  # Stage 193: one layered rock with a spiked underside, its rim ledges green (covers the square deck's corners)
+        ctx.add(n + "_Strata", "strata_rock", P(0, -7.0, 0), [2 * R * 1.5, 6.75, 2 * R * 1.5], "rock", seed=31, layers=3, taper=-0.45, point=2.6, segments=12,
+                top_material="moss", intentional=["floating"], **EG, **ST)
     for k in range(5):  # the rock underside, tiers shrinking downwards
-        rr = R * (1.0 - 0.18 * k); ctx.add(f"{n}_Rock_{k}", "cylinder", P(0, -2.0 - 2.0 * k, 0), [2 * rr, 2.1, 2 * rr], "rock" if k % 2 else "rock_dark", rot=[0, 17 * k, 0], sections=8, **ST)
-    ctx.add(n + "_Point", "spire", P(0, -9.9, 0), [R * 0.6, 6.0, R * 0.6], "rock_dark", rot=[180, 0, 0], intentional=["floating"], **ST)  # (the island floats)
+        rr = R * (1.0 - 0.18 * k); ctx.add(f"{n}_Rock_{k}", "cylinder", P(0, -2.0 - 2.0 * k, 0), [2 * rr, 2.1, 2 * rr], "rock" if k % 2 else "rock_dark", rot=[0, 17 * k, 0], sections=8, **ER, **ST)
+    ctx.add(n + "_Point", "spire", P(0, -9.9, 0), [R * 0.6, 6.0, R * 0.6], "rock_dark", rot=[180, 0, 0], intentional=["floating"], **ER, **ST)  # (the island floats)
     q = P(-2.5, 0.1, -2.0); _cherry(ctx, n + "_Tree", q[0], q[1], q[2], 1.6, rg, deep=True)
     ctx.add(n + "_SwingBeam", "box", P(3.0, 3.3, 2.0), [3.4, 0.25, 0.25], "timber", rot=[0, yaw, 0], **VS)
     for sd in (-1, 1):
@@ -321,21 +349,38 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
     lakes and a river, tiers of distant cliffs with waterfalls, cherry blossom groves, stone aqueduct bridges, floating
     islands, a distant neon city with a giant arch ring, a huge planet. Not walkable (except by falling)."""
     n = s["id"]; F = float(s.get("floor", -48.0)); rg = np.random.default_rng(int(s.get("seed", 9))); ox, oz = s.get("origin", [150.0, 0.0])
-    ctx.add(n + "_Floor", "box", [ox, F - 2.0, oz], [360.0, 2.0, 420.0], "valley_grass", **ST)
-    for k, (lx, lz, w, d) in enumerate(((95, -10, 70, 46), (175, 60, 60, 40), (130, 95, 40, 26), (210, -60, 80, 50))):  # lakes
-        ctx.add(f"{n}_Lake_{k}", "box", [lx, F + 0.05, lz], [w, 0.1, d], "lake", collision=False, outline=False, mobile={"static": True})
-        ctx.add(f"{n}_LakeRim_{k}", "box", [lx, F - 0.5, lz], [w + 4, 0.6, d + 4], "moss", **ST)
+    ORG = bool(s.get("organic")); EG, ER = ({"engines": ["glb"]}, {"engines": ["roblox"]}) if ORG else ({}, {})  # Stage 193: organic preview, boxes for Roblox
+    LAKES = ((95, -10, 70, 46), (175, 60, 60, 40), (130, 95, 40, 26), (210, -60, 80, 50))
     pts = [(60, 40), (100, 30), (140, 18), (180, -5), (230, -30), (300, -40)]  # a river between the lakes
+    ctx.add(n + "_Floor", "box", [ox, F - 2.0, oz], [360.0, 2.0, 420.0], "valley_grass", **ER, **ST)
+    if ORG:  # one heightfield (lake basins + river channels carved below the water line) under ONE water plane: organic, linked lakes
+        rg2 = np.random.default_rng(int(s.get("seed", 9)) + 1)
+        basins = [[lx - ox, lz - oz, w * 0.62, d * 0.62, 3.0] for lx, lz, w, d in LAKES] + \
+                 [[float(rg2.uniform(-120, 160)), float(rg2.uniform(-180, 180)), float(rg2.uniform(10, 24)), float(rg2.uniform(8, 18)), 2.0] for _ in range(int(s.get("ponds", 7)))]
+        ctx.add(n + "_Terrain", "valley_floor", [ox, F, oz], [360.0, 7.0, 420.0], "rock_dark", top_material="valley_grass", seed=int(s.get("seed", 9)), res=8.0,
+                basins=basins, channels=[[[[a - ox, b - oz] for a, b in pts], 9.0, 2.0]], **EG, **ST)
+        ctx.add(n + "_Water", "box", [ox, F + 0.05, oz], [344.0, 0.1, 404.0], "lake", collision=False, outline=False, mobile={"static": True}, **EG)
+    for k, (lx, lz, w, d) in enumerate(LAKES):  # lakes
+        ctx.add(f"{n}_Lake_{k}", "box", [lx, F + 0.05, lz], [w, 0.1, d], "lake", collision=False, outline=False, mobile={"static": True}, **ER)
+        ctx.add(f"{n}_LakeRim_{k}", "box", [lx, F - 0.5, lz], [w + 4, 0.6, d + 4], "moss", **ER, **ST)
     for k, (a, b) in enumerate(zip(pts, pts[1:])):
         L = math.hypot(b[0] - a[0], b[1] - a[1]); ctx.add(f"{n}_River_{k}", "box", [(a[0] + b[0]) / 2, F + 0.08, (a[1] + b[1]) / 2], [7.0, 0.1, L + 3.0], "lake",
-                                                         rot=[0, math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])), 0], collision=False, outline=False, mobile={"static": True})
+                                                         rot=[0, math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])), 0], collision=False, outline=False, mobile={"static": True}, **ER)
     for k in range(int(s.get("cliffs", 9))):  # distant cliff tiers with waterfalls
         a = math.radians(-70 + k * 140 / max(1, int(s.get("cliffs", 9)) - 1)); R = rg.uniform(230, 280); cx, cz = R * math.cos(a), R * math.sin(a); h = rg.uniform(30, 70)
-        ctx.add(f"{n}_Cliff_{k}", "box", [cx, F, cz], [rg.uniform(40, 70), h, 30], "rock", rot=[0, math.degrees(math.atan2(cx, cz)), 0], **ST)
-        ctx.add(f"{n}_CliffTop_{k}", "box", [cx, F + h, cz], [rg.uniform(40, 66), 1.5, 30], "moss", rot=[0, math.degrees(math.atan2(cx, cz)), 0], **ST)
+        cw, yw = rg.uniform(40, 70), math.degrees(math.atan2(cx, cz)); ctw = rg.uniform(40, 66)
+        if ORG:  # layered mesas: wider, taller, green ledges; the waterfall pours off the front of the wide base layer
+            md, tp = rg.uniform(45, 70), round(float(rg.uniform(0.05, 0.3)), 3)
+            ctx.add(f"{n}_Mesa_{k}", "strata_rock", [cx, F - 2.0, cz], [cw * 1.4, h + 2.0, md], "rock", rot=[0, yw, 0], seed=100 + k,
+                    layers=int(rg.integers(5, 8)), taper=tp, overhang=0.06 if k % 3 == 0 else 0.0, top_material="moss", intentional=["floating"], **EG, **ST)
+            if k % 2 == 0:
+                fo = md / 2 * (1 - tp * 0.5) + 0.5; ctx.add(f"{n}_MesaFall_{k}", "box", [cx - fo * math.cos(a), F, cz - fo * math.sin(a)], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, yw, 0],
+                                                            collision=False, outline=False, mobile={"static": True}, intentional=["floating"], **EG)
+        ctx.add(f"{n}_Cliff_{k}", "box", [cx, F, cz], [cw, h, 30], "rock", rot=[0, yw, 0], **ER, **ST)
+        ctx.add(f"{n}_CliffTop_{k}", "box", [cx, F + h, cz], [ctw, 1.5, 30], "moss", rot=[0, yw, 0], **ER, **ST)
         if k % 2 == 0:
             ix, iz = cx - 16 * math.cos(a), cz - 16 * math.sin(a)
-            ctx.add(f"{n}_Fall_{k}", "box", [ix, F, iz], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, math.degrees(math.atan2(cx, cz)), 0], collision=False, outline=False, mobile={"static": True})
+            ctx.add(f"{n}_Fall_{k}", "box", [ix, F, iz], [7.0, h - 1.0, 1.0], "water_glow", rot=[0, math.degrees(math.atan2(cx, cz)), 0], collision=False, outline=False, mobile={"static": True}, **ER)
     for k in range(int(s.get("trees", 60))):  # cherry blossom groves on the valley floor
         r = rg.uniform(70, 220); a = rg.uniform(-1.3, 1.3); tx, tz = r * math.cos(a), r * math.sin(a)
         _cherry(ctx, f"{n}_Cherry_{k:02d}", tx, F, tz, rg.uniform(1.6, 2.6), rg)
@@ -347,9 +392,15 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
         ctx.add(f"{n}_BridgeGlow_{k}", "box", [(ax + bx) / 2, F + hb + 1.8, (az + bz) / 2], [0.2, 0.2, L], "neon_cyan", rot=[0, yw, 0], **VS)
     for k in range(int(s.get("islands", 6))):  # floating islands over the valley
         a = rg.uniform(-1.2, 1.2); r = rg.uniform(90, 200); ix, iz = r * math.cos(a), r * math.sin(a); iy = rg.uniform(-10, 30); rr = rg.uniform(6, 14)
-        for t in range(3): ctx.add(f"{n}_Isle_{k}_{t}", "cylinder", [ix, iy - 3.0 - 3.0 * t, iz], [2 * rr * (1 - 0.3 * t), 3.0, 2 * rr * (1 - 0.3 * t)], "rock" if t else "moss", sections=8, **ST)
+        if ORG: ctx.add(f"{n}_Isle_{k}", "strata_rock", [ix, iy - 6.0, iz], [2 * rr, 6.0, 2 * rr * rg.uniform(0.75, 1.0)], "rock", seed=200 + k, layers=3, taper=-0.5,
+                        point=rg.uniform(1.4, 2.4), top_material="moss", intentional=["floating"], **EG, **ST)
+        for t in range(3): ctx.add(f"{n}_Isle_{k}_{t}", "cylinder", [ix, iy - 3.0 - 3.0 * t, iz], [2 * rr * (1 - 0.3 * t), 3.0, 2 * rr * (1 - 0.3 * t)], "rock" if t else "moss", sections=8, **ER, **ST)
         _cherry(ctx, f"{n}_IsleTree_{k}", ix, iy, iz, rg.uniform(1.2, 2.0), rg)
         if k % 2: ctx.add(f"{n}_IsleFall_{k}", "box", [ix + rr * 0.7, iy - 29.8, iz], [2.0, 30.0, 0.5], "water_sheet", collision=False, outline=False, mobile={"static": True})
+    for k in range(int(s.get("mesas", 0))):  # Stage 193: far layered mesas: silhouettes stepping back into the haze
+        a = math.radians(-80 + k * 160 / max(1, int(s["mesas"]) - 1) + rg.uniform(-6, 6)); R = rg.uniform(330, 430); cx, cz = R * math.cos(a), R * math.sin(a)
+        ctx.add(f"{n}_FarMesa_{k}", "strata_rock", [cx, F - 4.0, cz], [rg.uniform(60, 120), rg.uniform(60, 150), rg.uniform(50, 90)], "rock_dark", rot=[0, rg.uniform(0, 360), 0],
+                seed=300 + k, layers=int(rg.integers(4, 8)), taper=round(float(rg.uniform(0.1, 0.4)), 3), top_material="moss", intentional=["floating"], collision=False, outline=False, mobile={"static": True}, **EG)
     cx_, cz_ = s.get("city", [330.0, 20.0])  # the distant neon city + its giant arch ring
     for k in range(18):
         a = rg.uniform(-0.6, 0.6); r = rg.uniform(0, 60); bx, bz = cx_ + r * math.cos(a) * 0.5, cz_ + rg.uniform(-120, 120); h = rg.uniform(30, 110)
@@ -360,9 +411,9 @@ def fantasy_valley(ctx, s, x, y, z, yaw):
         a = math.pi * k / (segs - 1); ax_, ay_ = cx_ - 30, F + Rr * math.sin(a)
         ctx.add(f"{n}_Arch_{k:02d}", "box", [ax_, ay_ - 2.0, cz_ + Rr * math.cos(a)], [6.0 - 0.3 * (k % 2), 4.0 - 0.3 * (k % 2), 2 * Rr * math.sin(math.pi / (segs - 1) / 2) * 1.04 + 0.6], "neon_violet" if k % 2 else "neon_pink",
                 rot=[math.degrees(a) - 90, 0, 0], **FL)
-    pl = s.get("planet", [520.0, 230.0, -260.0, 150.0])
-    ctx.add(n + "_Planet", "ball", [pl[0], pl[1] - pl[3] / 2, pl[2]], [pl[3], pl[3], pl[3]], "planet", **FL)
-    ctx.add(n + "_PlanetRing", "cylinder", [pl[0], pl[1] - 2.0, pl[2]], [pl[3] * 1.7, 2.0, pl[3] * 1.7], "planet_ring", rot=[18, 0, 12], sections=24, hole=pl[3] * 0.62, hole_res=24, **FL)
+    pl = s.get("planet", [520.0, 230.0, -260.0, 150.0]); EN = {"engines": list(s["planet_engines"])} if s.get("planet_engines") else {}  # Stage 193: ["roblox"] when the preview sky paints it
+    ctx.add(n + "_Planet", "ball", [pl[0], pl[1] - pl[3] / 2, pl[2]], [pl[3], pl[3], pl[3]], "planet", **FL, **EN)
+    ctx.add(n + "_PlanetRing", "cylinder", [pl[0], pl[1] - 2.0, pl[2]], [pl[3] * 1.7, 2.0, pl[3] * 1.7], "planet_ring", rot=[18, 0, 12], sections=24, hole=pl[3] * 0.62, hole_res=24, **FL, **EN)
     ctx.notes.append(f"{n}: valley scenery (lakes, cliffs, falls, {int(s.get('trees', 60))} cherry trees, bridges, islands, city, arch, planet)")
 
 

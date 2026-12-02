@@ -419,6 +419,65 @@ def _ring_sweep(rings, cap_start=True, cap_end=True):
     m = trimesh.Trimesh(np.array(V), F, process=True); m.fix_normals(); return m
 
 
+
+def strata_rock(w, h, d, o):
+    """Stage 193: a layered rock mass (mesa, cliff buttress, sea stack, floating island): "layers" strata stacked from
+    y = -1 (buried) to h, each a jittered ring that starts inset and swells outwards, so every layer boundary is a
+    ledge (flat -> gets the object's top_material: moss / blossom) or, with "overhang", a lip hanging over the layer
+    below. "taper" < 0 widens upwards; "point" pulls the bottom into a spike (islands). Footprint w x d, closed."""
+    rng = np.random.default_rng(int(o.get("seed", 4))); n = int(o.get("segments", 11)); L = max(1, int(o.get("layers", 5)))
+    taper, over, point = float(o.get("taper", 0.25)), float(o.get("overhang", 0.0)), float(o.get("point", 0.0))
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False) + rng.uniform(-0.25, 0.25, n) * (2 * np.pi / n)
+    foot = rng.uniform(0.84, 1.0, n)  # one footprint wobble for all layers: reads as one mass
+    th = rng.uniform(0.45, 1.6, L); y0 = -1.0 if point <= 0 else 0.0; ys = y0 + np.r_[0, np.cumsum(th) / th.sum()] * (h - y0)
+    sc = np.array([1 - taper * (i / max(1, L - 1)) + (over if i == L - 1 and over else 0.0) for i in range(L)]) * rng.uniform(0.92, 1.08, L); sc = sc / sc.max()
+    off = np.cumsum(rng.normal(0, 0.035, (L, 2)), 0) * [w, d]; off -= off.mean(0)  # layers drift sideways: no wedding-cake stack
+    rings = []
+    def ring(y, k, jit, c=(0.0, 0.0)):
+        r = foot * k * rng.uniform(1 - jit, 1 + jit, n); return np.c_[c[0] + np.cos(a) * w / 2 * r, np.full(n, y), c[1] + np.sin(a) * d / 2 * r]
+    for i in range(L):
+        inset = rng.uniform(0.8, 0.95) if i else 1.0; top = ys[i + 1] - (0.0 if i == L - 1 else 0.02 * h / L)
+        rings.append(ring(ys[i], sc[i] * inset, 0.05, off[i]))
+        rings.append(ring(ys[i] + (top - ys[i]) * rng.uniform(0.35, 0.65), sc[i] * rng.uniform(0.94, 1.04), 0.09, off[i]))  # a crease mid-wall
+        rings.append(ring(top, sc[i], 0.07, off[i]))
+    top_y = ys[-1]; cap = np.mean(rings[-1], 0); cap[1] = top_y + rng.uniform(0.0, 1.0) * min(0.04 * h, float(o.get("dome_max", 0.25)))
+    if point > 0:  # floating island: the underside narrows to a spike point*h below the base
+        tip = np.array([rng.uniform(-0.1, 0.1) * w, -point * h, rng.uniform(-0.1, 0.1) * d]); rings.insert(0, ring(-point * h * 0.45, 0.45, 0.08))
+    R = len(rings); V = list(np.vstack(rings)); F = []
+    for r in range(R - 1):
+        for k in range(n):
+            a_, b_, c_, d_ = r * n + k, r * n + (k + 1) % n, (r + 1) * n + (k + 1) % n, (r + 1) * n + k; F += [[a_, c_, b_], [a_, d_, c_]]
+    ci = len(V); V.append(cap)
+    for k in range(n): F.append([ci, (R - 1) * n + k, (R - 1) * n + (k + 1) % n])
+    bi = len(V); V.append(tip if point > 0 else np.mean(rings[0], 0))
+    for k in range(n): F.append([bi, (k + 1) % n, k])
+    m = trimesh.Trimesh(np.array(V), np.array(F), process=True); m.fix_normals(); return m
+
+
+def valley_floor(w, h, d, o):
+    """Stage 193: a valley heightfield, w x d, local y 0 = water level. Gentle noise hills up to h, "basins"
+    [[x, z, rx, rz, depth], ...] and "channels" [[[x, z], ...], width, depth] (local metres) carved below 0, so ONE flat
+    water plane at y 0 shows organic, linked lakes and rivers; a skirt closes the edges down to -h."""
+    from sky import fbm3
+    res = float(o.get("res", 6.0)); nx, nz = max(2, int(w / res)), max(2, int(d / res)); sd = int(o.get("seed", 7))
+    X, Z = np.meshgrid(np.linspace(-w / 2, w / 2, nx + 1), np.linspace(-d / 2, d / 2, nz + 1))
+    Y = 0.4 + h * fbm3(X / 70.0, Z / 70.0, 0.37, sd, 4) ** 1.6
+    for bx, bz, rx, rz, dep in o.get("basins", []):
+        q = ((X - bx) / rx) ** 2 + ((Z - bz) / rz) ** 2; wob = 0.75 + 0.5 * fbm3(X / 18.0, Z / 18.0, 1.7, sd + 3, 3)
+        Y = np.minimum(Y, -dep + (dep + 1.2) * np.clip(q / wob, 0, 1.6) ** 1.5)
+    for pts, cw, dep in o.get("channels", []):
+        P = np.asarray(pts, float); dist = np.full(X.shape, 1e9)
+        for (ax, az), (bx, bz) in zip(P, P[1:]):
+            vx, vz = bx - ax, bz - az; t = np.clip(((X - ax) * vx + (Z - az) * vz) / (vx * vx + vz * vz), 0, 1)
+            dist = np.minimum(dist, np.hypot(X - ax - t * vx, Z - az - t * vz))
+        Y = np.minimum(Y, -dep + (dep + 1.0) * np.clip(dist / (cw / 2), 0, 1.5) ** 2)
+    Y[0, :] = Y[-1, :] = Y[:, 0] = Y[:, -1] = -h  # skirt edges
+    V = np.c_[X.ravel(), Y.ravel(), Z.ravel()]; idx = np.arange(V.shape[0]).reshape(Y.shape)
+    a, b, c, e = idx[:-1, :-1].ravel(), idx[:-1, 1:].ravel(), idx[1:, 1:].ravel(), idx[1:, :-1].ravel()
+    F = np.r_[np.c_[a, c, b], np.c_[a, e, c]]
+    return trimesh.Trimesh(V, F, process=True)
+
+
 def rock_arch(w, h, d, o):
     """Natural stone arch along x: span w, top at h, depth d; legs flare, buried 1 m; seeded noise."""
     rng = np.random.default_rng(int(o.get("seed", 3))); t = o.get("thickness", max(1.2, h * 0.2)); nr, ns = 16, 8; rings = []
@@ -953,7 +1012,7 @@ def ribbon(w, h, d, o):
     m = trimesh.Trimesh(np.array(V, float), np.array(F), process=False); m.metadata["uv"] = np.array(UV); return m
 
 
-SHAPES = dict(ball=ball, sticker3d=sticker3d, gem=gem, gear=gear, spike_ball=spike_ball, pole=pole, mace=mace, mace_tips=mace_tips, saw_blade=saw_blade, prism=prism, tv_body=tv_body, fan_rotor=fan_rotor, railing=railing, rail_run=rail_run, ibeam=ibeam, rock=rock, cliff=cliff, arch=arch, pipe_elbow=pipe_elbow, vent=vent, tank=tank, machinery=machinery,
+SHAPES = dict(strata_rock=strata_rock, ball=ball, sticker3d=sticker3d, gem=gem, gear=gear, spike_ball=spike_ball, pole=pole, mace=mace, mace_tips=mace_tips, saw_blade=saw_blade, prism=prism, tv_body=tv_body, fan_rotor=fan_rotor, railing=railing, rail_run=rail_run, ibeam=ibeam, rock=rock, cliff=cliff, arch=arch, pipe_elbow=pipe_elbow, vent=vent, tank=tank, machinery=machinery,
               hip_roof=hip_roof, round_arch=round_arch, battlement=battlement, wedge=wedge,
               stream=stream, channel=channel, berm=berm, rock_arch=rock_arch, cave=cave, overhang=overhang, crystals=crystals, frustum=frustum, dome=dome, pipe_path=pipe_path)
 
@@ -984,6 +1043,7 @@ def make(o, bevel=0.0):
     if t == "band": return band(w, h, d, o)  # open strips by design (not in SHAPES: those are closed solids)
     if t == "ribbon": return ribbon(w, h, d, o)  # Stage 191: light trails (open strip)
     if t == "dome_shell": return dome_shell(w, h, d, o)
+    if t == "valley_floor": return valley_floor(w, h, d, o)  # Stage 193: open heightfield (skirted, no bottom)
     if t == "beam_cone": return beam_cone(w, h, d, o)  # Stage 127: open light shafts  # Stage 126: open by design too (glass / sky shells, double-sided)
     if t in SHAPES: return SHAPES[t](w, h, d, o)
     return None

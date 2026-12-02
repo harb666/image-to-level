@@ -2,8 +2,8 @@
  "level": "scene_utopia",
  "counts": {
   "ERROR": 0,
-  "WARNING": 5,
-  "INTENTIONAL": 55
+  "WARNING": 6,
+  "INTENTIONAL": 65
  },
  "relations": {
   "explicit": 6,
@@ -15,22 +15,22 @@
    "check": "overlap",
    "cls": "WARNING",
    "objects": [
-    "Valley_Cherry_52_Bloom_1",
-    "Valley_Cherry_52_Bloom_3"
+    "Valley_Cherry_59_Bloom_1",
+    "Valley_Cherry_59_Bloom_2"
    ],
-   "message": "Valley_Cherry_52_Bloom_1 and Valley_Cherry_52_Bloom_3 share coplanar faces (0.42 m\u00b2, different materials): z-fighting flicker",
+   "message": "Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.10 m\u00b2, different materials): z-fighting flicker",
    "pos": [
-    73.97,
-    -40.02,
-    70.42
+    62.52,
+    -42.44,
+    -155.64
    ],
    "measured": {
-    "area_m2": 0.418
+    "area_m2": 0.095
    },
    "repair": {
     "action": "nudge",
-    "obj": "Valley_Cherry_52_Bloom_1",
-    "other": "Valley_Cherry_52_Bloom_3",
+    "obj": "Valley_Cherry_59_Bloom_1",
+    "other": "Valley_Cherry_59_Bloom_2",
     "distance": 0.01
    },
    "ambiguous": false,
@@ -40,22 +40,22 @@
    "check": "overlap",
    "cls": "WARNING",
    "objects": [
-    "Valley_Cherry_27_Bloom_1",
-    "Valley_Cherry_27_Bloom_6"
+    "Valley_Cherry_36_Bloom_4",
+    "Valley_Cherry_36_Bloom_5"
    ],
-   "message": "Valley_Cherry_27_Bloom_1 and Valley_Cherry_27_Bloom_6 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker",
+   "message": "Valley_Cherry_36_Bloom_4 and Valley_Cherry_36_Bloom_5 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker",
    "pos": [
-    79.89,
-    -41.33,
-    49.08
+    138.35,
+    -41.64,
+    135.42
    ],
    "measured": {
-    "area_m2": 0.119
+    "area_m2": 0.116
    },
    "repair": {
     "action": "nudge",
-    "obj": "Valley_Cherry_27_Bloom_6",
-    "other": "Valley_Cherry_27_Bloom_1",
+    "obj": "Valley_Cherry_36_Bloom_4",
+    "other": "Valley_Cherry_36_Bloom_5",
     "distance": 0.01
    },
    "ambiguous": false,
@@ -65,22 +65,22 @@
    "check": "overlap",
    "cls": "WARNING",
    "objects": [
-    "Valley_Cherry_07_Bloom_1",
-    "Valley_Cherry_07_Bloom_2"
+    "Valley_Cherry_09_Bloom_3",
+    "Valley_Cherry_09_Bloom_4"
    ],
-   "message": "Valley_Cherry_07_Bloom_1 and Valley_Cherry_07_Bloom_2 share coplanar faces (0.06 m\u00b2, different materials): z-fighting flicker",
+   "message": "Valley_Cherry_09_Bloom_3 and Valley_Cherry_09_Bloom_4 share coplanar faces (0.02 m\u00b2, different materials): z-fighting flicker",
    "pos": [
-    84.99,
-    -41.15,
-    -97.64
+    63.05,
+    -40.51,
+    -193.67
    ],
    "measured": {
-    "area_m2": 0.063
+    "area_m2": 0.021
    },
    "repair": {
     "action": "nudge",
-    "obj": "Valley_Cherry_07_Bloom_1",
-    "other": "Valley_Cherry_07_Bloom_2",
+    "obj": "Valley_Cherry_09_Bloom_4",
+    "other": "Valley_Cherry_09_Bloom_3",
     "distance": 0.01
    },
    "ambiguous": false,
@@ -90,22 +90,22 @@
    "check": "overlap",
    "cls": "WARNING",
    "objects": [
-    "Cliffs_Lip_014",
-    "Cliffs_Rock_014"
+    "Cliffs_Spur_036",
+    "Cliffs_Strata_036"
    ],
-   "message": "Cliffs_Lip_014 and Cliffs_Rock_014 share coplanar faces (0.08 m\u00b2, different materials): z-fighting flicker",
+   "message": "Cliffs_Spur_036 and Cliffs_Strata_036 share coplanar faces (0.45 m\u00b2, different materials): z-fighting flicker",
    "pos": [
-    48.43,
-    -0.11,
-    -34.34
+    -62.47,
+    -35.65,
+    -33.21
    ],
    "measured": {
-    "area_m2": 0.08
+    "area_m2": 0.452
    },
    "repair": {
     "action": "nudge",
-    "obj": "Cliffs_Lip_014",
-    "other": "Cliffs_Rock_014",
+    "obj": "Cliffs_Spur_036",
+    "other": "Cliffs_Strata_036",
     "distance": 0.01
    },
    "ambiguous": false,
@@ -138,6 +138,25 @@
   },
   {
    "check": "support",
+   "cls": "WARNING",
+   "objects": [
+    "Unlock_BatPlush"
+   ],
+   "message": "Unlock_BatPlush is not supported or attached (0.10 m above Island_Base)",
+   "pos": [
+    38.0,
+    1.05,
+    61.0
+   ],
+   "measured": {
+    "hover": 0.10099999403953552
+   },
+   "repair": null,
+   "ambiguous": true,
+   "id": "support:005"
+  },
+  {
+   "check": "support",
    "cls": "INTENTIONAL",
    "objects": [
     "Lounge_Fairy_02"
@@ -151,7 +170,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:005"
+   "id": "support:006"
   },
   {
    "check": "support",
@@ -168,7 +187,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:006"
+   "id": "support:007"
   },
   {
    "check": "support",
@@ -185,7 +204,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:007"
+   "id": "support:008"
   },
   {
    "check": "support",
@@ -202,7 +221,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:008"
+   "id": "support:009"
   },
   {
    "check": "support",
@@ -219,7 +238,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:009"
+   "id": "support:010"
   },
   {
    "check": "support",
@@ -236,7 +255,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:010"
+   "id": "support:011"
   },
   {
    "check": "support",
@@ -253,7 +272,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:011"
+   "id": "support:012"
   },
   {
    "check": "support",
@@ -270,7 +289,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:012"
+   "id": "support:013"
   },
   {
    "check": "support",
@@ -287,7 +306,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:013"
+   "id": "support:014"
   },
   {
    "check": "support",
@@ -304,7 +323,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:014"
+   "id": "support:015"
   },
   {
    "check": "support",
@@ -321,7 +340,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:015"
+   "id": "support:016"
   },
   {
    "check": "support",
@@ -338,7 +357,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:016"
+   "id": "support:017"
   },
   {
    "check": "support",
@@ -355,7 +374,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:017"
+   "id": "support:018"
   },
   {
    "check": "support",
@@ -372,7 +391,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:018"
+   "id": "support:019"
   },
   {
    "check": "support",
@@ -389,7 +408,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:019"
+   "id": "support:020"
   },
   {
    "check": "support",
@@ -406,7 +425,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:020"
+   "id": "support:021"
   },
   {
    "check": "support",
@@ -423,7 +442,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:021"
+   "id": "support:022"
   },
   {
    "check": "support",
@@ -440,7 +459,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:022"
+   "id": "support:023"
   },
   {
    "check": "support",
@@ -457,7 +476,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:023"
+   "id": "support:024"
   },
   {
    "check": "support",
@@ -474,7 +493,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:024"
+   "id": "support:025"
   },
   {
    "check": "support",
@@ -491,7 +510,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:025"
+   "id": "support:026"
   },
   {
    "check": "support",
@@ -508,7 +527,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:026"
+   "id": "support:027"
   },
   {
    "check": "support",
@@ -525,7 +544,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:027"
+   "id": "support:028"
   },
   {
    "check": "support",
@@ -542,7 +561,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:028"
+   "id": "support:029"
   },
   {
    "check": "support",
@@ -559,7 +578,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:029"
+   "id": "support:030"
   },
   {
    "check": "support",
@@ -576,7 +595,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:030"
+   "id": "support:031"
   },
   {
    "check": "support",
@@ -593,7 +612,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:031"
+   "id": "support:032"
   },
   {
    "check": "support",
@@ -610,7 +629,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:032"
+   "id": "support:033"
   },
   {
    "check": "support",
@@ -627,7 +646,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:033"
+   "id": "support:034"
   },
   {
    "check": "support",
@@ -644,7 +663,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:034"
+   "id": "support:035"
   },
   {
    "check": "support",
@@ -661,7 +680,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:035"
+   "id": "support:036"
   },
   {
    "check": "support",
@@ -678,7 +697,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:036"
+   "id": "support:037"
   },
   {
    "check": "support",
@@ -695,7 +714,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:037"
+   "id": "support:038"
   },
   {
    "check": "support",
@@ -712,7 +731,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:038"
+   "id": "support:039"
   },
   {
    "check": "support",
@@ -729,7 +748,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:039"
+   "id": "support:040"
   },
   {
    "check": "support",
@@ -746,24 +765,228 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:040"
+   "id": "support:041"
   },
   {
    "check": "support",
    "cls": "INTENTIONAL",
    "objects": [
-    "Valley_Cherry_18_Bloom_5"
+    "Valley_Mesa_8"
    ],
-   "message": "Valley_Cherry_18_Bloom_5 floats (declared intentional)",
+   "message": "Valley_Mesa_8 floats (declared intentional)",
    "pos": [
-    63.28,
-    -39.83,
-    79.4
+    92.0,
+    -21.04,
+    254.4
    ],
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:041"
+   "id": "support:042"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Cherry_51_Bloom_4"
+   ],
+   "message": "Valley_Cherry_51_Bloom_4 floats (declared intentional)",
+   "pos": [
+    97.27,
+    -40.72,
+    -90.81
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:043"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Isle_1"
+   ],
+   "message": "Valley_Isle_1 floats (declared intentional)",
+   "pos": [
+    189.69,
+    9.34,
+    52.73
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:044"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_Isle_2"
+   ],
+   "message": "Valley_Isle_2 floats (declared intentional)",
+   "pos": [
+    137.03,
+    -3.53,
+    -23.89
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:045"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_IsleTree_4_Bloom_1"
+   ],
+   "message": "Valley_IsleTree_4_Bloom_1 floats (declared intentional)",
+   "pos": [
+    64.66,
+    10.42,
+    -64.59
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:046"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_0"
+   ],
+   "message": "Valley_FarMesa_0 floats (declared intentional)",
+   "pos": [
+    38.05,
+    -18.58,
+    -341.5
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:047"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_1"
+   ],
+   "message": "Valley_FarMesa_1 floats (declared intentional)",
+   "pos": [
+    165.86,
+    -20.4,
+    -317.77
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:048"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_2"
+   ],
+   "message": "Valley_FarMesa_2 floats (declared intentional)",
+   "pos": [
+    289.6,
+    22.53,
+    -261.9
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:049"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_3"
+   ],
+   "message": "Valley_FarMesa_3 floats (declared intentional)",
+   "pos": [
+    405.78,
+    11.57,
+    -107.75
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:050"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_4"
+   ],
+   "message": "Valley_FarMesa_4 floats (declared intentional)",
+   "pos": [
+    428.1,
+    -13.66,
+    -10.1
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:051"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_6"
+   ],
+   "message": "Valley_FarMesa_6 floats (declared intentional)",
+   "pos": [
+    325.65,
+    -1.74,
+    246.34
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:052"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_7"
+   ],
+   "message": "Valley_FarMesa_7 floats (declared intentional)",
+   "pos": [
+    219.01,
+    -12.11,
+    344.97
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:053"
+  },
+  {
+   "check": "support",
+   "cls": "INTENTIONAL",
+   "objects": [
+    "Valley_FarMesa_8"
+   ],
+   "message": "Valley_FarMesa_8 floats (declared intentional)",
+   "pos": [
+    66.93,
+    8.84,
+    401.9
+   ],
+   "measured": {},
+   "repair": null,
+   "ambiguous": false,
+   "id": "support:054"
   },
   {
    "check": "support",
@@ -780,7 +1003,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:042"
+   "id": "support:055"
   },
   {
    "check": "support",
@@ -797,7 +1020,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:043"
+   "id": "support:056"
   },
   {
    "check": "support",
@@ -814,7 +1037,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:044"
+   "id": "support:057"
   },
   {
    "check": "support",
@@ -831,7 +1054,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:045"
+   "id": "support:058"
   },
   {
    "check": "support",
@@ -848,7 +1071,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:046"
+   "id": "support:059"
   },
   {
    "check": "support",
@@ -865,7 +1088,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:047"
+   "id": "support:060"
   },
   {
    "check": "support",
@@ -882,7 +1105,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:048"
+   "id": "support:061"
   },
   {
    "check": "support",
@@ -899,7 +1122,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:049"
+   "id": "support:062"
   },
   {
    "check": "support",
@@ -916,7 +1139,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:050"
+   "id": "support:063"
   },
   {
    "check": "support",
@@ -933,7 +1156,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:051"
+   "id": "support:064"
   },
   {
    "check": "support",
@@ -950,7 +1173,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:052"
+   "id": "support:065"
   },
   {
    "check": "support",
@@ -967,7 +1190,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:053"
+   "id": "support:066"
   },
   {
    "check": "support",
@@ -984,7 +1207,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:054"
+   "id": "support:067"
   },
   {
    "check": "support",
@@ -1001,7 +1224,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:055"
+   "id": "support:068"
   },
   {
    "check": "support",
@@ -1018,7 +1241,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:056"
+   "id": "support:069"
   },
   {
    "check": "support",
@@ -1035,41 +1258,7 @@
    "measured": {},
    "repair": null,
    "ambiguous": false,
-   "id": "support:057"
-  },
-  {
-   "check": "support",
-   "cls": "INTENTIONAL",
-   "objects": [
-    "Valley_Planet"
-   ],
-   "message": "Valley_Planet floats (declared intentional)",
-   "pos": [
-    520.0,
-    230.0,
-    -260.0
-   ],
-   "measured": {},
-   "repair": null,
-   "ambiguous": false,
-   "id": "support:058"
-  },
-  {
-   "check": "support",
-   "cls": "INTENTIONAL",
-   "objects": [
-    "Valley_PlanetRing"
-   ],
-   "message": "Valley_PlanetRing floats (declared intentional)",
-   "pos": [
-    519.8,
-    228.93,
-    -259.69
-   ],
-   "measured": {},
-   "repair": null,
-   "ambiguous": false,
-   "id": "support:059"
+   "id": "support:070"
   }
  ],
  "passed": true

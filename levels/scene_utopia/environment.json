@@ -16,37 +16,59 @@
    1024
   ],
   "projection": "equirectangular",
-  "preset": "sunset",
+  "preset": "cosmic",
   "external": false,
   "azimuth_convention": "image column u -> atan2(dir.z, dir.x) (three.js); level azimuth 0=north(-z) 90=east(+x). If the Godot sky looks rotated vs the sun, adjust Environment sky_rotation.y in 90\u00b0 steps.",
   "horizon_rgb": [
-   0.989,
-   0.63,
-   0.732
+   0.998,
+   0.567,
+   0.693
   ],
   "upper_rgb": [
-   0.628,
-   0.42,
-   0.71
+   0.263,
+   0.157,
+   0.47
+  ],
+  "bodies": [
+   {
+    "id": "planet",
+    "image": "sky/body_planet.webp",
+    "dir": [
+     0.83248,
+     0.5,
+     -0.23871
+    ],
+    "right": [
+     0.27564,
+     -0.0,
+     0.96126
+    ],
+    "up": [
+     -0.48063,
+     0.86603,
+     0.13782
+    ],
+    "half_tan": 0.94632
+   }
   ]
  },
  "sun": {
-  "azimuth_deg": 270,
-  "elevation_deg": 4,
+  "azimuth_deg": 95,
+  "elevation_deg": 2,
   "direction_to_sun": [
-   -0.9976,
-   0.0698,
-   0.0
+   0.9956,
+   0.0349,
+   0.0871
   ],
   "color": [
    1.0,
-   0.95,
-   0.96
+   0.8,
+   0.62
   ],
-  "energy": 1.7,
+  "energy": 1.3,
   "godot_rotation_degrees": [
-   -4,
-   -90,
+   -2,
+   85,
    0
   ],
   "shadows": {
@@ -59,30 +81,30 @@
  "ambient": {
   "source": "sky",
   "sky_color": [
-   0.628,
-   0.42,
-   0.71
+   0.263,
+   0.157,
+   0.47
   ],
   "ground_color": [
-   0.379,
-   0.424,
-   0.528
+   0.299,
+   0.149,
+   0.342
   ],
-  "energy": 1.3
+  "energy": 0.7
  },
  "fog": {
   "enabled": true,
   "color": [
-   0.85,
-   0.6,
-   0.88
+   0.44,
+   0.27,
+   0.62
   ],
-  "start": 160,
-  "end": 900,
-  "godot_density": 0.00333,
+  "start": 240,
+  "end": 1000,
+  "godot_density": 0.003,
   "sky_affect": 0.55,
-  "height": 2.0,
-  "height_density": 0.12
+  "height": -38,
+  "height_density": 0.018
  },
  "tonemap": {
   "mode": "filmic",
@@ -96,8 +118,8 @@
  },
  "adjustments": {
   "brightness": 1.0,
-  "contrast": 1.08,
-  "saturation": 1.25
+  "contrast": 1.1,
+  "saturation": 1.2
  },
  "camera": {
   "far": 800,
@@ -114,38 +136,90 @@
     "collision": false,
     "cast_shadows": false,
     "visibility_range_end": 840
+   },
+   {
+    "id": "Mid_Ridges",
+    "node": "BG_Mid_Ridges",
+    "type": "mountain_ring",
+    "triangles": 768,
+    "material": "bg_mid_ridges",
+    "collision": false,
+    "cast_shadows": false,
+    "visibility_range_end": 840
    }
   ],
   "materials": [
-   "bg_far_peaks"
+   "bg_far_peaks",
+   "bg_mid_ridges"
   ],
   "stats": {
-   "glb_kb": 38,
-   "triangles": 768,
-   "nodes": 2,
-   "mesh_nodes": 1,
-   "unique_meshes": 1,
-   "materials": 1,
-   "images": 3,
-   "draw_calls_unbatched": 1,
-   "draw_calls_batched_min": 1,
-   "tex_mem_uncompressed_mb": 0.25,
-   "tex_mem_gpu_compressed_mb": 0.06,
+   "glb_kb": 66,
+   "triangles": 1536,
+   "nodes": 3,
+   "mesh_nodes": 2,
+   "unique_meshes": 2,
+   "materials": 2,
+   "images": 4,
+   "draw_calls_unbatched": 2,
+   "draw_calls_batched_min": 2,
+   "tex_mem_uncompressed_mb": 0.33,
+   "tex_mem_gpu_compressed_mb": 0.08,
    "texture_slots": {
-    "baseColorTexture": 1,
-    "metallicRoughnessTexture": 1,
-    "normalTexture": 1,
-    "occlusionTexture": 1
+    "baseColorTexture": 2,
+    "metallicRoughnessTexture": 2,
+    "normalTexture": 2,
+    "occlusionTexture": 2
    },
    "image_sizes": [
     "128x128 jpeg"
    ]
   },
-  "tex_mem_gpu_compressed_mb": 0.06
+  "tex_mem_gpu_compressed_mb": 0.12
+ },
+ "render": {
+  "hemi": {
+   "sky": [
+    0.42,
+    0.34,
+    0.72
+   ],
+   "ground": [
+    0.16,
+    0.08,
+    0.22
+   ],
+   "intensity": 0.75
+  },
+  "key": {
+   "az": 70,
+   "el": 30,
+   "color": [
+    1.0,
+    0.78,
+    0.62
+   ],
+   "intensity": 1.25
+  },
+  "fill": {
+   "az": 250,
+   "el": 22,
+   "color": [
+    0.4,
+    0.5,
+    1.0
+   ],
+   "intensity": 0.35
+  },
+  "sky_bodies": {
+   "size": 1024,
+   "extent": 2.6,
+   "quality": 86
+  },
+  "env_intensity": 0.5
  },
  "style": null,
  "sky_asset": {
-  "kb": 136,
+  "kb": 101,
   "tex_mem_gpu_compressed_mb": 2.67
  }
 }

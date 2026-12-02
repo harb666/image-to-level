@@ -102,6 +102,7 @@ def generate(spec, G, level_dir=None):
         if base in over:
             m = dict(m, **over[base])
             if r != base and "color" in over[base]: m["color"] = [round(min(1, c * f), 3) for c, f in zip(over[base]["color"], (0.92, 0.95, 0.9))]
+        if spec.get("materials", {}).get("srgb_plain") and m.get("plain"): m = dict(m, srgb=True)  # Stage 193: plain colours are sRGB -> linear glTF factors
         mats[r] = m
     ctx.mats = mats
     regions = None
@@ -209,6 +210,8 @@ def _environment(spec, ctx):
         env["indoor"].update(skylight=dict(at=dm.get("at"), radius=dm.get("radius"), sky_width=int(dm.get("sky_width", 4096))),
                              note="roofed level with a skylight dome: the real sky shows through it (full-detail panorama); sun casts no shadows")
     if any(k in lit for k in LK): env["lighting"] = {k: lit[k] for k in LK if k in lit}
+    if at.get("render"): env["render"] = at["render"]  # Stage 193: opt-in viewer render options (light rig, sky body sprites) - other levels unchanged
+    if at.get("sky_width"): env["sky_width"] = int(at["sky_width"])
     if ctx.TR is not None and "radius" not in ctx.terrain_def["zones"]["middle"]:  # middle zone runs into the far mountains (no gap)
         mr = [l for l in layers if l.get("type") == "mountain_ring"]
         if mr:

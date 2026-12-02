@@ -1,63 +1,63 @@
 {
  "level": "scene_utopia",
  "assets_kb": {
-  "level.glb": 8142,
-  "mobile/level_mobile.glb": 2584,
-  "mobile/collision.json": 95,
-  "environment.json": 3,
-  "background.glb": 38,
+  "level.glb": 10317,
+  "mobile/level_mobile.glb": 2890,
+  "mobile/collision.json": 200,
+  "environment.json": 4,
+  "background.glb": 66,
   "effects.json": 13
  },
  "complexity": {
-  "triangles": 170100,
-  "nodes": 1812,
+  "triangles": 197730,
+  "nodes": 1759,
   "materials": 59,
   "heaviest": [
    [
-    "Valley_Planet",
-    320
+    "Valley_Terrain_Top",
+    4275
    ],
    [
-    "Valley_IsleTree_5_Bloom_6",
-    320
+    "Cliffs_Strata_016",
+    416
    ],
    [
-    "Valley_IsleTree_5_Bloom_5",
-    320
+    "Cliffs_Strata_029",
+    409
    ],
    [
-    "Valley_IsleTree_5_Bloom_4",
-    320
+    "Valley_Terrain",
+    405
    ],
    [
-    "Valley_IsleTree_5_Bloom_3",
-    320
+    "Cliffs_Strata_007",
+    399
    ]
   ]
  },
  "performance": {
   "dev": {
-   "glb_kb": 8142,
-   "triangles": 169980,
-   "draw_calls": 1812,
+   "glb_kb": 10317,
+   "triangles": 197610,
+   "draw_calls": 1759,
    "tex_mem_gpu_mb_est": 2.53
   },
   "mobile": {
    "profile": "balanced",
-   "glb_kb": 2584,
-   "triangles": 160631,
-   "draw_calls": 111,
-   "visible_draw_calls_est": 57.7,
-   "visible_draw_calls_max_est": 107,
+   "glb_kb": 2890,
+   "triangles": 179247,
+   "draw_calls": 140,
+   "visible_draw_calls_est": 72.8,
+   "visible_draw_calls_max_est": 127,
    "tex_mem_gpu_mb_est": 2.53,
-   "materials": 58,
-   "nodes": 112,
+   "materials": 56,
+   "nodes": 141,
    "colliders": {
-    "colliders": 368,
+    "colliders": 392,
     "hazards": 0,
-    "glb_kb": 172
+    "glb_kb": 231
    },
-   "background_kb": 32
+   "background_kb": 54
   },
   "effects": {
    "max_particles": 140,
@@ -70,8 +70,8 @@
  "geometry": {
   "counts": {
    "ERROR": 0,
-   "WARNING": 5,
-   "INTENTIONAL": 55
+   "WARNING": 6,
+   "INTENTIONAL": 65
   },
   "relations": {
    "explicit": 6,
@@ -81,9 +81,9 @@
   "passed": true
  },
  "navigation": {
-  "standable_area_m2": 147373.6,
-  "reachable_area_m2": 8117.5,
-  "components": 136,
+  "standable_area_m2": 176760.8,
+  "reachable_area_m2": 8798.3,
+  "components": 769,
   "spawns": [
    {
     "id": "spawn",
@@ -93,51 +93,51 @@
      22
     ],
     "standable": true,
-    "clearance_m": 11.62,
+    "clearance_m": 10.88,
     "headroom_m": 99.0,
-    "component": 4210
+    "component": 17210
    }
   ],
   "intended_areas": [
    {
     "name": "Ground",
-    "standable_m2": 6185.8,
+    "standable_m2": 6234.8,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Mansion_Floor",
-    "standable_m2": 852.2,
+    "standable_m2": 847.7,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Boardwalk",
-    "standable_m2": 555.2,
+    "standable_m2": 596.2,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Balcony",
-    "standable_m2": 43.9,
+    "standable_m2": 42.2,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Terrace",
-    "standable_m2": 400.5,
+    "standable_m2": 399.4,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Lookout",
-    "standable_m2": 71.4,
+    "standable_m2": 79.3,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Island",
-    "standable_m2": 165.9,
+    "standable_m2": 163.1,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -154,12 +154,7 @@
     "one_way": false
    }
   ],
-  "narrow_connectors": [
-   {
-    "object": "Lounge_SofaSeat",
-    "width_m": 2.25
-   }
-  ],
+  "narrow_connectors": [],
   "passed": true
  },
  "traverse": {
@@ -171,46 +166,46 @@
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Valley_Cherry_52_Bloom_1",
+   "object": "Valley_Cherry_59_Bloom_1",
    "pos": [
-    73.97,
-    -40.02,
-    70.42
+    62.52,
+    -42.44,
+    -155.64
    ],
-   "message": "Valley_Cherry_52_Bloom_1 and Valley_Cherry_52_Bloom_3 share coplanar faces (0.42 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.10 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Valley_Cherry_27_Bloom_1",
+   "object": "Valley_Cherry_36_Bloom_4",
    "pos": [
-    79.89,
-    -41.33,
-    49.08
+    138.35,
+    -41.64,
+    135.42
    ],
-   "message": "Valley_Cherry_27_Bloom_1 and Valley_Cherry_27_Bloom_6 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_36_Bloom_4 and Valley_Cherry_36_Bloom_5 share coplanar faces (0.12 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Valley_Cherry_07_Bloom_1",
+   "object": "Valley_Cherry_09_Bloom_3",
    "pos": [
-    84.99,
-    -41.15,
-    -97.64
+    63.05,
+    -40.51,
+    -193.67
    ],
-   "message": "Valley_Cherry_07_Bloom_1 and Valley_Cherry_07_Bloom_2 share coplanar faces (0.06 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Valley_Cherry_09_Bloom_3 and Valley_Cherry_09_Bloom_4 share coplanar faces (0.02 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
    "severity": "warning",
-   "object": "Cliffs_Lip_014",
+   "object": "Cliffs_Spur_036",
    "pos": [
-    48.43,
-    -0.11,
-    -34.34
+    -62.47,
+    -35.65,
+    -33.21
    ],
-   "message": "Cliffs_Lip_014 and Cliffs_Rock_014 share coplanar faces (0.08 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
+   "message": "Cliffs_Spur_036 and Cliffs_Strata_036 share coplanar faces (0.45 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
    "kind": "geo_overlap",
@@ -224,46 +219,51 @@
    "message": "Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m\u00b2, different materials): z-fighting flicker [auto-repairable]"
   },
   {
-   "kind": "mobile_draw_calls",
+   "kind": "geo_support",
    "severity": "warning",
-   "message": "mobile draw calls 111 (> 80)"
+   "object": "Unlock_BatPlush",
+   "pos": [
+    38.0,
+    1.05,
+    61.0
+   ],
+   "message": "Unlock_BatPlush is not supported or attached (0.10 m above Island_Base)"
   },
   {
-   "kind": "narrow_connector",
+   "kind": "mobile_draw_calls",
    "severity": "warning",
-   "object": "Lounge_SofaSeat",
-   "pos": [
-    -19.2,
-    1.0,
-    -30.1
-   ],
-   "message": "Lounge_SofaSeat: walkable width ~2.2 m (< 3.0 m) - tight for strafing / the camera"
+   "message": "mobile draw calls 140 (> 80)"
+  },
+  {
+   "kind": "mobile_visible_draw_calls",
+   "severity": "warning",
+   "message": "~73 visible draw calls (estimate, > 60)"
   },
   {
    "kind": "triangle_budget",
    "severity": "warning",
-   "message": "170100 triangles (> budget 40000)"
+   "message": "197730 triangles (> budget 40000)"
   },
   {
    "kind": "dev_size",
    "severity": "info",
-   "message": "dev GLB 8142 KB (> 6000)"
+   "message": "dev GLB 10317 KB (> 6000)"
   },
   {
    "kind": "low_ceiling",
    "severity": "info",
-   "object": "Boardwalk_Base",
+   "object": "Mansion_Floor_Base",
    "pos": [
-    -20.7,
+    -21.3,
     0.29,
-    -12.1
+    -12.3
    ],
-   "message": "3 m\u00b2 reachable floor has < 3.2 m headroom (cramped camera): Boardwalk_Base, Mansion_Floor_Base"
+   "message": "2 m\u00b2 reachable floor has < 3.2 m headroom (cramped camera): Mansion_Floor_Base"
   }
  ],
  "counts": {
   "error": 0,
-  "warning": 8,
+  "warning": 9,
   "info": 2
  },
  "passed": true,

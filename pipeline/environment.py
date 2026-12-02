@@ -36,13 +36,15 @@ def build_environment(level_dir, L=None, log=print):
     if env.get("indoor"):
         sl = env["indoor"].get("skylight")  # Stage 129: a skylight (roof dome) shows the real sky -> full detail, sharp clouds
         q = dict(q, sky_width=int(sl.get("sky_width", 4096)), sky_q=int(sl.get("sky_q", 86))) if sl else dict(q, sky_width=512, sky_q=70)  # else roofed: ambient only -> tiny panorama
+    if env.get("sky_width"): q = dict(q, sky_width=int(env["sky_width"]))  # Stage 193: per-level panorama width
+    RO = env.get("render") or {}; SB = RO.get("sky_bodies")
     layers = env.get("background", [])
     # ---- sky (cached: only re-rendered when its inputs change)
     glows = [dict(azimuth_deg=l.get("azimuth_deg", 0), color=l["glow"], strength=l.get("glow_strength", 0.35), width_deg=l.get("glow_width_deg", 10))
              for l in layers if l.get("type") == "factory" and l.get("glow")]
     sky_cfg = env.get("sky", {"preset": "industrial_smog"}); os.makedirs(os.path.join(level_dir, "sky"), exist_ok=True)
     pano = os.path.join(level_dir, "sky", "panorama.jpg"); keyf = pano + ".key.json"
-    key = hashlib.sha1(json.dumps([sky_cfg, glows, q["sky_width"], q["sky_q"]], sort_keys=True).encode()).hexdigest()
+    key = hashlib.sha1(json.dumps([sky_cfg, glows, q["sky_width"], q["sky_q"]] + ([SB] if SB else []), sort_keys=True).encode()).hexdigest()
     cached = os.path.exists(pano) and os.path.exists(keyf) and json.load(open(keyf)).get("key") == key
     if cached:
         info = json.load(open(keyf))["info"]
@@ -52,6 +54,14 @@ def build_environment(level_dir, L=None, log=print):
         else:
             img, info = skymod.render(sky_cfg, q["sky_width"], glows)
         Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(pano, quality=q["sky_q"], optimize=True, progressive=True)
+        if SB:  # Stage 193: the gas giant again as a crisp RGBA sprite (the viewer draws it on a camera-centred quad)
+            pl = skymod.resolve(sky_cfg).get("planet") or {}
+            if pl.get("style") == "gas_giant":
+                ext = float(SB.get("extent", 2.6)); Image.fromarray(skymod.render_body(pl, int(SB.get("size", 1024)), ext)).save(
+                    os.path.join(level_dir, "sky", "body_planet.webp"), quality=int(SB.get("quality", 86)), method=6)
+                d, rt, up = skymod.body_basis(pl["azimuth_deg"], pl["elevation_deg"])
+                info["bodies"] = [dict(id="planet", image="sky/body_planet.webp", dir=[round(float(v), 5) for v in d], right=[round(float(v), 5) for v in rt],
+                                       up=[round(float(v), 5) for v in up], half_tan=round(float(np.tan(np.radians(pl["size_deg"] / 2)) * ext), 5))]
         json.dump(dict(key=key, info=info), open(keyf, "w"))
     preset = skymod.resolve(sky_cfg); light = dict(preset.get("light", {}), **env.get("lighting", {}))
     atm = dict(DEFAULT_ATMOS, **env.get("atmosphere", {}))
@@ -106,7 +116,7 @@ def build_environment(level_dir, L=None, log=print):
                  preset=sky_cfg.get("preset", "industrial_smog"), external=bool(sky_cfg.get("image")),
                  azimuth_convention="image column u -> atan2(dir.z, dir.x) (three.js); level azimuth 0=north(-z) 90=east(+x). "
                                     "If the Godot sky looks rotated vs the sun, adjust Environment sky_rotation.y in 90° steps.",
-                 horizon_rgb=info["horizon_rgb"], upper_rgb=info["upper_rgb"]),
+                 horizon_rgb=info["horizon_rgb"], upper_rgb=info["upper_rgb"], **({"bodies": info["bodies"]} if info.get("bodies") else {})),
         sun=dict(azimuth_deg=az, elevation_deg=el, direction_to_sun=[round(float(v), 4) for v in sd], color=light.get("sun_color", sun["color"]),
                  energy=light.get("sun_energy", 1.5), godot_rotation_degrees=[-el, round(180 - az, 2), 0],
                  shadows=dict(enabled=True, mode="PSSM 2 splits", max_distance=70, note="keep shadows to the playable area on mobile") if not env.get("indoor") else
@@ -119,6 +129,7 @@ def build_environment(level_dir, L=None, log=print):
         camera=dict(far=q["far"], horizon_distance=horizon),
         background=dict(layers=meta_layers, materials=list(mats), stats=bst,
                         tex_mem_gpu_compressed_mb=round(tex_px * 4 / 3 / 2 ** 20, 2)),
+        **({"render": RO} if RO else {}),  # Stage 193: per-level viewer render options (browser preview only)
         style=L.get("style"), **({"indoor": env["indoor"]} if env.get("indoor") else {}),  # art style (toon / outline settings) for the viewer + Godot (fx/godot/apply_style.gd)
         sky_asset=dict(kb=round(os.path.getsize(pano) / 1024), tex_mem_gpu_compressed_mb=round(q["sky_width"] ** 2 / 2 * 4 / 3 / 2 ** 20, 2)),
     )

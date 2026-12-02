@@ -59,9 +59,23 @@ if(env){ // Stage 2: panorama sky (background + image-based light), fog colour =
     THREE.ShaderChunk.fog_vertex+='\nvFogWY=((mvPosition.xyz-viewMatrix[3].xyz)*mat3(viewMatrix)).y;';
     THREE.ShaderChunk.fog_fragment='#ifdef USE_FOG\n#ifdef FOG_EXP2\nfloat fogFactor=1.0-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);\n#else\nfloat fogFactor=smoothstep(fogNear,fogFar,vFogDepth);\n#endif\n'+
       'fogFactor=max(fogFactor,1.0-exp(min(0.0,(vFogWY-('+H+'))*'+D+')));\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);\n#endif';}
-  scene.add(new THREE.HemisphereLight(new THREE.Color(...env.ambient.sky_color).lerp(new THREE.Color(1,1,1),.5),new THREE.Color(...env.ambient.ground_color),1.2*env.ambient.energy));
-  const d=env.sun.direction_to_sun,sun=new THREE.DirectionalLight(new THREE.Color(...env.sun.color),1.25*env.sun.energy);
+  const RO=env.render||{},HM=RO.hemi; // Stage 193: per-level light rig (opt-in): explicit hemisphere colours + a key light aimed independently of the painted sun
+  scene.add(HM?new THREE.HemisphereLight(new THREE.Color(...HM.sky),new THREE.Color(...HM.ground),HM.intensity):
+    new THREE.HemisphereLight(new THREE.Color(...env.ambient.sky_color).lerp(new THREE.Color(1,1,1),.5),new THREE.Color(...env.ambient.ground_color),1.2*env.ambient.energy));
+  const KL=RO.key,d=KL?[Math.cos(KL.el*Math.PI/180)*Math.sin(KL.az*Math.PI/180),Math.sin(KL.el*Math.PI/180),-Math.cos(KL.el*Math.PI/180)*Math.cos(KL.az*Math.PI/180)]:env.sun.direction_to_sun;
+  const sun=new THREE.DirectionalLight(new THREE.Color(...(KL&&KL.color||env.sun.color)),KL?KL.intensity:1.25*env.sun.energy);
   sun.position.set(d[0]*100,d[1]*100,d[2]*100);scene.add(sun);
+  if(RO.fill){const F=RO.fill,fl=new THREE.DirectionalLight(new THREE.Color(...F.color),F.intensity),fa=F.az*Math.PI/180,fe=F.el*Math.PI/180;
+    fl.position.set(Math.cos(fe)*Math.sin(fa)*100,Math.sin(fe)*100,-Math.cos(fe)*Math.cos(fa)*100);scene.add(fl);}
+  for(const B of env.sky.bodies||[]){ // Stage 193: crisp sky bodies - a gnomonic quad pinned to the far plane, drawn only where nothing else is
+    const tex=await new THREE.TextureLoader().loadAsync(window.SKYBODIES?SKYBODIES[B.id]:base+'/'+B.image);tex.colorSpace=THREE.SRGBColorSpace;
+    const g=new THREE.BufferGeometry(),D=new THREE.Vector3(...B.dir),Rt=new THREE.Vector3(...B.right),Up=new THREE.Vector3(...B.up),t=B.half_tan,P=[];
+    for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1]])P.push(...D.clone().addScaledVector(Rt,u*t).addScaledVector(Up,v*t).toArray());
+    g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);
+    const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{map:{value:tex}},transparent:true,depthWrite:false,
+      vertexShader:'varying vec2 vU;void main(){vU=uv;vec4 p=projectionMatrix*vec4(mat3(viewMatrix)*position,1.0);gl_Position=p.xyww;gl_Position.z*=0.99999;}',
+      fragmentShader:'uniform sampler2D map;varying vec2 vU;void main(){vec4 c=texture2D(map,vU);gl_FragColor=vec4(c.rgb,c.a);\n#include <colorspace_fragment>\n}'}));
+    m.frustumCulled=false;m.renderOrder=-1e4;m.name='SkyBody_'+B.id;scene.add(m);}
 }else{ // older levels: flat colour sky + neutral studio reflections
   scene.background=new THREE.Color(...meta.sky_rgb);scene.fog=new THREE.Fog(scene.background,40,140);
   scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
@@ -94,6 +108,7 @@ if(STY&&STY.toon){const F=(STY.toon.floor??0.5).toFixed(3); // cel shading: the 
 for(const g of [gltf,bg]){if(!g)continue;const inkM={};g.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.name==='ink'){const c=o.material.color.getHex(); // outline shells: UNLIT ink like Godot (lit, they pick up sky reflections = a purple halo round every box)
   o.material=inkM[c]||(inkM[c]=Object.assign(new THREE.MeshBasicMaterial({color:c,side:o.material.side}),{name:'ink'}));}});}
 if(STY&&STY.toon)for(const g of [gltf,bg]){if(!g)continue;g.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=STY.toon.ambient??1.25;});}
+if(env&&env.render&&env.render.env_intensity!=null)for(const g of [gltf,bg]){if(!g)continue;g.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=env.render.env_intensity;});} // Stage 193: per-level sky-light (IBL) strength
 // Stage 9: Godot-style visibility ranges from node extras (terrain LODs, scatter view distance) - distance to the node's box centre
 const ranged=[];gltf.scene.traverse(o=>{const u=o.userData||{};if(o.isMesh&&(u.visibility_range_end>0||u.visibility_range_begin>0)){
   const c=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());ranged.push([o,c,u.visibility_range_begin||0,u.visibility_range_end||0]);}});
@@ -606,6 +621,7 @@ function setMode(m){mode=m;fixedCam=null;const M=MODES[m];$('mode').textContent=
   if(M==='free cam'){pitch=-0.3;fpos.set(pos.x,pos.y-meta.eye_height,pos.z).add(new THREE.Vector3(0,3,6).applyAxisAngle(UP,yaw));}} // starts beside the player (behind + above, facing the same way), not where the last camera was
 window.setMode=setMode;
 // scripted/inspection camera (render_views.py, issue list): eye -> target, no player
+window.__three={scene,renderer:r,camera:cam}; // Stage 193: debug / test hook (screenshot scripts)
 window.lookFrom=(px,py,pz,tx,ty,tz,fov=60)=>{orbit.enabled=false;fixedCam={p:new THREE.Vector3(px,py,pz),t:new THREE.Vector3(tx,ty,tz)};cam.fov=fov;cam.updateProjectionMatrix();
   $('stick').hidden=true;$('vert').hidden=true;$('jumpb').hidden=true;$('dodgeb').hidden=true;$('mode').textContent='View: inspect';};
 $('jumpb').onpointerdown=()=>{jumpReq=true;};addEventListener('keydown',e=>{if(e.code==='Space')jumpReq=true;if(e.code==='KeyF'||e.code==='KeyC')dodgeReq=true;});
