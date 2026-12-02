@@ -1639,6 +1639,8 @@ def make_material(name, m):
         kw["normalTexture"] = _img(_normal(d["h"], d["nstr"]), 92); px.append(d["S"] ** 2)
     if d["emit"] is not None:
         kw["emissiveTexture"] = _img(alb * d["emit"][..., None], 85); kw["emissiveFactor"] = m.get("emissive", [1.0, 1.0, 1.0]); px.append(d["S"] ** 2)
+    elif m.get("emit_albedo") and m.get("emissive"):  # Stage 193: opt-in - a kind with no emit map (water) glows its own albedo x "emissive"
+        kw["emissiveTexture"] = _img(alb, 85); kw["emissiveFactor"] = list(m["emissive"][:3]); px.append(d["S"] ** 2)
     return trimesh.visual.material.PBRMaterial(**kw), px
 
 
