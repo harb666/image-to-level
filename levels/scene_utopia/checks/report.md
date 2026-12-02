@@ -4,15 +4,15 @@ errors 0 · warnings 9 · info 2
 
 | metric | dev | mobile |
 |---|---|---|
-| file KB | 7812 | 3083 |
-| triangles | 165048 | 141761 |
-| draw calls (measured) | 2871 | 65 |
-| visible draw calls (estimate) | - | 38.5 |
-| GPU texture MB (estimate) | 7.36 | 4.37 |
+| file KB | 9389 | 3633 |
+| triangles | 178022 | 154461 |
+| draw calls (measured) | 3678 | 76 |
+| visible draw calls (estimate) | - | 43.9 |
+| GPU texture MB (estimate) | 26.28 | 9.29 |
 
-Navigation: reachable 7587.9 of 176144.4 m² standable; components 745.
+Navigation: reachable 7542.4 of 175581.5 m² standable; components 746.
 Camera: - cameras, void rays -, back faces -.
-Geometry: {'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 85} (checks/geometry.md)
+Geometry: {'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 115} (checks/geometry.md)
 
 ## Issues (highest impact first)
 - **warning** Valley_Cherry_59_Bloom_1 and Valley_Cherry_59_Bloom_2 share coplanar faces (0.83 m², different materials): z-fighting flicker [auto-repairable]
@@ -23,8 +23,8 @@ Geometry: {'ERROR': 0, 'WARNING': 8, 'INTENTIONAL': 85} (checks/geometry.md)
 - **warning** Cliffs_Spur_005 and Cliffs_Strata_006 share coplanar faces (0.32 m², different materials): z-fighting flicker [auto-repairable]
 - **warning** Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m², different materials): z-fighting flicker [auto-repairable]
 - **warning** Unlock_BatPlush is not supported or attached (0.10 m above Island_Base)
-- **warning** 165168 triangles (> budget 40000)
-- **info** dev GLB 7812 KB (> 6000)
+- **warning** 178142 triangles (> budget 40000)
+- **info** dev GLB 9389 KB (> 6000)
 - **info** 8 m² reachable floor has < 3.2 m headroom (cramped camera): Fountain_Basin, Mansion_Floor_Base
 
 Estimates are not device benchmarks; renders are the browser preview, not Godot.

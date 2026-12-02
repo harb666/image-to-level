@@ -1,17 +1,17 @@
 {
  "level": "scene_utopia",
  "assets_kb": {
-  "level.glb": 7812,
-  "mobile/level_mobile.glb": 3083,
-  "mobile/collision.json": 223,
+  "level.glb": 9389,
+  "mobile/level_mobile.glb": 3633,
+  "mobile/collision.json": 229,
   "environment.json": 4,
   "background.glb": 131,
-  "effects.json": 31
+  "effects.json": 34
  },
  "complexity": {
-  "triangles": 165168,
-  "nodes": 2871,
-  "materials": 66,
+  "triangles": 178142,
+  "nodes": 3678,
+  "materials": 71,
   "heaviest": [
    [
     "Valley_Terrain_Top",
@@ -37,25 +37,25 @@
  },
  "performance": {
   "dev": {
-   "glb_kb": 7812,
-   "triangles": 165048,
-   "draw_calls": 2871,
-   "tex_mem_gpu_mb_est": 7.36
+   "glb_kb": 9389,
+   "triangles": 178022,
+   "draw_calls": 3678,
+   "tex_mem_gpu_mb_est": 26.28
   },
   "mobile": {
    "profile": "balanced",
-   "glb_kb": 3083,
-   "triangles": 141761,
-   "draw_calls": 65,
-   "visible_draw_calls_est": 38.5,
-   "visible_draw_calls_max_est": 62,
-   "tex_mem_gpu_mb_est": 4.37,
-   "materials": 27,
-   "nodes": 66,
+   "glb_kb": 3633,
+   "triangles": 154461,
+   "draw_calls": 76,
+   "visible_draw_calls_est": 43.9,
+   "visible_draw_calls_max_est": 73,
+   "tex_mem_gpu_mb_est": 9.29,
+   "materials": 33,
+   "nodes": 77,
    "colliders": {
-    "colliders": 458,
+    "colliders": 482,
     "hazards": 0,
-    "glb_kb": 273
+    "glb_kb": 283
    },
    "background_kb": 101
   },
@@ -71,7 +71,7 @@
   "counts": {
    "ERROR": 0,
    "WARNING": 8,
-   "INTENTIONAL": 85
+   "INTENTIONAL": 115
   },
   "relations": {
    "explicit": 6,
@@ -81,9 +81,9 @@
   "passed": true
  },
  "navigation": {
-  "standable_area_m2": 176144.4,
-  "reachable_area_m2": 7587.9,
-  "components": 745,
+  "standable_area_m2": 175581.5,
+  "reachable_area_m2": 7542.4,
+  "components": 746,
   "spawns": [
    {
     "id": "spawn",
@@ -101,13 +101,13 @@
   "intended_areas": [
    {
     "name": "Ground",
-    "standable_m2": 6056.4,
+    "standable_m2": 6010.3,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Mansion_Floor",
-    "standable_m2": 847.7,
+    "standable_m2": 801.6,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -254,12 +254,12 @@
   {
    "kind": "triangle_budget",
    "severity": "warning",
-   "message": "165168 triangles (> budget 40000)"
+   "message": "178142 triangles (> budget 40000)"
   },
   {
    "kind": "dev_size",
    "severity": "info",
-   "message": "dev GLB 7812 KB (> 6000)"
+   "message": "dev GLB 9389 KB (> 6000)"
   },
   {
    "kind": "low_ceiling",

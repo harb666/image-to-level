@@ -1,10 +1,10 @@
 # scene_utopia: generation summary
 
-Spec: levels/scene_utopia/scene_spec.json · 2897 objects · 66 materials · 15 effects
+Spec: levels/scene_utopia/scene_spec.json · 3704 objects · 71 materials · 15 effects
 Checks: PASSED ({'error': 0, 'warning': 9, 'info': 2}) · refine passes: 0
-Mobile (balanced): 3083 KB · 141761 tris · 65 draw calls · ~38.5 visible (estimate) · ~4.37 MB GPU textures (estimate)
-Navigation: 7587.9 m² reachable of 176144.4 m² standable
-Package: dist/scene_utopia/package (38 files, 14.02 MB) valid=True
+Mobile (balanced): 3633 KB · 154461 tris · 76 draw calls · ~43.9 visible (estimate) · ~9.29 MB GPU textures (estimate)
+Navigation: 7542.4 m² reachable of 175581.5 m² standable
+Package: dist/scene_utopia/package (38 files, 16.64 MB) valid=True
 Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels/scene_utopia/checks/views/contact_sheet.jpg
 
 ## Needs Claude's judgement
@@ -16,7 +16,7 @@ Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels
 - warning: Cliffs_Spur_005 and Cliffs_Strata_006 share coplanar faces (0.32 m², different materials): z-fighting flicker [auto-repairable]
 - warning: Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m², different materials): z-fighting flicker [auto-repairable]
 - warning: Unlock_BatPlush is not supported or attached (0.10 m above Island_Base)
-- warning: 165168 triangles (> budget 40000)
+- warning: 178142 triangles (> budget 40000)
 - visual comparison of the renders with the reference image(s) (not automatic)
 
 ## Generator notes
@@ -24,9 +24,9 @@ Previews: dist/scene_utopia/preview.html, preview_mobile.html · renders: levels
 - Valley: valley scenery (lakes, cliffs, falls, 60 cherry trees, bridges, islands, city, arch, planet)
 
 ## Timing
-- spec -> level.json: 0.4 s
-- build (glb, sky, background, effects, mobile): 16.7 s
-- checks (fast): 99.2 s
-- previews: 0.8 s
-- export package: 0.4 s
-- total: 117.5 s
+- spec -> level.json: 0.6 s
+- build (glb, sky, background, effects, mobile): 61.9 s
+- checks (fast): 149.5 s
+- previews: 1.0 s
+- export package: 0.6 s
+- total: 213.6 s

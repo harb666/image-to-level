@@ -20,13 +20,13 @@ def _P(x, y, z, yaw):
     return lambda lx, ly, lz: (lambda q: [x + q[0], y + ly, z + q[1]])(local(lx, lz, yaw))
 
 
-def _star(ctx, nm, c, r, yaw, mat, th=0.12, tilt=0.0):
+def _star(ctx, nm, c, r, yaw, mat, th=0.12, tilt=0.0, **kw):
     """A neon star outline (10 bars) standing in the plane facing local +z (or tilted back by tilt deg)."""
     pts = [((1.0 if k % 2 == 0 else 0.42) * r * math.sin(k * math.pi / 5), (1.0 if k % 2 == 0 else 0.42) * r * math.cos(k * math.pi / 5)) for k in range(10)]
     for k in range(10):
         (x0, y0), (x1, y1) = pts[k], pts[(k + 1) % 10]; L = math.hypot(x1 - x0, y1 - y0); a = math.degrees(math.atan2(y1 - y0, x1 - x0))
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2; q = local(mx, 0, yaw)
-        ctx.add(f"{nm}_{k + 1:02d}", "box", [c[0] + q[0], c[1] + my - th / 2, c[2] + q[1]], [L + th, th, th], mat, rot=[tilt, yaw, a], **FL)
+        ctx.add(f"{nm}_{k + 1:02d}", "box", [c[0] + q[0], c[1] + my - th / 2, c[2] + q[1]], [L + th, th, th], mat, rot=[tilt, yaw, a], **dict(FL, **kw))
 
 
 def _heart(ctx, nm, c, r, yaw, mat, **kw):
@@ -116,9 +116,12 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     t = 0.35  # wall thickness
     # back + end walls (full height), the floor-2 slab, front walls
     ctx.add(n + "_Back", "box", P(0, 0, -D / 2 + t / 2), [W, H1 + H2, t], "plaster_pink", rot=[0, yaw, 0], **ST)
-    for sd in (-1, 1): ctx.add(f"{n}_End{'WE'[sd > 0]}", "box", P(sd * (W / 2 - t / 2), 0, 0), [t, H1 + H2, D], "plaster_violet", rot=[0, yaw, 0], **ST)
+    for sd in (-1, 1):
+        if sd > 0 and s.get("cafe_windows"): _arched_end_wall(ctx, n, P, W / 2 - t / 2, D, H1 + H2, t, yaw, s["cafe_windows"]); continue
+        ctx.add(f"{n}_End{'WE'[sd > 0]}", "box", P(sd * (W / 2 - t / 2), 0, 0), [t, H1 + H2, D], "plaster_violet", rot=[0, yaw, 0], **ST)
     ctx.add(n + "_Floor2", "box", P(-W / 4 + cafe_x0 / 2 + t / 4, H1, 0), [W / 2 + cafe_x0 - t / 2, 0.3, D - 2 * t], "boards", rot=[0, yaw, 0], **ST)  # upstairs over the lounge wing
-    ctx.add(n + "_CafeCeiling", "box", P((cafe_x0 + W / 2) / 2 - t / 4, H1 + 0.2, 0), [W / 2 - cafe_x0 - t / 2, 0.3, D - 2 * t], "ceiling_dark", rot=[0, yaw, 0], **ST)
+    if s.get("cafe_vault"): _cafe_vault(ctx, n, P, cafe_x0, W, D, H1, H2, t, yaw, s["cafe_vault"])
+    else: ctx.add(n + "_CafeCeiling", "box", P((cafe_x0 + W / 2) / 2 - t / 4, H1 + 0.2, 0), [W / 2 - cafe_x0 - t / 2, 0.3, D - 2 * t], "ceiling_dark", rot=[0, yaw, 0], **ST)
     # front: lounge wing wall with a door, the cafe front = counter + service window
     fz = D / 2 - t / 2
     dw = 3.0; lw0, lw1 = -W / 2, cafe_x0
@@ -217,6 +220,56 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     _boba_bat(ctx, n + "_Mascot", P(gx + 4.5, H1 + H2 + 0.2, D / 2 + 1.2), 1.0, yaw)
 
 
+def _cafe_vault(ctx, n, P, cx0, W, D, H1, H2, t, yaw, v):
+    """Stage 194: the café as a double-height hall (concept: the shop interior) - no ceiling at the first floor; a dark
+    board ceiling at "ceiling" (local y, under the cross gable's roof), a gable wall closing the lounge wing's upper
+    storey off, exposed tie beams with knee braces and a ridge beam, checker wall cladding on the gable."""
+    R = [0, yaw, 0]; cy = float(v.get("ceiling", 7.6)); x0, x1 = cx0, W / 2 - t; L = x1 - x0; xm = (x0 + x1) / 2; d = D - 2 * t
+    ctx.add(n + "_CafeVaultCeiling", "box", P(xm, cy, 0), [L, 0.2, d], "ceiling_dark", rot=R, **ST)
+    ctx.add(n + "_CafeGable", "box", P(x0 + 0.15, H1, 0), [0.3, cy - H1, d], "plaster_violet", rot=R, **ST)  # closes off the lounge wing's upper storey
+    ctx.add(n + "_CafeGableCheck", "box", P(x0 + 0.315, H1 + 0.3, 0), [0.03, cy - H1 - 0.3, d], v.get("cladding", "wall_checker"), rot=R, **VS)
+    nb = int(v.get("beams", 6))
+    for i in range(nb):  # tie beams across the hall + knee braces into both long walls
+        bx = x0 + (i + 0.5) * L / nb
+        ctx.add(f"{n}_CafeBeam_{i}", "box", P(bx, cy - 0.45, 0), [0.32, 0.45, d], "boards", rot=R, **VS)
+        for sz in (-1, 1):
+            ctx.add(f"{n}_CafeBrace_{i}{'BF'[sz > 0]}", "box", P(bx, cy - 1.55, sz * (d / 2 - 0.12)), [0.22, 1.5, 0.22], "boards", rot=[-sz * 45, yaw, 0], **VS)
+    ctx.add(n + "_CafeRidgeBeam", "box", P(xm + 0.17, cy - 0.32, 0), [L - 0.34, 0.3, 0.3], "boards", rot=R, **VS)
+
+
+def _arched_end_wall(ctx, n, P, ex, D, H, t, yaw, w):
+    """Stage 194: the café's east end wall with tall arched windows (concept: the shop's arched windows onto the
+    planet and the valley) - wall pieces round the openings (a sill band, piers, a top band and stepped spandrels
+    over each arch), glass with collision, dark frames (arch, mullion, transoms) and a neon sill. w = {"at": [local z
+    centres], "width", "sill", "spring"} (local y)."""
+    R = [0, yaw, 0]; ww = float(w.get("width", 3.0)); r = ww / 2; y0 = float(w.get("sill", 1.3)); ys = float(w.get("spring", 5.5)); yt = ys + r
+    zs = sorted(float(z) for z in w["at"]); M = "plaster_violet"
+    ctx.add(n + "_EndE_Sill", "box", P(ex, 0, t / 2), [t, y0, D - t], M, rot=R, **ST)  # starts clear of the back wall (no coplanar overlap)
+    ctx.add(n + "_EndE_Top", "box", P(ex, yt, t / 2), [t, H - yt, D - t], M, rot=R, **ST)
+    edges = [-D / 2 + t] + [e for zc in zs for e in (zc - r, zc + r)] + [D / 2]
+    for k in range(0, len(edges), 2):
+        a, b = edges[k], edges[k + 1]
+        if b - a > 0.01: ctx.add(f"{n}_EndE_Pier_{k // 2}", "box", P(ex, y0, (a + b) / 2), [t, yt - y0, b - a], M, rot=R, **ST)
+    for i, zc in enumerate(zs):
+        ctx.add(f"{n}_EndE_Glass_{i}", "box", P(ex, y0, zc), [0.08, yt - y0, ww], "shop_glass", rot=R, outline=False, double_sided=True, mobile={"static": True})
+        nb = 5; hb = (yt - ys) / nb
+        for j in range(nb):  # stepped spandrels: wall over the arch's corners
+            ym = ys + (j + 0.5) * hb; hw = math.sqrt(max(r * r - (ym - ys) ** 2, 0.0)); sw = r - hw
+            for sd in (-1, 1):
+                if sw > 0.02: ctx.add(f"{n}_EndE_Span_{i}{j}{'LR'[sd > 0]}", "box", P(ex, ys + j * hb, zc + sd * (r - sw / 2)), [t, hb, sw], M, rot=R, **VS)
+        for sx in (-1, 1):  # frames on both faces: arch (8 segments), centre mullion, transoms, jambs
+            fx = ex + sx * 0.09
+            for k in range(8):
+                a0, a1 = math.pi * k / 8, math.pi * (k + 1) / 8; am = (a0 + a1) / 2; rr = r - 0.06
+                ctx.add(f"{n}_EndE_Arch_{i}{k}{'IO'[sx > 0]}", "box", P(fx, ys + rr * math.sin(am) - 0.06, zc + rr * math.cos(am)), [0.1, 0.12, rr * (a1 - a0) + 0.04], "timber",
+                        rot=[90 - math.degrees(am), yaw, 0], bevel=False, **VS)
+            ctx.add(f"{n}_EndE_Mull_{i}{'IO'[sx > 0]}", "box", P(fx, y0, zc), [0.1, yt - y0 - 0.05, 0.1], "timber", rot=R, bevel=False, **VS)
+            for k, hy in enumerate((y0 + (ys - y0) / 3, y0 + 2 * (ys - y0) / 3, ys)):
+                ctx.add(f"{n}_EndE_Tran_{i}{k}{'IO'[sx > 0]}", "box", P(fx, hy - 0.05, zc), [0.1, 0.1, ww], "timber", rot=R, bevel=False, **VS)
+            for sd in (-1, 1): ctx.add(f"{n}_EndE_Jamb_{i}{'LR'[sd > 0]}{'IO'[sx > 0]}", "box", P(fx, y0, zc + sd * (r - 0.05)), [0.1, ys - y0, 0.1], "timber", rot=R, bevel=False, **VS)
+        ctx.add(f"{n}_EndE_SillGlow_{i}", "box", P(ex - 0.2, y0 - 0.05, zc), [0.12, 0.08, ww], "neon_cyan", rot=R, **VS)
+
+
 def _boba_bat(ctx, nm, c, s, yaw):
     """The Boba Bat (an original mascot): a round black bat with big eyes, pink cheeks, felt wings and a boba cup."""
     P = _P(c[0], c[1], c[2], yaw)
@@ -238,11 +291,14 @@ def boba_cafe(ctx, s, x, y, z, yaw):
     tiles, the service counter with the ServePoint, back bar with every station (named Station_<id>), order boards,
     seating. "area" [w, d]."""
     n = s["id"]; W, D = s.get("area", [28.0, 18.0])[:2]; P = _P(x, y, z, yaw); fz = D / 2 - 0.6
-    tile = 2.0
-    for i in range(int(W / tile)):  # checker floor (real tiles, so Roblox gets it too)
-        for j in range(int(D / tile)):
-            ctx.add(f"{n}_Tile_{i:02d}{j:02d}", "box", P(-W / 2 + (i + 0.5) * tile, 0, -D / 2 + (j + 0.5) * tile), [tile, 0.04, tile],
-                    "check_pink" if (i + j) % 2 else "check_black", rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True})
+    tile = 2.0; tm = s.get("tile_mats", ["check_pink", "check_black"])
+    if s.get("tile"): nx_, nz_ = max(1, round(W / float(s["tile"]))), max(1, round(D / float(s["tile"]))); tx_, tz_ = W / nx_, D / nz_  # Stage 194: tiles that fit the room
+    else: nx_, nz_, tx_, tz_ = int(W / tile), int(D / tile), tile, tile
+    for i in range(nx_):  # checker floor (real tiles, so Roblox gets it too)
+        for j in range(nz_):
+            ctx.add(f"{n}_Tile_{i:02d}{j:02d}", "box", P(-W / 2 + (i + 0.5) * tx_, 0, -D / 2 + (j + 0.5) * tz_), [tx_, 0.04, tz_],
+                    tm[0] if (i + j) % 2 else tm[1], rot=[0, yaw, 0], collision=False, outline=False, mobile={"static": True}, **({"bevel": False} if s.get("tile") else {}))
+    if s.get("cladding"): _cafe_cladding(ctx, n, P, W, D, yaw, s["cladding"])
     # service counter along the front window (players work behind it, customers queue outside)
     ctx.add(n + "_Counter", "box", P(2.0, 0, fz), [W - 8.0, 1.1, 1.0], "counter", rot=[0, yaw, 0], **ST)
     ctx.add(n + "_CounterTop", "box", P(2.0, 1.1, fz), [W - 7.6, 0.1, 1.2], "neon_pink", rot=[0, yaw, 0], **VS)
@@ -280,6 +336,187 @@ def boba_cafe(ctx, s, x, y, z, yaw):
                 roblox_text={"text": "BOBA TEA RUSH", "color": "#FFFFFF", "font": "FredokaOne"}, **VS)
     for k_, (tx_, tz_) in enumerate(((-W / 2 + 3.0, 1.0), (-W / 2 + 3.0, -2.5))):  # a couple of stools for breaks
         ctx.add(f"{n}_Stool_{k_}", "cylinder", P(tx_, 0, tz_), [0.8, 0.75, 0.8], "neon_pink", sections=8, **ST)
+    lay = dict(fz=fz, bz=bz, span=span, step=step, ids=st_ids)
+    if s.get("art"): _cafe_art(ctx, n, P, W, D, yaw, s["art"], lay)
+    if s.get("props"): _cafe_props(ctx, n, P, W, D, yaw, s["props"], lay)
+
+
+def _ring(ctx, nm, P, c, r, y, nseg, mat, yaw, th=0.09):
+    """A flat ring of nseg box segments (tangent) round local c (x, z) at height y."""
+    for k in range(nseg):
+        a = 2 * math.pi * (k + 0.5) / nseg; seg = 2 * r * math.tan(math.pi / nseg) + th * 0.6
+        ctx.add(f"{nm}_{k:02d}", "box", P(c[0] + r * math.cos(a), y, c[1] + r * math.sin(a)), [seg, th, th], mat, rot=[0, yaw - math.degrees(a) - 90, 0], bevel=False, **FL)
+
+
+def _cafe_props(ctx, n, P, W, D, yaw, pr, lay):
+    """Stage 194: the café's furnishings (concept: the neon shop interior), all decor without collision in the
+    work strips: neon ring chandeliers hung with stars, booths with tufted backs (atlas "tuft") and tables, glass
+    bubble chairs, wisteria clusters, fairy lights on the beams, neon stars + hearts on the walls, dressing on the
+    stations (taps, a sneeze guard, cup stacks, a syrup-bottle shelf), finished drinks and the Boba Bat plush on
+    the counter, potted blossoms, the east wall's checker skin round its arches and the gable mural. Positions in
+    the café's local frame (y = floor)."""
+    fz, bz, span, step, ids = lay["fz"], lay["bz"], lay["span"], lay["step"], lay["ids"]; R0 = [0, yaw, 0]; rg = np.random.default_rng(int(pr.get("seed", 11)))
+    top = float(pr.get("ceiling", 7.6)); AM = pr.get("atlas", "cafe_atlas")
+    for ci, (cx, cz) in enumerate(pr.get("chandeliers", [])):  # pink outer ring, cyan inner ring, cables, hanging stars
+        nm = f"{n}_Chand_{ci}"; ry = float(pr.get("ring_y", 6.0))
+        _ring(ctx, nm + "_Outer", P, (cx, cz), 1.6, ry, 16, "neon_pink", yaw)
+        _ring(ctx, nm + "_Inner", P, (cx, cz), 1.05, ry + 0.3, 12, "neon_cyan", yaw)
+        for k in range(3):
+            a = 2 * math.pi * k / 3 + 0.3; ctx.add(f"{nm}_Cable_{k}", "box", P(cx + 1.6 * math.cos(a), ry + 0.09, cz + 1.6 * math.sin(a)), [0.03, top - ry - 0.09, 0.03], "timber", rot=R0, bevel=False, **FL)
+        ctx.add(nm + "_Stem", "box", P(cx, ry + 0.39, cz), [0.04, top - 0.32 - ry - 0.39, 0.04], "timber", rot=R0, bevel=False, **FL)
+        for k in range(8):
+            a = 2 * math.pi * (k + 0.25) / 8; drop = 0.35 + 0.55 * ((k * 5) % 8) / 7; sx_, sz_ = cx + 1.6 * math.cos(a), cz + 1.6 * math.sin(a); sz = 0.34 if k % 2 else 0.26
+            ctx.add(f"{nm}_String_{k}", "box", P(sx_, ry - drop, sz_), [0.02, drop, 0.02], "timber", rot=R0, bevel=False, **FL)
+            ctx.add(f"{nm}_Star_{k}", "sticker3d", P(sx_, ry - drop - sz, sz_), [sz, sz, 0.05], ["neon_yellow", "neon_pink", "neon_white", "neon_cyan"][k % 4], icon="star", rot=[0, yaw + k * 40, 0], **FL)
+    for bi, tzc in enumerate(pr.get("booths", [])):  # booth pairs along the east wall: two benches facing over a table
+        x0, x1 = float(pr.get("booth_x", [11.95, 14.55])[0]), float(pr.get("booth_x", [11.95, 14.55])[1]); bxm, bw = (x0 + x1) / 2, x1 - x0
+        for sd in (-1, 1):
+            zb = tzc + sd * 1.1; nm = f"{n}_Booth_{bi}{'AB'[sd > 0]}"
+            ctx.add(nm + "_Base", "box", P(bxm, 0.04, zb), [bw, 0.36, 0.62], "timber", rot=R0, bevel=False, **ST)
+            ctx.add(nm + "_Seat", "box", P(bxm, 0.4, zb), [bw, 0.12, 0.62], "sofa_pink", rot=R0, bevel=False, **VS)
+            ctx.add(nm + "_Back", "box", P(bxm, 0.04, zb + sd * 0.4), [bw, 1.36, 0.2], "sofa_pink", rot=R0, bevel=False, **ST)
+            ctx.add(nm + "_BackTop", "box", P(bxm, 1.4, zb + sd * 0.4), [bw + 0.04, 0.06, 0.24], "neon_pink", rot=R0, bevel=False, **VS)
+            ctx.add(nm + "_Tuft", "panel", P(bxm, 0.55, zb + sd * 0.4 - sd * 0.11), [bw - 0.12, 0.8, 0], AM, rot=[0, yaw + (180 if sd > 0 else 0), 0], uv_region="tuft", roblox_color="#EE5CB0", **VS)
+        nm = f"{n}_Booth_{bi}T"
+        ctx.add(nm + "_Leg", "cylinder", P(bxm, 0.04, tzc), [0.14, 0.68, 0.14], "chrome", sections=8, **ST)
+        ctx.add(nm + "_Foot", "cylinder", P(bxm, 0.04, tzc), [0.6, 0.04, 0.6], "chrome", sections=10, **VS)
+        ctx.add(nm + "_Top", "box", P(bxm, 0.72, tzc), [bw - 0.3, 0.06, 0.9], "bin_white", rot=R0, bevel=False, **ST)
+        ctx.add(nm + "_Edge", "box", P(bxm, 0.7, tzc), [bw - 0.26, 0.03, 0.94], "neon_cyan", rot=R0, bevel=False, **VS)
+        for k, (dx, tea) in enumerate(((-0.45, "tea_taro"), (0.4, "tea_pink"))):
+            _cup(ctx, f"{nm}_Cup_{k}", P, bxm + dx, 0.78, tzc + (0.15 if k else -0.15), tea, 0.8)
+    for ci, (cx, cz) in enumerate(pr.get("bubble_chairs", [])):  # hanging glass bubble chairs
+        nm = f"{n}_Bubble_{ci}"
+        ctx.add(nm + "_Shell", "ball", P(cx, 0.32, cz), [1.25, 1.35, 1.25], "bubble_glass", outline=False, double_sided=True, mobile={"static": True}, collision=False)
+        ctx.add(nm + "_Cushion", "ball", P(cx, 0.42, cz), [0.95, 0.32, 0.95], "sofa_pink", **VS)
+        ctx.add(nm + "_Rim", "box", P(cx, 0.98, cz + 0.0), [1.2, 0.05, 0.05], "chrome", rot=R0, bevel=False, **VS)
+        ctx.add(nm + "_Chain", "box", P(cx, 1.67, cz), [0.04, top - 1.67, 0.04], "chrome", rot=R0, bevel=False, **FL)
+    for wi, (wx, wz, wn) in enumerate(pr.get("wisteria", [])):  # wisteria clusters hanging from the ceiling line
+        for k in range(int(wn)):
+            L_ = rg.uniform(0.5, 1.5); ox, oz = (k - (int(wn) - 1) / 2) * 0.2, rg.uniform(-0.1, 0.1)
+            ctx.add(f"{n}_Wist_{wi:02d}{k}", "cylinder", P(wx + ox, top - 0.05 - L_, wz + oz), [0.16, L_, 0.16], "wisteria_glow" if k % 3 == 0 else "wisteria", sections=5, **FL)
+    fl = pr.get("fairy")
+    if fl:  # fairy lights in loops along the tie beams
+        for bi, fx in enumerate(fl["x"]):
+            z0, z1 = fl.get("z", [-8.6, 9.8]); nb = int(fl.get("n", 10))
+            for k in range(nb):
+                t = k / (nb - 1); sag = 0.22 * math.sin(math.pi * ((k % 4) / 3.0))
+                ctx.add(f"{n}_Fairy_{bi}{k:02d}", "ball", P(fx + 0.2, top - 0.6 - sag, z0 + t * (z1 - z0)), [0.13, 0.13, 0.13], "neon_yellow" if k % 3 else "neon_white", subdiv=0, **FL)
+    for si, st in enumerate(pr.get("stars", [])):  # neon outlines + flat icons on the walls: [x, y, z, r, material, facing yaw (local), "star"/"heart"/"sparkle"]
+        x_, y_, z_, r_, m_, fy = st[:6]; ic = st[6] if len(st) > 6 else "star"
+        if ic == "star" and fy % 180 == 0: _star(ctx, f"{n}_WallStar_{si:02d}", P(x_, y_, z_), r_, yaw + fy, m_, th=0.07, bevel=False)  # (the outline's roll is in the x-y plane: walls facing +-z only)
+        else: ctx.add(f"{n}_WallIcon_{si:02d}", "sticker3d", P(x_, y_ - r_, z_), [2 * r_, 2 * r_, 0.05], m_, icon=ic, rot=[0, yaw + fy, 0], **VS)
+    sd_ = pr.get("stations")
+    if sd_:  # dressing on the back bar (never on the floor in front of it)
+        for i, sid in enumerate(ids):
+            lx = -span / 2 + (i + 0.5) * step
+            if sid.startswith("Tea_"):  # a chrome tap on each dispenser
+                ctx.add(f"{n}_{sid}_Tap", "box", P(lx, 1.12, bz + step * 0.375 + 0.05), [0.12, 0.09, 0.14], "chrome", rot=R0, bevel=False, **VS)
+                ctx.add(f"{n}_{sid}_Spout", "box", P(lx, 1.04, bz + step * 0.375 + 0.1), [0.04, 0.08, 0.04], "chrome", rot=R0, bevel=False, **VS)
+        tops = [i for i, s_ in enumerate(ids) if s_.startswith("Top_")]
+        if tops:  # sneeze guard over the topping bins
+            xa, xb = -span / 2 + tops[0] * step, -span / 2 + (tops[-1] + 1) * step
+            ctx.add(f"{n}_SneezeGuard", "box", P((xa + xb) / 2, 1.62, bz + 0.72), [xb - xa, 0.5, 0.03], "cup_glass", rot=R0, outline=False, double_sided=True, collision=False, mobile={"static": True})
+            for k, gx in enumerate((xa + 0.05, xb - 0.05)): ctx.add(f"{n}_GuardPost_{k}", "box", P(gx, 1.0, bz + 0.72), [0.05, 1.14, 0.05], "chrome", rot=R0, bevel=False, **VS)
+            ctx.add(f"{n}_GuardRail", "box", P((xa + xb) / 2, 2.1, bz + 0.72), [xb - xa, 0.05, 0.06], "neon_pink", rot=R0, bevel=False, **VS)
+        if "Cup" in ids:  # cup stacks either side of the cup station
+            lx = -span / 2 + (ids.index("Cup") + 0.5) * step
+            for k, dx in enumerate((-0.83, 0.59)):
+                for j in range(4): ctx.add(f"{n}_CupStack_{k}{j}", "cylinder", P(lx + dx, 1.0 + j * 0.17, bz + 0.25), [0.26 - j * 0.004, 0.17, 0.26 - j * 0.004], "cup_glass" if j % 2 else "neon_white", sections=8, **VS)
+        sh = sd_.get("shelf")
+        if sh:  # a syrup-bottle shelf on the back wall
+            sx0, sx1, sy = sh
+            ctx.add(f"{n}_Shelf", "box", P((sx0 + sx1) / 2, sy, -D / 2 + 0.32), [sx1 - sx0, 0.05, 0.28], "timber", rot=R0, bevel=False, **VS)
+            ctx.add(f"{n}_ShelfGlow", "box", P((sx0 + sx1) / 2, sy - 0.04, -D / 2 + 0.46), [sx1 - sx0, 0.03, 0.03], "neon_violet", rot=R0, bevel=False, **VS)
+            cl = ["tea_pink", "tea_taro", "tea_matcha", "tea_mango", "tea_brown", "syrup", "neon_pink", "tea_taro"]
+            nbot = int((sx1 - sx0) / 0.36)
+            for k in range(nbot):
+                bx_ = sx0 + (k + 0.5) * (sx1 - sx0) / nbot; h_ = 0.3 + 0.06 * (k % 3)
+                ctx.add(f"{n}_Bottle_{k:02d}", "cylinder", P(bx_, sy + 0.05, -D / 2 + 0.32), [0.13, h_, 0.13], cl[k % len(cl)], sections=8, **VS)
+                ctx.add(f"{n}_BottleCap_{k:02d}", "cylinder", P(bx_, sy + 0.05 + h_, -D / 2 + 0.32), [0.06, 0.08, 0.06], "chrome", sections=6, **VS)
+    for k, (cx, tea) in enumerate(pr.get("counter_cups", [])):  # finished drinks waiting at pick-up
+        _cup(ctx, f"{n}_Ready_{k}", P, cx, 1.2, fz + 0.1, tea, 1.0)
+    if pr.get("plush") is not None: _boba_bat(ctx, n + "_Plush", P(float(pr["plush"]), 1.2, fz + 0.05), 0.28, yaw)
+    for k, (px_, pz_) in enumerate(pr.get("plants", [])):  # potted blossoms
+        nm = f"{n}_Pot_{k}"
+        ctx.add(nm, "cylinder", P(px_, 0.04, pz_), [0.62, 0.62, 0.62], "check_black", sections=10, **ST)
+        ctx.add(nm + "_Rim", "cylinder", P(px_, 0.62, pz_), [0.7, 0.07, 0.7], "neon_pink", sections=10, **VS)
+        ctx.add(nm + "_Stem", "cylinder", P(px_, 0.66, pz_), [0.08, 0.7, 0.08], "bark", sections=5, **VS)
+        for j in range(4):
+            a = j * 1.7 + k; ctx.add(f"{nm}_Bloom_{j}", "ball", P(px_ + 0.22 * math.cos(a), 1.15 + 0.12 * j, pz_ + 0.22 * math.sin(a)), [0.5, 0.42, 0.5], "blossom_deep" if j % 2 else "blossom", subdiv=1, **VS)
+    ew = pr.get("east_skin")
+    if ew:  # checker skin on the inside of the arched east wall: sill band, piers, top band (spandrels stay plaster)
+        ex, ws, ww, y0, yt = float(ew["x"]), sorted(ew["windows"]), float(ew["width"]), float(ew["sill"]), float(ew["spring"]) + float(ew["width"]) / 2
+        za, zb_ = float(ew["z"][0]), float(ew["z"][1]); sk = lambda nm, z0, z1, ya, yb: ctx.add(f"{n}_EastSkin_{nm}", "box", P(ex, ya, (z0 + z1) / 2), [0.03, yb - ya, z1 - z0], ew.get("material", "wall_checker"), rot=R0, bevel=False, **VS) if z1 - z0 > 0.05 else None
+        sk("Sill", za, zb_, 0.04, y0 - 0.06)
+        edges = [za] + [e for zc in ws for e in (zc - ww / 2, zc + ww / 2)] + [zb_]
+        for k in range(0, len(edges), 2): sk(f"Pier_{k // 2}", edges[k], edges[k + 1], y0 - 0.06, yt)
+        sk("Top", za, zb_, yt, top)
+    mu = pr.get("mural")
+    if mu:  # the gable mural (an original character, colour variant), facing into the hall
+        mx_, my_, mz_, mw_, mh_ = mu["at"]
+        ctx.add(n + "_GableMural", "panel", P(mx_, my_, mz_), [mw_, mh_, 0], mu.get("material", "anime_mural_cafe"), rot=[0, yaw + 90, 0], uv_region="anime",
+                roblox_text={"text": "<3 BOBA DREAMS <3", "color": "#FF8FE8", "font": "FredokaOne", "stroke": 0.0, "brightness": 2}, roblox_color="#2A1240", **VS)
+        for sd in (-1, 1): ctx.add(f"{n}_GableMuralFrame{'LR'[sd > 0]}", "box", P(mx_ + 0.03, my_ - 0.08, mz_ + sd * (mw_ / 2 + 0.06)), [0.08, mh_ + 0.16, 0.08], "neon_pink", rot=R0, bevel=False, **VS)
+        for k, hy in enumerate((my_ - 0.08, my_ + mh_)): ctx.add(f"{n}_GableMuralFrame_{k}", "box", P(mx_ + 0.03, hy, mz_), [0.08, 0.08, mw_ + 0.2], "neon_pink", rot=R0, bevel=False, **VS)
+
+
+def _cup(ctx, nm, P, x, y, z, tea, s):
+    """A finished boba drink: glass, tea, pearls, a domed lid, a straw."""
+    ctx.add(nm + "_Glass", "cylinder", P(x, y, z), [0.26 * s, 0.46 * s, 0.26 * s], "cup_glass", sections=8, outline=False, collision=False, mobile={"static": True})
+    ctx.add(nm + "_Pearls", "cylinder", P(x, y + 0.012 * s, z), [0.22 * s, 0.07 * s, 0.22 * s], "pearl", sections=8, **VS)
+    ctx.add(nm + "_Tea", "cylinder", P(x, y + 0.09 * s, z), [0.21 * s, 0.29 * s, 0.21 * s], tea, sections=8, **VS)
+    ctx.add(nm + "_Lid", "dome", P(x, y + 0.46 * s, z), [0.27 * s, 0.08 * s, 0.27 * s], "neon_white", sections=8, **VS)
+    ctx.add(nm + "_Straw", "cylinder", P(x + 0.04 * s, y + 0.4 * s, z), [0.035 * s, 0.32 * s, 0.035 * s], "neon_cyan", sections=5, rot=[0, 0, -10], **VS)
+
+
+def _cafe_art(ctx, n, P, W, D, yaw, a, lay):
+    """Stage 194: the café's flat-but-detailed surface art (concept: the neon shop interior) - thin panels that all
+    use ONE atlas material (a["material"], uv_region = its painted regions), so detail costs texture, not geometry
+    or relief: a["panels"] [{region, at [local x, y, z], size [w, h], face "+z"/"-z", text / text_color (Roblox
+    SurfaceGui) or rcolor}], drip fronts on the service counter (both faces) and the back bar, a topping surface on
+    every topping bin, the till screen ("pos": [local x]). No collision anywhere (the station strips stay clear)."""
+    M = a.get("material", "cafe_atlas"); fz, bz, span, step = lay["fz"], lay["bz"], lay["span"], lay["step"]
+    def pan(nm, reg, at, w, h, face="+z", tilt=0.0, text=None, tcol="#FFFFFF", rcol=None, **kw):
+        kv = dict(VS, uv_region=reg)
+        if text: kv["roblox_text"] = {"text": text, "color": tcol, "font": "FredokaOne", "stroke": 0.0, "brightness": 2}
+        if rcol: kv["roblox_color"] = rcol
+        kv.update(kw); ctx.add(f"{n}_Art_{nm}", "panel", P(*at), [w, h, 0], M, rot=[tilt, yaw + (180 if face == "-z" else 0), 0], **kv)
+    for i, p in enumerate(a.get("panels", [])):
+        pan(p.get("name", f"{p['region']}_{i}"), p["region"], p["at"], p["size"][0], p["size"][1], p.get("face", "+z"), text=p.get("text"), tcol=p.get("text_color", "#FFFFFF"), rcol=p.get("rcolor"))
+    dr = a.get("drip")
+    if dr:  # drip fronts: the service counter (customer face + barista face) and the back bar's face into the room
+        cw, ch = W - 8.0, 1.0; k = max(1, round(cw / (ch * 3.6)))
+        for j in range(k):
+            cx = 2.0 - cw / 2 + (j + 0.5) * cw / k
+            pan(f"DripOut_{j}", "drip", [cx, 0.05, fz + 0.52], cw / k - 0.02, ch, "+z", rcol=dr.get("rcolor", "#C9B4E6"))
+            pan(f"DripIn_{j}", "drip", [cx, 0.05, fz - 0.52], cw / k - 0.02, ch, "-z", rcol=dr.get("rcolor", "#C9B4E6"))
+        bw, bh = W - 1.0, 0.92; k = max(1, round(bw / (bh * 3.6)))
+        for j in range(k): pan(f"DripBar_{j}", "drip", [-bw / 2 + (j + 0.5) * bw / k, 0.04, bz + 0.72], bw / k - 0.02, bh, "+z", rcol=dr.get("rcolor", "#C9B4E6"))
+    if a.get("piles"):  # the toppings themselves, filling each bin to the brim (a panel lying on the bin, read from the room)
+        pc = {"Pearls": "#3A1E1A", "Popping": "#FF4AA6", "Lychee": "#F8F4EA", "Rainbow": "#7FD8FF", "Whipped": "#FFF6FA", "Stars": "#FFE046"}
+        for i, sid in enumerate(lay["ids"]):
+            if not sid.startswith("Top_"): continue
+            lx = -span / 2 + (i + 0.5) * step; t_ = sid.split("_")[1]
+            pan(f"Pile_{t_}", "pile_" + t_.lower(), [lx, 1.462, bz + 0.2 + 0.43], step * 0.8, 0.86, "+z", tilt=-90.0, rcol=pc.get(t_))
+    if a.get("pos") is not None:  # the till: a dark housing on a short stand, its screen facing the barista
+        px_ = float(a["pos"]); ty = 1.2
+        ctx.add(f"{n}_Till_Stand", "box", P(px_, ty, fz - 0.1), [0.12, 0.22, 0.12], "chrome", rot=[0, yaw, 0], **VS)
+        ctx.add(f"{n}_Till_Body", "box", P(px_, ty + 0.2, fz - 0.1), [0.62, 0.46, 0.06], "bat_black", rot=[0, yaw, 0], **VS)
+        pan("Till_Screen", "pos", [px_, ty + 0.225, fz - 0.14], 0.56, 0.4, "-z", rcol="#FFB4E6")
+
+
+def _cafe_cladding(ctx, n, P, W, D, yaw, c):
+    """Stage 194: checker cladding (a textured 3 cm skin, 1.5 cm proud of the plaster) on the café's back wall - round
+    the order boards, which stay uncovered - and on the inside of the front header. c = {"back_z", "front_z" (local
+    wall faces), "top" (local y), "material"}."""
+    R = [0, yaw, 0]; M = c.get("material", "wall_checker"); bz, fz, top = float(c["back_z"]), float(c["front_z"]), float(c.get("top", 7.6))
+    ob = sorted((-W / 3 + k * W / 3 - 3.0, -W / 3 + k * W / 3 + 3.0) for k in range(3))  # the order boards' x extents (2.6 - 4.0 m up)
+    add = lambda nm, x0, x1, y0, y1, z: ctx.add(f"{n}_Clad_{nm}", "box", P((x0 + x1) / 2, y0, z), [x1 - x0, y1 - y0, 0.03], M, rot=R, **VS) if x1 - x0 > 0.05 and y1 - y0 > 0.05 else None
+    add("BackLow", -W / 2, W / 2, 1.0, 2.55, bz + 0.03)
+    xs = [-W / 2] + [e for a, b in ob for e in (a, b)] + [W / 2]
+    for k in range(0, len(xs), 2): add(f"BackMid_{k // 2}", xs[k], xs[k + 1], 2.55, 4.05, bz + 0.03)
+    add("BackHigh", -W / 2, W / 2, 4.05, top, bz + 0.03)
+    add("FrontHigh", -W / 2, W / 2, float(c.get("front_y0", 3.1)), top, fz - 0.03)
 
 
 @structure("queue_lane", pad=False)

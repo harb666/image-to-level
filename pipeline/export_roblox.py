@@ -232,6 +232,7 @@ def export(level_dir, out=None):
         role = "_invisible" if o["type"] == "boundary" else o.get("material", "_invisible")
         col, mat, tr = mats.get(role, ([0.7, 0.7, 0.7], "SmoothPlastic", 0.0))
         if o.get("roblox_material"): mat = o["roblox_material"]
+        if o.get("roblox_color"): col = _hex(o["roblox_color"])  # Stage 194: per-object colour (atlas panels: one material, many looks)
         collide = o.get("collision", True) is not False
         fold = (o.get("gen") or "Misc").split(".")[0]
         for i, (cls, shp, c, R, sz, ex) in enumerate(prims):

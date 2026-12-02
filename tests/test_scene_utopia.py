@@ -260,3 +260,58 @@ class UtopiaOverhaul(unittest.TestCase):
         decor = [o for o in fl if not o["name"].split("_")[1] == "Tree"]
         self.assertTrue(all(o.get("collision") is False for o in decor))
         self.assertTrue(any("_Tree_" in o["name"] and o["name"].endswith("_Trunk") and o.get("collision", True) for o in fl))
+
+
+class UtopiaCafeInterior(unittest.TestCase):
+    """Stage 194 (concept: the neon boba-shop interior): the café's detail is flat art on thin geometry - it must not
+    move a gameplay part, put a collider in the barista's work strips, cover the order screens, or reach Roblox as
+    plain white parts; and the shop art stays one atlas material."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.L = level(); cls.by = {o["name"]: o for o in cls.L["objects"]}
+        cls.snap = json.load(open(os.path.join(ROOT, "tests", "data", "utopia_gameplay_parts.json")))
+
+    @staticmethod
+    def _box(o):  # world AABB (rotation ignored: the horizontal extent grows to the largest side when turned)
+        p, s = o["position"], o.get("size") or [0, 0, 0]; r = o.get("rotation") or [0, 0, 0]
+        hx, hz = (s[0] / 2, s[2] / 2) if all(abs(v) % 180 < 1e-6 for v in r[:2]) else (max(s) / 2, max(s) / 2)
+        return (p[0] - hx, p[1], p[2] - hz), (p[0] + hx, p[1] + max(s[1], 0.001), p[2] + hz)
+
+    def test_gameplay_parts_unchanged(self):
+        for nm, ref in self.snap.items():
+            o = self.by.get(nm); self.assertIsNotNone(o, nm)
+            for k in ("position", "size", "rotation"): np.testing.assert_allclose(o.get(k, [0, 0, 0]), ref[k], atol=1e-3, err_msg=f"{nm}.{k}")
+        self.assertEqual(sorted(n for n in self.by if re.match(r"(Station_|ServePoint$|OrderBoard_|QueueSpot_|NPCSpawn$|NPCExit$)", n)), sorted(self.snap))
+
+    def test_work_strips_have_no_new_colliders(self):
+        strips = {"back bar": ((-4.8, 0.45, -29.9), (22.8, 2.4, -28.4)), "behind the counter": ((0.7, 0.45, -16.0), (21.3, 2.4, -14.5))}
+        ok = re.compile(r"(Station_|ServePoint$|Cafe_BackBar$|Cafe_Counter$)")
+        for nm_s, (lo, hi) in strips.items():
+            for o in self.L["objects"]:
+                if o.get("collision") is False or o["type"] in ("group", "panel") or ok.match(o["name"]) or not o.get("size"): continue
+                a, b = self._box(o)
+                if all(a[i] < hi[i] and b[i] > lo[i] for i in range(3)): self.fail(f"{o['name']} collides in the {nm_s} strip")
+
+    def test_order_screens_unobscured(self):
+        for k in (1, 2, 3):
+            ob = self.by[f"OrderBoard_{k}"]; x, y, z = ob["position"]; w, h = ob["size"][:2]
+            lo, hi = (x - w / 2 + 0.05, y + 0.05, z + 0.01), (x + w / 2 - 0.05, y + h - 0.05, z + 1.5)
+            for o in self.L["objects"]:
+                if o["name"] == ob["name"] or o["type"] == "group" or not o.get("size") or "Clad" in o["name"]: continue
+                a, b = self._box(o)
+                if all(a[i] < hi[i] and b[i] > lo[i] for i in range(3)): self.fail(f"{o['name']} is in front of {ob['name']}")
+
+    def test_shop_art_is_one_atlas_with_roblox_looks(self):
+        role = self.L["materials"]["cafe_atlas"]; regions = set(role["atlas"])
+        art = [o for o in self.L["objects"] if o.get("material") == "cafe_atlas"]
+        self.assertGreaterEqual(len(art), 30)
+        for o in art:
+            self.assertEqual(o["type"], "panel", o["name"]); self.assertIn(o.get("uv_region"), regions, o["name"])
+            self.assertTrue(o.get("roblox_text") or o.get("roblox_color"), o["name"])  # never a plain white Roblox part
+            self.assertIs(o.get("collision"), False, o["name"])
+        self.assertEqual(role.get("relief", 0.0) if "relief" in role else 0.0, 0.0)
+        self.assertEqual(self.L["mobile"]["hd_textures"]["cafe_atlas"][0], 1024)  # menu text stays legible on phones
+        names = {o["name"] for o in art}
+        for nm in ("Cafe_Art_Sign", "Cafe_Art_OrderOut", "Cafe_Art_PickupOut", "Cafe_Art_Till_Screen"): self.assertIn(nm, names)
+        self.assertEqual(sum(1 for n in names if n.startswith("Cafe_Art_Pile_")), 6)  # every topping bin filled

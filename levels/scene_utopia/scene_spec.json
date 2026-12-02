@@ -220,7 +220,21 @@
       "storefront": true,
       "neon_roof": true,
       "anime_mural": true,
-      "sign_text": "BOBA TEA UTOPIA"
+      "sign_text": "BOBA TEA UTOPIA",
+      "cafe_vault": {
+        "ceiling": 7.6,
+        "beams": 6
+      },
+      "cafe_windows": {
+        "at": [
+          -5.5,
+          -1.0,
+          3.5
+        ],
+        "width": 3.0,
+        "sill": 1.3,
+        "spring": 5.5
+      }
     },
     {
       "id": "Cafe",
@@ -235,7 +249,495 @@
       "area": [
         28.6,
         18.4
-      ]
+      ],
+      "tile": 1.43,
+      "tile_mats": [
+        "floor_light",
+        "floor_dark"
+      ],
+      "cladding": {
+        "back_z": -9.05,
+        "front_z": 10.25,
+        "top": 7.6,
+        "material": "wall_checker"
+      },
+      "art": {
+        "material": "cafe_atlas",
+        "panels": [
+          {
+            "region": "menu_milk",
+            "at": [
+              -10.06,
+              4.25,
+              -8.98
+            ],
+            "size": [
+              4.2,
+              3.1
+            ],
+            "text": "MILK TEAS\nClassic\nTaro\nMatcha\nBrown Sugar\nStrawberry",
+            "text_color": "#FF82E6",
+            "rcolor": "#1A0A26"
+          },
+          {
+            "region": "menu_fruit",
+            "at": [
+              -5.12,
+              4.25,
+              -8.98
+            ],
+            "size": [
+              4.2,
+              3.1
+            ],
+            "text": "FRUIT TEAS\nMango\nPeach\nLychee\nPassionfruit\nBlueberry",
+            "text_color": "#78EBFF",
+            "rcolor": "#1A0A26"
+          },
+          {
+            "region": "sign_main",
+            "at": [
+              -0.17,
+              4.95,
+              -8.98
+            ],
+            "size": [
+              4.6,
+              2.3
+            ],
+            "text": "BOBA UTOPIA",
+            "text_color": "#FF4FD8",
+            "rcolor": "#1A0826",
+            "name": "Sign"
+          },
+          {
+            "region": "menu_special",
+            "at": [
+              4.75,
+              4.25,
+              -8.98
+            ],
+            "size": [
+              4.2,
+              3.1
+            ],
+            "text": "SPECIALS\nScene Swirl\nGalaxy Boba\nNebula Milk\nRainbow Burst\nUtopia Float",
+            "text_color": "#C88CFF",
+            "rcolor": "#1A0A26"
+          },
+          {
+            "region": "order",
+            "at": [
+              11.6,
+              3.12,
+              10.62
+            ],
+            "size": [
+              2.3,
+              0.88
+            ],
+            "text": "ORDER",
+            "text_color": "#FF4FD8",
+            "rcolor": "#16061E",
+            "name": "OrderOut"
+          },
+          {
+            "region": "pickup",
+            "at": [
+              7.5,
+              3.12,
+              10.62
+            ],
+            "size": [
+              2.3,
+              0.88
+            ],
+            "text": "PICK UP",
+            "text_color": "#50E1FF",
+            "rcolor": "#16061E",
+            "name": "PickupOut"
+          },
+          {
+            "region": "order",
+            "at": [
+              11.6,
+              3.12,
+              10.18
+            ],
+            "size": [
+              2.3,
+              0.88
+            ],
+            "face": "-z",
+            "text": "ORDER",
+            "text_color": "#FF4FD8",
+            "rcolor": "#16061E",
+            "name": "OrderIn"
+          },
+          {
+            "region": "pickup",
+            "at": [
+              7.5,
+              3.12,
+              10.18
+            ],
+            "size": [
+              2.3,
+              0.88
+            ],
+            "face": "-z",
+            "text": "PICK UP",
+            "text_color": "#50E1FF",
+            "rcolor": "#16061E",
+            "name": "PickupIn"
+          },
+          {
+            "region": "frieze",
+            "at": [
+              -9.5,
+              4.45,
+              10.18
+            ],
+            "size": [
+              6.4,
+              0.8
+            ],
+            "face": "-z",
+            "rcolor": "#1A0A26",
+            "name": "FriezeW"
+          },
+          {
+            "region": "frieze",
+            "at": [
+              0.0,
+              4.45,
+              10.18
+            ],
+            "size": [
+              6.4,
+              0.8
+            ],
+            "face": "-z",
+            "rcolor": "#1A0A26",
+            "name": "FriezeM"
+          }
+        ],
+        "drip": {
+          "rcolor": "#C9B4E6"
+        },
+        "piles": true,
+        "pos": 10.0
+      },
+      "props": {
+        "ceiling": 7.6,
+        "ring_y": 6.0,
+        "chandeliers": [
+          [
+            -7.59,
+            0.6
+          ],
+          [
+            7.2,
+            0.6
+          ]
+        ],
+        "booths": [
+          -3.9,
+          0.9
+        ],
+        "booth_x": [
+          11.95,
+          14.55
+        ],
+        "bubble_chairs": [
+          [
+            13.2,
+            4.4
+          ],
+          [
+            10.6,
+            4.9
+          ]
+        ],
+        "wisteria": [
+          [
+            -12.53,
+            -8.72,
+            5
+          ],
+          [
+            -7.59,
+            -8.72,
+            5
+          ],
+          [
+            -2.65,
+            -8.72,
+            5
+          ],
+          [
+            2.3,
+            -8.72,
+            5
+          ],
+          [
+            7.2,
+            -8.72,
+            5
+          ],
+          [
+            12.2,
+            -8.72,
+            5
+          ],
+          [
+            -10.06,
+            9.95,
+            5
+          ],
+          [
+            -5.12,
+            9.95,
+            5
+          ],
+          [
+            -0.17,
+            9.95,
+            5
+          ],
+          [
+            4.75,
+            9.95,
+            5
+          ],
+          [
+            9.7,
+            9.95,
+            5
+          ],
+          [
+            14.25,
+            -6.9,
+            5
+          ],
+          [
+            14.25,
+            -2.65,
+            5
+          ],
+          [
+            14.25,
+            1.85,
+            5
+          ],
+          [
+            14.25,
+            7.0,
+            5
+          ]
+        ],
+        "fairy": {
+          "x": [
+            -12.53,
+            -7.59,
+            -2.65,
+            2.3,
+            7.2,
+            12.2
+          ],
+          "z": [
+            -8.6,
+            9.8
+          ],
+          "n": 10
+        },
+        "stars": [
+          [
+            9.7,
+            6.2,
+            -8.94,
+            0.85,
+            "neon_cyan",
+            0
+          ],
+          [
+            8.3,
+            4.95,
+            -8.94,
+            0.42,
+            "neon_pink",
+            0
+          ],
+          [
+            11.15,
+            5.05,
+            -8.97,
+            0.38,
+            "neon_pink",
+            0,
+            "heart"
+          ],
+          [
+            11.3,
+            7.0,
+            -8.94,
+            0.32,
+            "neon_yellow",
+            0
+          ],
+          [
+            -13.5,
+            5.4,
+            -8.94,
+            0.4,
+            "neon_violet",
+            0
+          ],
+          [
+            -12.0,
+            6.4,
+            10.15,
+            0.7,
+            "neon_pink",
+            180
+          ],
+          [
+            -4.5,
+            6.5,
+            10.15,
+            0.6,
+            "neon_cyan",
+            180
+          ],
+          [
+            4.5,
+            6.4,
+            10.15,
+            0.7,
+            "neon_violet",
+            180
+          ],
+          [
+            12.0,
+            6.3,
+            10.17,
+            0.5,
+            "neon_pink",
+            180,
+            "heart"
+          ],
+          [
+            14.58,
+            6.0,
+            -2.65,
+            0.45,
+            "neon_pink",
+            -90
+          ],
+          [
+            14.58,
+            6.0,
+            1.85,
+            0.45,
+            "neon_cyan",
+            -90
+          ],
+          [
+            14.6,
+            3.2,
+            8.2,
+            0.5,
+            "neon_pink",
+            -90,
+            "heart"
+          ],
+          [
+            -14.6,
+            6.2,
+            -4.6,
+            0.55,
+            "neon_cyan",
+            90
+          ],
+          [
+            -14.6,
+            5.4,
+            5.6,
+            0.45,
+            "neon_pink",
+            90
+          ],
+          [
+            -14.62,
+            6.8,
+            6.9,
+            0.3,
+            "neon_yellow",
+            90,
+            "heart"
+          ]
+        ],
+        "stations": {
+          "shelf": [
+            5.0,
+            12.0,
+            2.0
+          ]
+        },
+        "counter_cups": [
+          [
+            7.6,
+            "tea_taro"
+          ],
+          [
+            8.05,
+            "tea_pink"
+          ],
+          [
+            8.5,
+            "tea_matcha"
+          ]
+        ],
+        "plush": -4.0,
+        "plants": [
+          [
+            -14.0,
+            -4.8
+          ],
+          [
+            -14.0,
+            4.0
+          ],
+          [
+            -14.0,
+            7.6
+          ]
+        ],
+        "east_skin": {
+          "x": 14.635,
+          "windows": [
+            -4.9,
+            -0.4,
+            4.1
+          ],
+          "width": 3.0,
+          "sill": 1.3,
+          "spring": 5.5,
+          "z": [
+            -9.05,
+            10.25
+          ]
+        },
+        "mural": {
+          "at": [
+            -14.64,
+            4.55,
+            0.6,
+            4.64,
+            2.9
+          ]
+        }
+      }
     },
     {
       "id": "Lounge",
@@ -1070,7 +1572,13 @@
   },
   "mobile": {
     "cell": 160,
-    "plain_atlas": true
+    "plain_atlas": true,
+    "hd_textures": {
+      "cafe_atlas": [
+        1024,
+        85
+      ]
+    }
   },
   "materials": {
     "variation": false,
@@ -1983,6 +2491,400 @@
           1
         ],
         "tile_m": 8.0
+      },
+      "floor_light": {
+        "type": "concrete",
+        "plain": true,
+        "color": [
+          0.9,
+          0.84,
+          0.97
+        ],
+        "metal": 0.15,
+        "rough": 0.18
+      },
+      "floor_dark": {
+        "type": "concrete",
+        "plain": true,
+        "color": [
+          0.06,
+          0.04,
+          0.08
+        ],
+        "metal": 0.15,
+        "rough": 0.18
+      },
+      "wall_checker": {
+        "type": "neon_checker",
+        "color": [
+          0.07,
+          0.05,
+          0.09
+        ],
+        "accent": [
+          0.93,
+          0.88,
+          0.99
+        ],
+        "grout": [
+          1.0,
+          0.4,
+          0.86
+        ],
+        "tile_glow": 0.0,
+        "cells": 4,
+        "tile_m": 2.4,
+        "res": 256,
+        "emissive": [
+          0.45,
+          0.18,
+          0.4
+        ],
+        "relief": 0.0
+      },
+      "cafe_atlas": {
+        "type": "cafe_atlas",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "res": 2048,
+        "emissive": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "seed": 3,
+        "atlas": {
+          "menu_milk": [
+            0.0,
+            0.62,
+            0.333,
+            1.0
+          ],
+          "menu_fruit": [
+            0.333,
+            0.62,
+            0.666,
+            1.0
+          ],
+          "menu_special": [
+            0.666,
+            0.62,
+            1.0,
+            1.0
+          ],
+          "sign_main": [
+            0.0,
+            0.38,
+            0.6,
+            0.62
+          ],
+          "order": [
+            0.6,
+            0.5,
+            1.0,
+            0.62
+          ],
+          "pickup": [
+            0.6,
+            0.38,
+            1.0,
+            0.5
+          ],
+          "drip": [
+            0.0,
+            0.2,
+            0.5,
+            0.38
+          ],
+          "pos": [
+            0.5,
+            0.2,
+            0.62,
+            0.38
+          ],
+          "pile_pearls": [
+            0.62,
+            0.29,
+            0.747,
+            0.38
+          ],
+          "pile_popping": [
+            0.747,
+            0.29,
+            0.873,
+            0.38
+          ],
+          "pile_lychee": [
+            0.873,
+            0.29,
+            1.0,
+            0.38
+          ],
+          "pile_rainbow": [
+            0.62,
+            0.2,
+            0.747,
+            0.29
+          ],
+          "pile_whipped": [
+            0.747,
+            0.2,
+            0.873,
+            0.29
+          ],
+          "pile_stars": [
+            0.873,
+            0.2,
+            1.0,
+            0.29
+          ],
+          "tuft": [
+            0.0,
+            0.0,
+            0.25,
+            0.2
+          ],
+          "void": [
+            0.25,
+            0.0,
+            0.4,
+            0.2
+          ],
+          "frieze": [
+            0.4,
+            0.0,
+            1.0,
+            0.2
+          ]
+        },
+        "panels": {
+          "menu_milk": {
+            "paint": "menu",
+            "aspect": 1.35,
+            "title": "MILK TEAS",
+            "items": [
+              "Classic",
+              "Taro",
+              "Matcha",
+              "Brown Sugar",
+              "Strawberry"
+            ],
+            "frame": [
+              255,
+              60,
+              200
+            ],
+            "title_color": [
+              255,
+              130,
+              230
+            ],
+            "bullet": [
+              255,
+              80,
+              200
+            ]
+          },
+          "menu_fruit": {
+            "paint": "menu",
+            "aspect": 1.35,
+            "title": "FRUIT TEAS",
+            "items": [
+              "Mango",
+              "Peach",
+              "Lychee",
+              "Passionfruit",
+              "Blueberry"
+            ],
+            "frame": [
+              70,
+              220,
+              255
+            ],
+            "frame2": [
+              255,
+              90,
+              210
+            ],
+            "title_color": [
+              120,
+              235,
+              255
+            ],
+            "bullet": [
+              90,
+              230,
+              255
+            ]
+          },
+          "menu_special": {
+            "paint": "menu",
+            "aspect": 1.35,
+            "title": "SPECIALS",
+            "items": [
+              "Scene Swirl",
+              "Galaxy Boba",
+              "Nebula Milk",
+              "Rainbow Burst",
+              "Utopia Float"
+            ],
+            "frame": [
+              190,
+              90,
+              255
+            ],
+            "title_color": [
+              255,
+              120,
+              230
+            ],
+            "bullet": [
+              200,
+              110,
+              255
+            ]
+          },
+          "sign_main": {
+            "paint": "neon_words",
+            "aspect": 2.0,
+            "cup": true,
+            "lines": [
+              [
+                "BOBA",
+                [
+                  255,
+                  70,
+                  200
+                ],
+                0.46
+              ],
+              [
+                "UTOPIA",
+                [
+                  80,
+                  225,
+                  255
+                ],
+                0.38
+              ]
+            ],
+            "bg": [
+              26,
+              8,
+              38
+            ],
+            "frame": [
+              190,
+              110,
+              255
+            ]
+          },
+          "order": {
+            "paint": "sign_box",
+            "aspect": 2.6,
+            "text": "ORDER",
+            "arrow": true,
+            "color": [
+              255,
+              60,
+              200
+            ]
+          },
+          "pickup": {
+            "paint": "sign_box",
+            "aspect": 2.6,
+            "text": "PICK UP",
+            "arrow": true,
+            "color": [
+              80,
+              225,
+              255
+            ]
+          },
+          "drip": {
+            "paint": "drip",
+            "aspect": 3.6,
+            "stars": 3
+          },
+          "pos": {
+            "paint": "pos",
+            "aspect": 1.4
+          },
+          "pile_pearls": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "pearls"
+          },
+          "pile_popping": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "popping"
+          },
+          "pile_lychee": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "lychee"
+          },
+          "pile_rainbow": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "rainbow"
+          },
+          "pile_whipped": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "whipped"
+          },
+          "pile_stars": {
+            "paint": "pile",
+            "aspect": 1.2,
+            "kind": "stars"
+          },
+          "tuft": {
+            "paint": "tuft",
+            "aspect": 1.0
+          },
+          "void": {
+            "paint": "pile",
+            "kind": "whipped",
+            "aspect": 1.0
+          },
+          "frieze": {
+            "paint": "frieze",
+            "aspect": 8.0
+          }
+        }
+      },
+      "anime_mural_cafe": {
+        "type": "anime_mural",
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "aspect": 1.6,
+        "res": 1024,
+        "glow": 0.45,
+        "emissive": [
+          1,
+          1,
+          1
+        ],
+        "tile_m": 8.0,
+        "hair": [
+          255,
+          96,
+          188
+        ],
+        "hair_dark": [
+          34,
+          14,
+          44
+        ],
+        "seed": 5
       }
     },
     "srgb_plain": true

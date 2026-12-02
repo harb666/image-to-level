@@ -385,7 +385,7 @@ def k_anime_mural(S, rng, c, m):
         E(x - s * 0.5, y, s * 0.55, s * 0.55, fill=col); E(x + s * 0.5, y, s * 0.55, s * 0.55, fill=col); poly([(x - s * 1.02, y + s * 0.18), (x + s * 1.02, y + s * 0.18), (x, y + s * 1.35)], fill=col)
     for x, y, s in ((140, 120, 26), (900, 380, 22), (210, 470, 18), (860, 70, 16), (110, 360, 14)): heart(x, y, s, (255, 80, 190))
     cx = 470
-    hair, hair_d = (214, 150, 236), (168, 104, 210)
+    hair, hair_d = tuple(m.get("hair", (214, 150, 236))), tuple(m.get("hair_dark", (168, 104, 210)))  # Stage 194: colour variants (defaults = the original mural)
     poly([(cx - 190, 250), (cx - 290, 420), (cx - 300, 600), (cx - 250, 640), (cx - 200, 470), (cx - 150, 300)], fill=hair_d)  # twin tails
     poly([(cx + 190, 250), (cx + 290, 420), (cx + 300, 600), (cx + 250, 640), (cx + 200, 470), (cx + 150, 300)], fill=hair_d)
     E(cx - 185, 250, 40, 34, fill=(255, 70, 170)); E(cx + 185, 250, 40, 34, fill=(255, 70, 170))  # bows
@@ -1408,7 +1408,7 @@ def k_neon_checker(S, rng, c, m):
     alb = np.where(grout[..., None], gr, base); alb = np.clip(alb + 0.35 * gloss[..., None] * (~lit)[..., None] * 0.4, 0, 1)
     emit = np.where(grout, 1.0, np.where(lit, float(m.get("tile_glow", 0.35)), 0.0))
     h = 0.6 - 0.4 * grout + 0.1 * (e > 0.07)
-    return dict(alb=alb, h=h, rough=np.where(grout, 0.3, 0.18), metal=0.0, emit=emit, nstr=0.8)
+    return dict(alb=alb, h=h, rough=np.where(grout, 0.3, 0.18), metal=0.0, emit=emit, nstr=float(m.get("relief", 0.8)))  # Stage 194: "relief" 0 = flat (no normal map)
 
 
 def k_zebra(S, rng, c, m):
@@ -1538,6 +1538,221 @@ def k_neon_text(S, rng, c, m):
     a = np.clip(np.asarray(img, float) / 255.0 + halo * 1.3, 0, 1)
     if S != S0: a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((S0, S0), Image.LANCZOS), float) / 255.0
     return dict(alb=a, h=np.full((S0, S0), 0.5), rough=0.3, metal=0.0, emit=np.clip(a.max(-1) * 1.2, 0, 1), nstr=0.0)
+
+
+# ---------------------------------------------------------------- Stage 194: the café's surface art in ONE atlas texture
+def _ifont(px, style="bold"):
+    """Inter at px: "black" / "bold" / "italic" (semibold italic) / "regular"."""
+    f = {"black": "Inter-Black.otf", "bold": "Inter-Bold.otf", "italic": "Inter-SemiBoldItalic.otf", "bolditalic": "Inter-BoldItalic.otf",
+         "regular": "Inter-SemiBold.otf"}.get(style, "Inter-Bold.otf")
+    p = "/usr/share/fonts/opentype/inter/" + f
+    return ImageFont.truetype(p, max(6, int(px))) if os.path.exists(p) else _pil_font(px, style != "regular")
+
+
+class _Neon:
+    """A canvas that draws flat art plus neon: neon(fn, col, w) draws fn's shapes as a coloured glowing tube (blurred
+    halo + saturated tube + white-hot core); the emission map follows the tubes and their halo."""
+    def __init__(s, W, H, bg=(14, 8, 22)):
+        s.W, s.H = W, H; s.img = Image.new("RGB", (W, H), bg); s.d = ImageDraw.Draw(s.img); s.glow = np.zeros((H, W, 3)); s.em = np.zeros((H, W))
+
+    def neon(s, fn, col, w, blur=None, core=True):
+        col = tuple(int(v) for v in col); L = Image.new("RGB", (s.W, s.H)); fn(ImageDraw.Draw(L), col, w)
+        a = np.asarray(L, float) / 255.0; h = np.asarray(L.filter(ImageFilter.GaussianBlur(blur or w * 1.6)), float) / 255.0
+        s.glow += h * 1.25 + a * 0.6; s.em = np.maximum(s.em, np.clip(a.max(-1) + h.max(-1) * 1.2, 0, 1))
+        if core:
+            C = Image.new("L", (s.W, s.H)); fn(ImageDraw.Draw(C), 255, max(1, int(w * 0.4)))
+            c = np.asarray(C.filter(ImageFilter.GaussianBlur(max(0.6, w * 0.15))), float)[..., None] / 255.0; s.glow += c * 0.9
+
+    def result(s):
+        return np.clip(np.asarray(s.img, float) / 255.0 + s.glow, 0, 1), np.clip(s.em, 0, 1)
+
+
+def _text_c(d, xy, t, f, **kw):  # centred text
+    bb = d.textbbox((0, 0), t, font=f); d.text((xy[0] - (bb[2] - bb[0]) / 2 - bb[0], xy[1] - (bb[3] - bb[1]) / 2 - bb[1]), t, font=f, **kw)
+
+
+def _heart_poly(cx, cy, r):
+    return [(cx + r * 16 * math.sin(t) ** 3 / 17, cy - r * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 17) for t in np.linspace(0, 2 * math.pi, 40, endpoint=False)]
+
+
+def _star_poly(cx, cy, r, k=0.45, rot=0.0):
+    return [(cx + (1.0 if i % 2 == 0 else k) * r * math.sin(i * math.pi / 5 + rot), cy - (1.0 if i % 2 == 0 else k) * r * math.cos(i * math.pi / 5 + rot)) for i in range(10)]
+
+
+def _p_menu(W, H, p, rng):
+    """A neon menu board: dark plum glass, a double neon frame, a glowing title, heart-bulleted items with tiny icons."""
+    N = _Neon(W, H, (24, 10, 34)); d = N.d; u = W / 100.0; fc = p.get("frame", (255, 60, 200)); tc = p.get("title_color", (255, 120, 225))
+    for y in range(H):  # glassy gradient + a diagonal sheen
+        t = y / H; d.line([(0, y), (W, y)], fill=(int(34 - 14 * t), int(12 + 4 * t), int(52 - 10 * t)))
+    d.polygon([(W * 0.55, 0), (W * 0.72, 0), (W * 0.3, H), (W * 0.13, H)], fill=(44, 22, 62))
+    N.neon(lambda dd, c, w: dd.rounded_rectangle([2.2 * u, 2.2 * u, W - 2.2 * u, H - 2.2 * u], 4 * u, outline=c, width=int(w)), fc, 1.1 * u)
+    N.neon(lambda dd, c, w: dd.rounded_rectangle([4.6 * u, 4.6 * u, W - 4.6 * u, H - 4.6 * u], 3 * u, outline=c, width=int(w)), p.get("frame2", (120, 230, 255)), 0.45 * u, core=False)
+    ft = _ifont(H * 0.13, "black"); title = p["title"]
+    N.neon(lambda dd, c, w: _text_c(dd, (W / 2, H * 0.17), title, ft, fill=c, stroke_width=int(w), stroke_fill=c), tc, 0.25 * u)
+    _text_c(d, (W / 2, H * 0.17), title, ft, fill=(255, 245, 255))
+    N.neon(lambda dd, c, w: dd.line([(W * 0.16, H * 0.29), (W * 0.84, H * 0.29)], fill=c, width=int(w)), tc, 0.45 * u)
+    fi = _ifont(H * 0.085, "italic"); items = p["items"]; y0, dy = H * 0.39, (H * 0.86 - H * 0.39) / max(1, len(items) - 1)
+    for k, it in enumerate(items):
+        y = y0 + k * dy; hc = p.get("bullet", (255, 70, 190))
+        N.neon(lambda dd, c, w, y=y: dd.polygon(_heart_poly(W * 0.14, y, H * 0.038), outline=c, width=int(w)), hc, 0.35 * u)
+        bb = d.textbbox((0, 0), it, font=fi); d.text((W * 0.22, y - (bb[3] + bb[1]) / 2), it, font=fi, fill=(255, 238, 255), stroke_width=max(1, int(0.15 * u)), stroke_fill=(120, 40, 140))
+        ic = [(255, 120, 220), (120, 230, 255), (255, 230, 120)][k % 3]  # a little sparkle / star at the right
+        if k % 2 == 0: N.neon(lambda dd, c, w, y=y: dd.polygon(_star_poly(W * 0.86, y, H * 0.032), outline=c, width=int(w)), ic, 0.25 * u, core=False)
+        else: d.polygon(_star_poly(W * 0.86, y, H * 0.022, 0.3), fill=ic)
+    rgb, em = N.result(); return rgb, em * float(p.get("glow", 0.9)), None
+
+
+def _p_neon_words(W, H, p, rng):
+    """Free-standing neon words on a transparent cut-out (only tubes + halo show): "lines" [[text, colour, size], ...]
+    and an optional neon boba "cup" at the right."""
+    N = _Neon(W, H, tuple(p.get("bg", (0, 0, 0)))); u = W / 100.0; lines = p["lines"]; cup = p.get("cup"); tx = W * (0.4 if cup else 0.5); hy = H / (len(lines) + 0.2)
+    if p.get("frame"):  # a light-box board: thin neon rim (the opaque variant: mobile JPEG keeps no alpha)
+        N.neon(lambda dd, c, w: dd.rounded_rectangle([1.2 * u, 1.2 * u, W - 1.2 * u, H - 1.2 * u], 3 * u, outline=c, width=int(w)), p["frame"], 0.5 * u)
+    for k, (t, col, sz) in enumerate(lines):
+        f = _ifont(H * sz, "black"); y = hy * (k + 0.6)
+        while N.d.textlength(t, font=f) > W * (0.74 if cup else 0.95) and f.size > 8: f = _ifont(f.size - 4, "black")
+        N.neon(lambda dd, c, w, t=t, f=f, y=y: _text_c(dd, (tx, y), t, f, fill=0, stroke_width=int(w), stroke_fill=c), col, 1.0 * u)
+        N.neon(lambda dd, c, w, t=t, f=f, y=y: _text_c(dd, (tx, y), t, f, fill=c), tuple(min(255, int(v * 0.55 + 110)) for v in col), 0.2 * u, blur=0.8 * u)
+    if cup:  # the neon cup: tapered outline, lid, straw, pearls
+        cx, top, bot, rw = W * 0.85, H * 0.2, H * 0.9, W * 0.075
+        body = [(cx - rw, top), (cx + rw, top), (cx + rw * 0.75, bot), (cx - rw * 0.75, bot)]
+        N.neon(lambda dd, c, w: dd.polygon(body, outline=c, width=int(w)), (255, 90, 210), 0.9 * u)
+        N.neon(lambda dd, c, w: dd.line([(cx - rw * 1.12, top), (cx + rw * 1.12, top)], fill=c, width=int(w)), (255, 255, 255), 0.9 * u)
+        N.neon(lambda dd, c, w: dd.line([(cx + rw * 0.2, top), (cx + rw * 0.65, H * 0.02)], fill=c, width=int(w)), (90, 235, 255), 0.9 * u)
+        N.neon(lambda dd, c, w: dd.line([(cx - rw * 0.92, H * 0.45), (cx + rw * 0.92, H * 0.45)], fill=c, width=int(w)), (255, 150, 230), 0.5 * u, core=False)
+        for j in range(9):
+            px_, py_ = cx - rw * 0.55 + (j % 3) * rw * 0.55, bot - H * 0.07 - (j // 3) * H * 0.075
+            N.d.ellipse([px_ - H * 0.03, py_ - H * 0.03, px_ + H * 0.03, py_ + H * 0.03], fill=(60, 20, 50)); N.d.ellipse([px_ - H * 0.012, py_ - H * 0.02, px_, py_ - H * 0.008], fill=(220, 160, 220))
+    rgb, em = N.result(); alpha = np.clip(em * 2.2 + (np.asarray(N.img, float).max(-1) > 20), 0, 1)
+    return rgb, em * float(p.get("glow", 1.2)), alpha
+
+
+def _p_sign_box(W, H, p, rng):
+    """A boxed neon sign (ORDER / PICK UP): black lacquer face, neon border, glowing word and a down arrow."""
+    N = _Neon(W, H, (16, 6, 22)); u = H / 100.0; col = p.get("color", (255, 70, 200))
+    N.neon(lambda dd, c, w: dd.rounded_rectangle([4 * u, 4 * u, W - 4 * u, H - 4 * u], 9 * u, outline=c, width=int(w)), col, 3.2 * u)
+    f = _ifont(H * 0.46, "black"); t = p["text"]; ax = W * 0.84 if p.get("arrow") else None; tx = W * (0.43 if ax else 0.5)
+    while N.d.textlength(t, font=f) > W * (0.66 if ax else 0.86) and f.size > 8: f = _ifont(f.size - 3, "black")
+    N.neon(lambda dd, c, w: _text_c(dd, (tx, H * 0.5), t, f, fill=c, stroke_width=int(w), stroke_fill=c), col, 1.4 * u)
+    _text_c(N.d, (tx, H * 0.5), t, f, fill=(255, 246, 255))
+    if ax:
+        N.neon(lambda dd, c, w: (dd.line([(ax, H * 0.2), (ax, H * 0.78)], fill=c, width=int(w)), dd.line([(ax - H * 0.16, H * 0.6), (ax, H * 0.8), (ax + H * 0.16, H * 0.6)], fill=c, width=int(w), joint="curve")),
+               p.get("arrow_color", (255, 255, 255)), 4.0 * u)
+    rgb, em = N.result(); return rgb, em * float(p.get("glow", 1.1)), None
+
+
+def _p_drip(W, H, p, rng):
+    """The counter front: brushed lavender metal, a band of hot-pink paint dripping down it, neon star outlines and a
+    checker inlay at the ends (concept: the bar's dripping neon front)."""
+    N = _Neon(W, H); d = N.d; u = H / 100.0
+    for y in range(H):
+        t = y / H; d.line([(0, y), (W, y)], fill=(int(196 - 40 * t), int(176 - 44 * t), int(222 - 30 * t)))
+    for k in range(int(W / 3)):  # brushed streaks
+        y = rng.uniform(0, H); d.line([(0, y), (W, y)], fill=(int(rng.uniform(170, 225)), int(rng.uniform(150, 200)), int(rng.uniform(200, 240))), width=1)
+    cw = H * 0.16
+    for ex in (0, W - H * 0.64):  # checker inlays
+        for i in range(4):
+            for j in range(int(H * 0.86 / cw)):
+                d.rectangle([ex + H * 0.0 + i * cw, H * 0.14 + j * cw, ex + (i + 1) * cw, H * 0.14 + (j + 1) * cw], fill=(18, 12, 24) if (i + j) % 2 else (240, 232, 250))
+    pink = (255, 52, 178); d.rectangle([0, 0, W, H * 0.14], fill=pink)
+    x = 0.0
+    while x < W:  # drips
+        w = rng.uniform(1.5, 4.5) * u; L = rng.uniform(0.1, 0.62) * H if rng.random() < 0.7 else rng.uniform(0.15, 0.2) * H
+        d.rectangle([x, H * 0.1, x + w, L], fill=pink); d.ellipse([x - w * 0.15, L - w * 0.65, x + w * 1.15, L + w * 0.65], fill=pink)
+        if L > H * 0.16: d.ellipse([x + w * 0.2, H * 0.12, x + w * 0.45, min(L, H * 0.3)], fill=(255, 150, 220))
+        x += w + rng.uniform(1.0, 9.0) * u
+    for k in range(int(p.get("stars", 3))):  # neon star outlines
+        cx = W * (0.22 + 0.56 * (k + 0.5) / max(1, p.get("stars", 3))); cy = H * 0.6; r = H * 0.3
+        col = [(255, 70, 210), (90, 235, 255), (190, 110, 255)][k % 3]
+        N.neon(lambda dd, c, w, cx=cx: dd.polygon(_star_poly(cx, cy, r), outline=c, width=int(w)), col, 2.6 * u)
+    N.neon(lambda dd, c, w: dd.line([(0, H - 2.5 * u), (W, H - 2.5 * u)], fill=c, width=int(w)), (255, 150, 60), 2.2 * u)  # kick-plate strip
+    rgb, em = N.result(); return rgb, em * float(p.get("glow", 0.8)), None
+
+
+def _p_pos(W, H, p, rng):
+    """The till screen: pastel gradient, the Boba Bat (the café's own mascot) waving, a 'TAP TO PAY' button."""
+    N = _Neon(W, H, (20, 14, 26)); d = N.d; u = H / 100.0
+    for y in range(int(6 * u), int(H - 6 * u)):
+        t = y / H; d.line([(6 * u, y), (W - 6 * u, y)], fill=(int(255 - 40 * t), int(200 - 60 * t), int(245 - 10 * t)))
+    cx, cy, r = W * 0.5, H * 0.42, H * 0.22
+    for sd in (-1, 1):
+        d.polygon([(cx + sd * r * 0.9, cy - r * 0.2), (cx + sd * r * 2.2, cy - r * 0.9), (cx + sd * r * 1.9, cy + r * 0.2), (cx + sd * r * 1.5, cy - r * 0.1), (cx + sd * r * 1.2, cy + r * 0.45)], fill=(70, 30, 90))
+        d.polygon([(cx + sd * r * 0.35, cy - r * 0.8), (cx + sd * r * 0.75, cy - r * 1.35), (cx + sd * r * 0.8, cy - r * 0.55)], fill=(28, 16, 34))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(28, 16, 34))
+    for sd in (-1, 1):
+        d.ellipse([cx + sd * r * 0.38 - r * 0.24, cy - r * 0.32, cx + sd * r * 0.38 + r * 0.24, cy + r * 0.2], fill=(255, 255, 255))
+        d.ellipse([cx + sd * r * 0.38 - r * 0.11, cy - r * 0.14, cx + sd * r * 0.38 + r * 0.11, cy + r * 0.14], fill=(28, 16, 34))
+        d.ellipse([cx + sd * r * 0.62 - r * 0.14, cy + r * 0.22, cx + sd * r * 0.62 + r * 0.14, cy + r * 0.36], fill=(255, 120, 190))
+    d.arc([cx - r * 0.16, cy + r * 0.2, cx + r * 0.16, cy + r * 0.5], 20, 160, fill=(255, 120, 190), width=max(1, int(1.2 * u)))
+    d.rounded_rectangle([W * 0.2, H * 0.74, W * 0.8, H * 0.9], 4 * u, fill=(255, 60, 180)); _text_c(d, (W * 0.5, H * 0.82), p.get("text", "TAP TO PAY <3"), _ifont(H * 0.09, "black"), fill=(255, 255, 255))
+    rgb, em = N.result(); return rgb, np.full(rgb.shape[:2], float(p.get("glow", 0.7))), None
+
+
+def _p_pile(W, H, p, rng):
+    """A topping tub seen from above, packed full: pearls / popping balls / jelly cubes / stars / whipped cream."""
+    k = p.get("kind", "pearls"); img = Image.new("RGB", (W, H), (30, 20, 30)); d = ImageDraw.Draw(img); r0 = min(W, H) * 0.075
+    cols = {"pearls": [(40, 22, 20), (62, 34, 28), (28, 14, 14)], "popping": [(255, 70, 160), (255, 120, 200), (230, 40, 130)], "lychee": [(250, 246, 236), (236, 230, 220), (255, 255, 248)],
+            "rainbow": [(255, 70, 100), (255, 170, 40), (255, 240, 80), (90, 230, 120), (70, 200, 255), (170, 100, 255)], "stars": [(255, 225, 70), (255, 200, 40), (255, 245, 150)]}
+    if k == "whipped":
+        for y in range(H): d.line([(0, y), (W, y)], fill=(255, 248, 252))
+        for j in range(26):
+            cx, cy, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(0.1, 0.3) * min(W, H); d.arc([cx - r, cy - r, cx + r, cy + r], rng.uniform(0, 360), rng.uniform(0, 360) + 200, fill=(226, 214, 230), width=max(1, int(r * 0.12)))
+    else:
+        pal = cols.get(k, cols["pearls"])
+        for j in range(int(W * H / (r0 * r0) * 0.9)):
+            cx, cy = rng.uniform(-r0, W + r0), rng.uniform(-r0, H + r0); r = r0 * rng.uniform(0.75, 1.15); c = pal[int(rng.integers(0, len(pal)))]
+            if k == "stars": d.polygon(_star_poly(cx, cy, r * 1.3, 0.45, rng.uniform(0, 1.2)), fill=c, outline=(200, 150, 20))
+            elif k == "lychee": d.rounded_rectangle([cx - r, cy - r, cx + r, cy + r], r * 0.35, fill=c, outline=(210, 200, 190))
+            else:
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c, outline=tuple(int(v * 0.6) for v in c))
+                d.ellipse([cx - r * 0.55, cy - r * 0.6, cx - r * 0.1, cy - r * 0.2], fill=tuple(min(255, int(v * 0.5 + 130)) for v in c))
+    a = np.asarray(img, float) / 255.0; return a, np.full(a.shape[:2], float(p.get("glow", 0.05))), None
+
+
+def _p_tuft(W, H, p, rng):
+    """Tufted pink leather (booth backs): a diamond grid of creases with a button at each crossing, soft shading."""
+    base = np.array(p.get("color", (238, 92, 176)), float); x, y = np.meshgrid(np.arange(W), np.arange(H)); s = float(p.get("cell", 0.2)) * H
+    u_, v_ = (x + y) / s, (x - y) / s; fu, fv = u_ % 1, v_ % 1; e = np.minimum(np.minimum(fu, 1 - fu), np.minimum(fv, 1 - fv))
+    shade = 0.78 + 0.32 * np.clip(e * 3.2, 0, 1) - 0.1 * (fu < 0.5); a = np.clip(base[None, None] / 255.0 * shade[..., None], 0, 1)
+    img = Image.fromarray((a * 255).astype(np.uint8)); d = ImageDraw.Draw(img)
+    for i in range(-int(W / s) - 2, int(W / s) + int(H / s) + 3):
+        for j in range(-int(H / s) - 2, int(W / s) + int(H / s) + 3):
+            cx, cy = (i + j) * s / 2, (i - j) * s / 2
+            if -s < cx < W + s and -s < cy < H + s: d.ellipse([cx - s * 0.07, cy - s * 0.07, cx + s * 0.07, cy + s * 0.07], fill=tuple(int(v * 0.55) for v in base))
+    a = np.asarray(img, float) / 255.0; return a, np.zeros(a.shape[:2]), None
+
+
+def _p_frieze(W, H, p, rng):
+    """A neon frieze strip: stars, hearts and sparkles in pink / cyan / violet tubes on black."""
+    N = _Neon(W, H, (12, 6, 18)); u = H / 100.0; n = int(W / H * 1.3)
+    for k in range(n):
+        cx = (k + 0.5) * W / n; col = [(255, 70, 205), (90, 235, 255), (190, 110, 255), (255, 230, 110)][k % 4]; sh = k % 3
+        if sh == 0: N.neon(lambda dd, c, w, cx=cx: dd.polygon(_star_poly(cx, H * 0.52, H * 0.34), outline=c, width=int(w)), col, 4.0 * u)
+        elif sh == 1: N.neon(lambda dd, c, w, cx=cx: dd.polygon(_heart_poly(cx, H * 0.5, H * 0.3), outline=c, width=int(w)), col, 4.0 * u)
+        else: N.neon(lambda dd, c, w, cx=cx: dd.polygon(_star_poly(cx, H * 0.5, H * 0.18, 0.3), fill=c), col, 2.0 * u)
+    rgb, em = N.result(); alpha = np.clip(em * 2.2, 0, 1); return rgb, em * float(p.get("glow", 1.0)), alpha
+
+
+_PAINT = {"menu": _p_menu, "neon_words": _p_neon_words, "sign_box": _p_sign_box, "drip": _p_drip, "pos": _p_pos, "pile": _p_pile, "tuft": _p_tuft, "frieze": _p_frieze}
+
+
+def k_cafe_atlas(S, rng, c, m):
+    """Stage 194: the café's flat-but-detailed surface art in one texture (one material = one draw call): every region
+    of "atlas" {name: [u0, v0, u1, v1]} is painted by "panels" {name: {"paint": menu / neon_words / sign_box / drip / pos
+    / pile / tuft / frieze, "aspect": the surface's w / h, ...}} at the surface's own proportions and fitted into its
+    rectangle. Emission per region; alpha (cut-out, "cutout" in the material) only where a painter makes one (free-
+    standing neon), opaque elsewhere. Debug: "labels": true writes each region's name on it."""
+    alb = np.zeros((S, S, 3)); emit = np.zeros((S, S)); alpha = np.ones((S, S)); r_ = np.random.default_rng(int(m.get("seed", 7)))
+    for name, (u0, v0, u1, v1) in (m.get("atlas") or {"frieze": [0, 0, 1, 1]}).items():  # (no atlas: one neon frieze tile)
+        P_ = (m.get("panels") or {}).get(name, {"paint": "frieze"}); x0, y0, x1, y1 = int(round(u0 * S)), int(round((1 - v1) * S)), int(round(u1 * S)), int(round((1 - v0) * S))
+        rw, rh = x1 - x0, y1 - y0; asp = float(P_.get("aspect", rw / max(rh, 1))); pw = int(max(rw, rh * asp) * float(m.get("supersample", 1.5))); ph = int(pw / asp)
+        rgb, em, al = _PAINT[P_["paint"]](pw, ph, P_, r_)
+        fit = lambda a, mode="RGB": np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8), mode).resize((rw, rh), Image.LANCZOS), float) / 255.0
+        alb[y0:y1, x0:x1] = fit(rgb); emit[y0:y1, x0:x1] = fit(em, "L") if em.ndim == 2 else fit(em)
+        if al is not None: alpha[y0:y1, x0:x1] = fit(al, "L")
+        if m.get("labels"):
+            im = Image.fromarray((alb * 255).astype(np.uint8)); ImageDraw.Draw(im).text((x0 + 4, y0 + 4), name, font=_ifont(max(10, S // 60)), fill=(255, 255, 0)); alb = np.asarray(im, float) / 255.0
+    return dict(alb=np.clip(alb, 0, 1), h=np.zeros((S, S)), rough=0.35, metal=0.0, emit=np.clip(emit, 0, 1), nstr=0.0, alpha=alpha if m.get("cutout") else None)
 
 
 PBR = {k[2:]: f for k, f in globals().items() if k.startswith("k_")}

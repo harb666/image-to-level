@@ -90,24 +90,24 @@ The scripts find parts by name anywhere under `Workspace.Level`. Rename or move 
   and Roblox's default walk speed and jump work. This scale is not verified in Studio. If it feels off, change
   `metres_per_stud` and re-export.
 - **Measured export:**
-  - 2,940 Parts (including 9 invisible light holders) and 4,129 instances, against our own target of 5,000 parts or
-    fewer (not a Roblox limit).
-  - 843 Neon parts and 92 transparent parts.
-  - 16 SurfaceGui labels and 9 PointLights (café 3, lounge 3, terrace 2, star fountain 1; no shadows).
+  - 3,747 Parts (including 9 invisible light holders) and 5,044 instances, against our own target of 5,000 parts or
+    fewer (not a Roblox limit). The café interior added about 800 of them.
+  - 1,126 Neon parts and 109 transparent parts.
+  - 25 SurfaceGui labels and 9 PointLights (café 3, lounge 3, terrace 2, star fountain 1; no shadows).
   - No textures or meshes: everything is flat-colour Parts.
-  - The `.rbxlx` file is 3.0 MB.
+  - The `.rbxlx` file is 3.8 MB.
 - **Lighting:** ShadowMap, chosen as the lighter mode for phones. It was not measured against Future. Set
   `lighting.technology` in `roblox.json` to change it.
 - **Other mobile choices:**
-  - StreamingEnabled is off. The place is small (under 3,000 parts), and the valley backdrop reaches about 2,400 studs
+  - StreamingEnabled is off. The place is small (under 4,000 parts), and the valley backdrop reaches about 2,400 studs
     from the café, beyond the default 1,024-stud streaming radius, so streaming would hide the vista.
   - Every part is anchored.
   - Decor has collision turned off.
   - There are at most 8 mist emitters and 10 petal emitters.
   - Customers are 8 or 9 simple parts each, with no physics.
-- **Browser preview:** these budgets apply to the web preview, not to Roblox. The pipeline's checks count 165k
-  triangles in `level.glb` and 65 mobile draw calls (143 before the palette atlas below), against budgets of 40k and 80.
-  The mobile GLB is 3,083 KB and has 141.8k triangles.
+- **Browser preview:** these budgets apply to the web preview, not to Roblox. The pipeline's checks count 178k
+  triangles in `level.glb` and 76 mobile draw calls (143 before the palette atlas below), against budgets of 40k and 80.
+  The mobile GLB is 3,633 KiB and has 154.5k triangles.
 
 ## What was checked, and what was not
 
@@ -155,6 +155,11 @@ equivalent shown):
   (`roblox.json`).
 - **Textures:** the BOBA TEA UTOPIA sign, the anime mural, the tiled roofs, the lavender plaza tiles and the glitch
   screens are generated textures. In Roblox they are flat colours plus SurfaceGui text.
+- **Café interior art:** in the preview the menus, the BOBA UTOPIA sign, the ORDER and PICK UP signs, the dripping
+  counter fronts, the topping surfaces, the till screen, the booth tufting and the gable mural are drawn in one texture
+  atlas. In Roblox each is a flat-colour panel (`roblox_color`). The menus and signs also get SurfaceGui text: the menu
+  title and its five drinks. The chandelier stars and the wall hearts are solid icon meshes in the preview; in Roblox
+  they are small blocks (counted as "approximated").
 - **Preview-only animation and backdrop:** the mountain-ring background, the drifting petal cloud, the neon and
   lantern pulse, and the star-fountain pulse. In Roblox the server adds a few petal and mist emitters instead.
 - **Mobile preview performance features:**
