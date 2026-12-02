@@ -42,15 +42,15 @@
   "note": "File numbers are measured; draw calls / triangles visible and GPU memory are ESTIMATES (no device benchmark).",
   "dev": {
    "level": {
-    "glb_kb": 8358,
-    "triangles": 184694,
-    "nodes": 1676,
-    "mesh_nodes": 1666,
-    "unique_meshes": 803,
-    "materials": 58,
+    "glb_kb": 8142,
+    "triangles": 170100,
+    "nodes": 1822,
+    "mesh_nodes": 1812,
+    "unique_meshes": 871,
+    "materials": 59,
     "images": 40,
-    "draw_calls_unbatched": 1666,
-    "draw_calls_batched_min": 58,
+    "draw_calls_unbatched": 1812,
+    "draw_calls_batched_min": 59,
     "tex_mem_uncompressed_mb": 10.13,
     "tex_mem_gpu_compressed_mb": 2.53,
     "texture_slots": {
@@ -69,23 +69,23 @@
    },
    "visible": {
     "cameras": 80,
-    "visible_draw_calls_mean": 594.2,
-    "visible_draw_calls_max": 1449,
-    "visible_triangles_mean": 63404,
-    "visible_triangles_max": 172290
+    "visible_draw_calls_mean": 647.2,
+    "visible_draw_calls_max": 1466,
+    "visible_triangles_mean": 58854,
+    "visible_triangles_max": 150370
    }
   },
   "mobile": {
    "level": {
-    "glb_kb": 2726,
-    "triangles": 174204,
-    "nodes": 110,
-    "mesh_nodes": 109,
-    "unique_meshes": 109,
-    "materials": 57,
+    "glb_kb": 2584,
+    "triangles": 160631,
+    "nodes": 112,
+    "mesh_nodes": 111,
+    "unique_meshes": 111,
+    "materials": 58,
     "images": 40,
-    "draw_calls_unbatched": 109,
-    "draw_calls_batched_min": 57,
+    "draw_calls_unbatched": 111,
+    "draw_calls_batched_min": 58,
     "tex_mem_uncompressed_mb": 10.13,
     "tex_mem_gpu_compressed_mb": 2.53,
     "texture_slots": {
@@ -125,19 +125,19 @@
     ]
    },
    "collision": {
-    "colliders": 353,
+    "colliders": 368,
     "hazards": 0,
-    "glb_kb": 166
+    "glb_kb": 172
    },
    "visible": {
     "cameras": 80,
-    "visible_draw_calls_mean": 55.9,
+    "visible_draw_calls_mean": 57.7,
     "visible_draw_calls_max": 107,
-    "visible_triangles_mean": 113360,
-    "visible_triangles_max": 174882
+    "visible_triangles_mean": 106896,
+    "visible_triangles_max": 161127
    },
    "hidden_faces_removed": 0,
-   "occluded_faces_removed": 9046,
+   "occluded_faces_removed": 8025,
    "occluded_objects": [
     "Cliffs_Moss_043",
     "Lookout_Walk_Beam_L",
@@ -150,16 +150,16 @@
    "effects_max_particles": 140,
    "slimmed_kb": {
     "level_mobile.glb": [
-     5423,
-     2726
+     5189,
+     2584
     ],
     "background_mobile.glb": [
      38,
      32
     ],
     "collision.glb": [
-     220,
-     166
+     228,
+     172
     ]
    }
   }
@@ -306,7 +306,7 @@
    "node": "M_bat_black_0_1",
    "kind": "static",
    "material": "bat_black",
-   "triangles": 1072,
+   "triangles": 352,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -334,10 +334,11 @@
    "node": "M_bin_white_0_1",
    "kind": "static",
    "material": "bin_white",
-   "triangles": 228,
+   "triangles": 260,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Lounge_Mattress",
     "Station_Top_Stars",
     "Station_Top_Whipped",
     "Station_Top_Rainbow",
@@ -350,7 +351,7 @@
    "node": "M_blossom_0_1",
    "kind": "static",
    "material": "blossom",
-   "triangles": 17538,
+   "triangles": 16578,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -415,7 +416,7 @@
    "node": "M_blossom_deep_0_1",
    "kind": "static",
    "material": "blossom_deep",
-   "triangles": 15316,
+   "triangles": 13396,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -513,13 +514,32 @@
    "node": "M_check_black_0_1",
    "kind": "static",
    "material": "check_black",
-   "triangles": 4174,
+   "triangles": 4934,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
     "Terrace_Dressing_Planter_2",
     "Terrace_Dressing_Planter_1",
     "Terrace_Dressing_Planter_0",
+    "Unlock_GoldCup_Plinth",
+    "Lounge_Pot_1",
+    "Lounge_Pot_0",
+    "Lounge_Book_12",
+    "Lounge_Book_03",
+    "Lounge_ArcadeCab",
+    "Lounge_CoffeeTable",
+    "Lounge_Cushion_1",
+    "Lounge_ChairBack",
+    "Lounge_Nightstand",
+    "Lounge_Headboard",
+    "Lounge_Blanket_33",
+    "Lounge_Blanket_31",
+    "Lounge_Blanket_22",
+    "Lounge_Blanket_20",
+    "Lounge_Blanket_13",
+    "Lounge_Blanket_11",
+    "Lounge_Blanket_02",
+    "Lounge_Blanket_00",
     "Cafe_Tile_1307",
     "Cafe_Tile_1305",
     "Cafe_Tile_1303",
@@ -630,10 +650,30 @@
    "node": "M_check_pink_0_1",
    "kind": "static",
    "material": "check_pink",
-   "triangles": 2340,
+   "triangles": 3081,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Unlock_CheckerRug_52",
+    "Unlock_CheckerRug_50",
+    "Unlock_CheckerRug_43",
+    "Unlock_CheckerRug_41",
+    "Unlock_CheckerRug_32",
+    "Unlock_CheckerRug_30",
+    "Unlock_CheckerRug_23",
+    "Unlock_CheckerRug_21",
+    "Unlock_CheckerRug_12",
+    "Unlock_CheckerRug_10",
+    "Unlock_CheckerRug_03",
+    "Unlock_CheckerRug_01",
+    "Lounge_Blanket_32",
+    "Lounge_Blanket_30",
+    "Lounge_Blanket_23",
+    "Lounge_Blanket_21",
+    "Lounge_Blanket_12",
+    "Lounge_Blanket_10",
+    "Lounge_Blanket_03",
+    "Lounge_Blanket_01",
     "Cafe_Tile_1308",
     "Cafe_Tile_1306",
     "Cafe_Tile_1304",
@@ -703,7 +743,7 @@
    "node": "M_chrome_0_1",
    "kind": "static",
    "material": "chrome",
-   "triangles": 1876,
+   "triangles": 2082,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -782,6 +822,11 @@
     "Queue_Post_001",
     "Queue_Base_000",
     "Queue_Post_000",
+    "Unlock_DiscoBall_Ball",
+    "Unlock_DiscoBall_Cord",
+    "Unlock_HeartLamp_Pole",
+    "Unlock_HeartLamp_Base",
+    "Lounge_MonitorStand",
     "Station_Sealer",
     "Cafe_Tea_BrownSugar_Cap",
     "Cafe_Tea_Mango_Cap",
@@ -794,10 +839,12 @@
    "node": "M_counter_0_1",
    "kind": "static",
    "material": "counter",
-   "triangles": 76,
+   "triangles": 152,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Lounge_TVStand",
+    "Lounge_Desk",
     "Cafe_BackBar",
     "Cafe_Counter"
    ]
@@ -823,7 +870,7 @@
    "node": "M_foam_0_1",
    "kind": "static",
    "material": "foam",
-   "triangles": 2855,
+   "triangles": 744,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -873,6 +920,18 @@
     "Terrace_Walk_Cross_03",
     "Terrace_Walk_Cross_02",
     "Terrace_Walk_Cross_01"
+   ]
+  },
+  {
+   "node": "M_gold_0_1",
+   "kind": "static",
+   "material": "gold",
+   "triangles": 98,
+   "visibility_range_end": 0,
+   "cast_shadow": true,
+   "source_objects": [
+    "Unlock_GoldCup_Lid",
+    "Unlock_GoldCup_Cup"
    ]
   },
   {
@@ -939,7 +998,7 @@
    "node": "M_lychee_0_1",
    "kind": "static",
    "material": "lychee",
-   "triangles": 888,
+   "triangles": 222,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -1052,7 +1111,7 @@
    "node": "M_neon_cyan_0_1",
    "kind": "static",
    "material": "neon_cyan",
-   "triangles": 3538,
+   "triangles": 4032,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
@@ -1092,6 +1151,22 @@
     "Terrace_Dressing_PostStar_0_02",
     "Terrace_Dressing_PostStar_0_01",
     "Queue_Rope_2",
+    "Unlock_StarCurtain_Bulb_61",
+    "Unlock_StarCurtain_Bulb_52",
+    "Unlock_StarCurtain_Bulb_40",
+    "Unlock_StarCurtain_Bulb_31",
+    "Unlock_StarCurtain_Bulb_22",
+    "Unlock_StarCurtain_Bulb_10",
+    "Unlock_StarCurtain_Bulb_01",
+    "Lounge_Book_11",
+    "Lounge_Book_02",
+    "Lounge_ArcadeTrim",
+    "Lounge_Cushion_0",
+    "Lounge_Fairy_10",
+    "Lounge_Fairy_07",
+    "Lounge_Fairy_04",
+    "Lounge_Fairy_01",
+    "Lounge_Plush_1",
     "Cafe_SealerLight",
     "Cafe_Ice_Regular_Label",
     "Cafe_Ice_Less_Label",
@@ -1129,7 +1204,7 @@
    "node": "M_neon_pink_0_1",
    "kind": "static",
    "material": "neon_pink",
-   "triangles": 6336,
+   "triangles": 5656,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
@@ -1176,6 +1251,27 @@
     "Porch_Stairs_RailR",
     "Porch_Stairs_RailL",
     "Queue_Rope_1",
+    "Unlock_GoldCup_Straw",
+    "Unlock_StarCurtain_Bulb_60",
+    "Unlock_StarCurtain_Bulb_51",
+    "Unlock_StarCurtain_Bulb_42",
+    "Unlock_StarCurtain_Bulb_30",
+    "Unlock_StarCurtain_Bulb_21",
+    "Unlock_StarCurtain_Bulb_12",
+    "Unlock_StarCurtain_Bulb_00",
+    "Unlock_HeartLamp_Heart_Point",
+    "Unlock_HeartLamp_Heart_LobeR",
+    "Unlock_HeartLamp_Heart_LobeL",
+    "Lounge_Book_14",
+    "Lounge_Book_00",
+    "Lounge_ChairSeat",
+    "Lounge_Fairy_09",
+    "Lounge_Fairy_06",
+    "Lounge_Fairy_03",
+    "Lounge_Fairy_00",
+    "Lounge_BedHeart_Point",
+    "Lounge_BedHeart_LobeR",
+    "Lounge_BedHeart_LobeL",
     "Cafe_Stool_1",
     "Cafe_Stool_0",
     "Cafe_Sweet_100_Label",
@@ -1229,13 +1325,50 @@
    ]
   },
   {
-   "node": "M_neon_white_0_1",
+   "node": "M_neon_violet_0_1",
    "kind": "static",
-   "material": "neon_white",
-   "triangles": 2062,
+   "material": "neon_violet",
+   "triangles": 84,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
+    "Lounge_Poster_2",
+    "Lounge_Poster_0",
+    "Lounge_NightLamp"
+   ]
+  },
+  {
+   "node": "M_neon_white_0_1",
+   "kind": "static",
+   "material": "neon_white",
+   "triangles": 1865,
+   "visibility_range_end": 0,
+   "cast_shadow": false,
+   "source_objects": [
+    "Unlock_StarCurtain_Str_6",
+    "Unlock_StarCurtain_Str_5",
+    "Unlock_StarCurtain_Str_4",
+    "Unlock_StarCurtain_Str_3",
+    "Unlock_StarCurtain_Str_2",
+    "Unlock_StarCurtain_Str_1",
+    "Unlock_StarCurtain_Str_0",
+    "Unlock_CheckerRug_53",
+    "Unlock_CheckerRug_51",
+    "Unlock_CheckerRug_42",
+    "Unlock_CheckerRug_40",
+    "Unlock_CheckerRug_33",
+    "Unlock_CheckerRug_31",
+    "Unlock_CheckerRug_22",
+    "Unlock_CheckerRug_20",
+    "Unlock_CheckerRug_13",
+    "Unlock_CheckerRug_11",
+    "Unlock_CheckerRug_02",
+    "Unlock_CheckerRug_00",
+    "Lounge_CeilLight_3",
+    "Lounge_CeilLight_2",
+    "Lounge_CeilLight_1",
+    "Lounge_CeilLight_0",
+    "Lounge_Pillow",
     "Cafe_Top_Whipped_Ball_2",
     "Cafe_Top_Whipped_Ball_1",
     "Cafe_Top_Whipped_Ball_0",
@@ -1259,7 +1392,7 @@
    "node": "M_neon_yellow_0_1",
    "kind": "static",
    "material": "neon_yellow",
-   "triangles": 8888,
+   "triangles": 3260,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
@@ -1288,6 +1421,21 @@
     "Terrace_Dressing_Bulb_02",
     "Terrace_Dressing_Bulb_01",
     "Terrace_Dressing_Bulb_00",
+    "Unlock_GoldCup_Plaque",
+    "Unlock_StarCurtain_Bulb_62",
+    "Unlock_StarCurtain_Bulb_50",
+    "Unlock_StarCurtain_Bulb_41",
+    "Unlock_StarCurtain_Bulb_32",
+    "Unlock_StarCurtain_Bulb_20",
+    "Unlock_StarCurtain_Bulb_11",
+    "Unlock_StarCurtain_Bulb_02",
+    "Lounge_Book_13",
+    "Lounge_Book_04",
+    "Lounge_Cushion_2",
+    "Lounge_Fairy_11",
+    "Lounge_Fairy_08",
+    "Lounge_Fairy_05",
+    "Lounge_Fairy_02",
     "Cafe_Top_Stars_Ball_2",
     "Cafe_Top_Stars_Ball_1",
     "Cafe_Top_Stars_Ball_0"
@@ -1308,7 +1456,7 @@
    "node": "M_pearl_0_1",
    "kind": "static",
    "material": "pearl",
-   "triangles": 2808,
+   "triangles": 702,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -1478,10 +1626,13 @@
    "node": "M_screen_glow_0_1",
    "kind": "static",
    "material": "screen_glow",
-   "triangles": 6,
+   "triangles": 126,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
+    "Lounge_ArcadeScreen",
+    "Lounge_TV",
+    "Lounge_Monitor",
     "OrderBoard_3",
     "OrderBoard_2",
     "OrderBoard_1"
@@ -1502,14 +1653,18 @@
    "node": "M_sofa_pink_0_1",
    "kind": "static",
    "material": "sofa_pink",
-   "triangles": 170,
+   "triangles": 318,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
     "Terrace_Dressing_SofaBack_1",
     "Terrace_Dressing_Sofa_1",
     "Terrace_Dressing_SofaBack_0",
-    "Terrace_Dressing_Sofa_0"
+    "Terrace_Dressing_Sofa_0",
+    "Lounge_SofaArmR",
+    "Lounge_SofaArmL",
+    "Lounge_SofaBack",
+    "Lounge_SofaSeat"
    ]
   },
   {
@@ -1575,10 +1730,11 @@
    "node": "M_tea_pink_0_1",
    "kind": "static",
    "material": "tea_pink",
-   "triangles": 120,
+   "triangles": 200,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Lounge_Plush_2",
     "Cafe_Tea_Strawberry_Tea",
     "Mansion_Mascot_Cup",
     "Mansion_CupTea"
@@ -1588,10 +1744,14 @@
    "node": "M_tea_taro_0_1",
    "kind": "static",
    "material": "tea_taro",
-   "triangles": 40,
+   "triangles": 220,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Lounge_Book_10",
+    "Lounge_Book_01",
+    "Lounge_BobaOnTable",
+    "Lounge_Plush_0",
     "Cafe_Tea_Taro_Tea"
    ]
   },
@@ -1599,7 +1759,7 @@
    "node": "M_timber_0_1",
    "kind": "static",
    "material": "timber",
-   "triangles": 9476,
+   "triangles": 9550,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -1780,6 +1940,8 @@
     "Terrace_Dressing_LightPost_2",
     "Terrace_Dressing_LightPost_1",
     "Terrace_Dressing_LightPost_0",
+    "Lounge_Shelf",
+    "Lounge_BedFrame",
     "Mansion_WinBar_5",
     "Mansion_WinBar_4",
     "Mansion_WinBar_2",
@@ -1856,11 +2018,13 @@
    "node": "M_valley_grass_0_1",
    "kind": "static",
    "material": "valley_grass",
-   "triangles": 44,
+   "triangles": 204,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
-    "Valley_Floor"
+    "Valley_Floor",
+    "Lounge_PotPlant_1",
+    "Lounge_PotPlant_0"
    ]
   },
   {
@@ -1907,10 +2071,11 @@
    "node": "M_window_glow_0_1",
    "kind": "static",
    "material": "window_glow",
-   "triangles": 10,
+   "triangles": 12,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
+    "Lounge_Poster_1",
     "Mansion_TowerWin",
     "Mansion_Win_5",
     "Mansion_Win_4",
@@ -1922,10 +2087,11 @@
    "node": "M_wisteria_0_1",
    "kind": "static",
    "material": "wisteria",
-   "triangles": 288,
+   "triangles": 368,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
+    "Unlock_BeanBag",
     "Mansion_Wisteria_17",
     "Mansion_Wisteria_16",
     "Mansion_Wisteria_14",
@@ -1986,7 +2152,7 @@
    "node": "M_bat_black_0_2",
    "kind": "static",
    "material": "bat_black",
-   "triangles": 320,
+   "triangles": 80,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -2104,7 +2270,7 @@
    "node": "M_neon_pink_0_2",
    "kind": "static",
    "material": "neon_pink",
-   "triangles": 796,
+   "triangles": 316,
    "visibility_range_end": 0,
    "cast_shadow": false,
    "source_objects": [
@@ -2325,7 +2491,7 @@
    "node": "M_blossom_1_1",
    "kind": "static",
    "material": "blossom",
-   "triangles": 14379,
+   "triangles": 14139,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [
@@ -2542,7 +2708,7 @@
    "node": "M_blossom_1_2",
    "kind": "static",
    "material": "blossom",
-   "triangles": 8320,
+   "triangles": 7360,
    "visibility_range_end": 0,
    "cast_shadow": true,
    "source_objects": [

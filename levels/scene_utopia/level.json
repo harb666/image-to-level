@@ -4,7 +4,7 @@
  "source": "scene_spec.json - Scene Utopia (Roblox world - Boba Tea Rush)",
  "generator": {
   "tool": "pipeline/spec_to_level.py",
-  "spec_sha": "d7c259adb0db9585",
+  "spec_sha": "5c7f066051e83a8e",
   "theme": "scifi",
   "detail": "high",
   "mode": "structured"
@@ -154,6 +154,34 @@
    ],
    "energy": 1.2,
    "range": 16
+  },
+  {
+   "id": "Lounge_Light",
+   "type": "point_light",
+   "positions": [
+    [
+     -30,
+     3.4,
+     -25
+    ],
+    [
+     -19,
+     3.4,
+     -27
+    ],
+    [
+     -10,
+     3.4,
+     -25
+    ]
+   ],
+   "color": [
+    0.85,
+    0.5,
+    1.0
+   ],
+   "energy": 1.2,
+   "range": 14
   }
  ],
  "environment": {
@@ -632,6 +660,20 @@
    "plain": true,
    "metal": 0.05,
    "rough": 0.6
+  },
+  "gold": {
+   "type": "concrete",
+   "color": [
+    1.0,
+    0.78,
+    0.22
+   ],
+   "tile_m": 4.0,
+   "wear": 0.5,
+   "bevel": 0.12,
+   "plain": true,
+   "metal": 0.9,
+   "rough": 0.25
   },
   "grate": {
    "type": "concrete",
@@ -8763,7 +8805,7 @@
    "material": "mural",
    "uv_region": "mural",
    "roblox_text": {
-    "text": "XOXO  \u2726  STAY SCENE",
+    "text": "XOXO * STAY SCENE",
     "color": "#00F5FF",
     "font": "PermanentMarker",
     "stroke": 0.0,
@@ -14422,6 +14464,4106 @@
    },
    "gen": "Cafe",
    "source": "visible"
+  },
+  {
+   "name": "Lounge_BedFrame",
+   "type": "box",
+   "position": [
+    -32.65,
+    0.4,
+    -29.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.2,
+    0.5,
+    4.6
+   ],
+   "material": "timber",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Mattress",
+   "type": "box",
+   "position": [
+    -32.65,
+    0.9,
+    -29.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.0,
+    0.3,
+    4.4
+   ],
+   "material": "bin_white",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_00",
+   "type": "box",
+   "position": [
+    -33.775,
+    1.2,
+    -29.625
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_01",
+   "type": "box",
+   "position": [
+    -33.775,
+    1.2,
+    -28.875
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_02",
+   "type": "box",
+   "position": [
+    -33.775,
+    1.2,
+    -28.125
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_03",
+   "type": "box",
+   "position": [
+    -33.775,
+    1.2,
+    -27.375
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_10",
+   "type": "box",
+   "position": [
+    -33.025,
+    1.2,
+    -29.625
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_11",
+   "type": "box",
+   "position": [
+    -33.025,
+    1.2,
+    -28.875
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_12",
+   "type": "box",
+   "position": [
+    -33.025,
+    1.2,
+    -28.125
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_13",
+   "type": "box",
+   "position": [
+    -33.025,
+    1.2,
+    -27.375
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_20",
+   "type": "box",
+   "position": [
+    -32.275,
+    1.2,
+    -29.625
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_21",
+   "type": "box",
+   "position": [
+    -32.275,
+    1.2,
+    -28.875
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_22",
+   "type": "box",
+   "position": [
+    -32.275,
+    1.2,
+    -28.125
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_23",
+   "type": "box",
+   "position": [
+    -32.275,
+    1.2,
+    -27.375
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_30",
+   "type": "box",
+   "position": [
+    -31.525,
+    1.2,
+    -29.625
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_31",
+   "type": "box",
+   "position": [
+    -31.525,
+    1.2,
+    -28.875
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_32",
+   "type": "box",
+   "position": [
+    -31.525,
+    1.2,
+    -28.125
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Blanket_33",
+   "type": "box",
+   "position": [
+    -31.525,
+    1.2,
+    -27.375
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.06,
+    0.75
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Pillow",
+   "type": "ball",
+   "position": [
+    -32.65,
+    1.2,
+    -30.7
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.2,
+    0.4,
+    0.8
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Headboard",
+   "type": "box",
+   "position": [
+    -32.65,
+    0.4,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.4,
+    1.9,
+    0.2
+   ],
+   "material": "check_black",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_BedHeart_LobeL",
+   "type": "ball",
+   "position": [
+    -32.9,
+    2.225,
+    -31.3
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.575,
+    0.575,
+    0.35
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_BedHeart_LobeR",
+   "type": "ball",
+   "position": [
+    -32.4,
+    2.225,
+    -31.3
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.575,
+    0.575,
+    0.35
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_BedHeart_Point",
+   "type": "box",
+   "position": [
+    -32.65,
+    1.775,
+    -31.3
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "size": [
+    0.61,
+    0.61,
+    0.31
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Plush_0",
+   "type": "ball",
+   "position": [
+    -33.55,
+    1.26,
+    -29.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.55,
+    0.55,
+    0.45
+   ],
+   "material": "tea_taro",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Plush_1",
+   "type": "ball",
+   "position": [
+    -31.85,
+    1.26,
+    -28.6
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.55,
+    0.55,
+    0.45
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Plush_2",
+   "type": "ball",
+   "position": [
+    -32.55,
+    1.26,
+    -27.7
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.55,
+    0.55,
+    0.45
+   ],
+   "material": "tea_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Nightstand",
+   "type": "box",
+   "position": [
+    -30.35,
+    0.4,
+    -31.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.7,
+    0.8
+   ],
+   "material": "check_black",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_NightLamp",
+   "type": "ball",
+   "position": [
+    -30.35,
+    1.1,
+    -31.1
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "material": "neon_violet",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Poster_0",
+   "type": "panel",
+   "position": [
+    -34.05,
+    2.9,
+    -31.58
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.5,
+    1.9,
+    0.0
+   ],
+   "material": "neon_violet",
+   "roblox_text": {
+    "text": "RAWR XD",
+    "color": "#14101C",
+    "font": "PermanentMarker"
+   },
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Poster_1",
+   "type": "panel",
+   "position": [
+    -29.45,
+    2.9,
+    -31.58
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.5,
+    1.9,
+    0.0
+   ],
+   "material": "window_glow",
+   "roblox_text": {
+    "text": "SCENE 4EVA",
+    "color": "#14101C",
+    "font": "PermanentMarker"
+   },
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Poster_2",
+   "type": "panel",
+   "position": [
+    -26.85,
+    2.9,
+    -31.58
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.5,
+    1.9,
+    0.0
+   ],
+   "material": "neon_violet",
+   "roblox_text": {
+    "text": "<3 <3 <3",
+    "color": "#14101C",
+    "font": "PermanentMarker"
+   },
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_00",
+   "type": "ball",
+   "position": [
+    -34.85,
+    4.1,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_01",
+   "type": "ball",
+   "position": [
+    -34.0,
+    3.959,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_02",
+   "type": "ball",
+   "position": [
+    -33.15,
+    3.925,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_03",
+   "type": "ball",
+   "position": [
+    -32.3,
+    4.023,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_04",
+   "type": "ball",
+   "position": [
+    -31.45,
+    4.02,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_05",
+   "type": "ball",
+   "position": [
+    -30.6,
+    3.924,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_06",
+   "type": "ball",
+   "position": [
+    -29.75,
+    3.961,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_07",
+   "type": "ball",
+   "position": [
+    -28.9,
+    4.097,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_08",
+   "type": "ball",
+   "position": [
+    -28.05,
+    3.957,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_09",
+   "type": "ball",
+   "position": [
+    -27.2,
+    3.925,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_10",
+   "type": "ball",
+   "position": [
+    -26.35,
+    4.026,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Fairy_11",
+   "type": "ball",
+   "position": [
+    -25.5,
+    4.018,
+    -31.48
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.18,
+    0.18,
+    0.18
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Desk",
+   "type": "box",
+   "position": [
+    -26.65,
+    0.4,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.4,
+    0.8,
+    1.0
+   ],
+   "material": "counter",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Monitor",
+   "type": "box",
+   "position": [
+    -26.65,
+    1.25,
+    -31.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.3,
+    0.8,
+    0.08
+   ],
+   "material": "screen_glow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_MonitorStand",
+   "type": "box",
+   "position": [
+    -26.65,
+    1.2,
+    -31.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.1,
+    0.2
+   ],
+   "material": "chrome",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_ChairSeat",
+   "type": "box",
+   "position": [
+    -26.65,
+    0.4,
+    -29.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.8,
+    0.55,
+    0.8
+   ],
+   "material": "neon_pink",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_ChairBack",
+   "type": "box",
+   "position": [
+    -26.65,
+    0.95,
+    -29.55
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.8,
+    0.9,
+    0.12
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_SofaSeat",
+   "type": "box",
+   "position": [
+    -19.5,
+    0.4,
+    -30.6
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    6.0,
+    0.55,
+    1.6
+   ],
+   "material": "sofa_pink",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_SofaBack",
+   "type": "box",
+   "position": [
+    -19.5,
+    0.95,
+    -31.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    6.0,
+    0.8,
+    0.4
+   ],
+   "material": "sofa_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_SofaArmL",
+   "type": "box",
+   "position": [
+    -22.7,
+    0.4,
+    -30.6
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.45,
+    0.85,
+    1.6
+   ],
+   "material": "sofa_pink",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_SofaArmR",
+   "type": "box",
+   "position": [
+    -16.3,
+    0.4,
+    -30.6
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.45,
+    0.85,
+    1.6
+   ],
+   "material": "sofa_pink",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Cushion_0",
+   "type": "ball",
+   "position": [
+    -21.5,
+    0.95,
+    -30.85
+   ],
+   "rotation": [
+    -15.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.3
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Cushion_1",
+   "type": "ball",
+   "position": [
+    -19.5,
+    0.95,
+    -30.85
+   ],
+   "rotation": [
+    -15.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.3
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Cushion_2",
+   "type": "ball",
+   "position": [
+    -17.5,
+    0.95,
+    -30.85
+   ],
+   "rotation": [
+    -15.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.3
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_CoffeeTable",
+   "type": "box",
+   "position": [
+    -19.5,
+    0.4,
+    -28.4
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.4,
+    0.45,
+    1.2
+   ],
+   "material": "check_black",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_BobaOnTable",
+   "type": "cylinder",
+   "position": [
+    -19.0,
+    0.85,
+    -28.4
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.22,
+    0.4,
+    0.22
+   ],
+   "material": "tea_taro",
+   "sections": 8,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_TVStand",
+   "type": "box",
+   "position": [
+    -19.5,
+    0.4,
+    -26.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.0,
+    0.6,
+    0.6
+   ],
+   "material": "counter",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_TV",
+   "type": "box",
+   "position": [
+    -19.5,
+    1.0,
+    -26.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.8,
+    1.6,
+    0.12
+   ],
+   "material": "screen_glow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_ArcadeCab",
+   "type": "box",
+   "position": [
+    -11.5,
+    0.4,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.2,
+    2.2,
+    1.0
+   ],
+   "material": "check_black",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_ArcadeScreen",
+   "type": "box",
+   "position": [
+    -11.5,
+    1.65,
+    -30.47
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.7,
+    0.05
+   ],
+   "material": "screen_glow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_ArcadeTrim",
+   "type": "box",
+   "position": [
+    -11.5,
+    2.6,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.25,
+    0.1,
+    1.05
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Shelf",
+   "type": "box",
+   "position": [
+    -24.1,
+    0.4,
+    -31.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.8,
+    2.4,
+    0.6
+   ],
+   "material": "timber",
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_00",
+   "type": "box",
+   "position": [
+    -24.75,
+    0.95,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_01",
+   "type": "box",
+   "position": [
+    -24.43,
+    0.95,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.52,
+    0.1
+   ],
+   "material": "tea_taro",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_02",
+   "type": "box",
+   "position": [
+    -24.11,
+    0.95,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_03",
+   "type": "box",
+   "position": [
+    -23.79,
+    0.95,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.52,
+    0.1
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_04",
+   "type": "box",
+   "position": [
+    -23.47,
+    0.95,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_10",
+   "type": "box",
+   "position": [
+    -24.75,
+    1.85,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "tea_taro",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_11",
+   "type": "box",
+   "position": [
+    -24.43,
+    1.85,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.52,
+    0.1
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_12",
+   "type": "box",
+   "position": [
+    -24.11,
+    1.85,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_13",
+   "type": "box",
+   "position": [
+    -23.79,
+    1.85,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.52,
+    0.1
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Book_14",
+   "type": "box",
+   "position": [
+    -23.47,
+    1.85,
+    -30.92
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.25,
+    0.6,
+    0.1
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_CeilLight_0",
+   "type": "cylinder",
+   "position": [
+    -31.65,
+    4.54,
+    -22.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.06,
+    0.9
+   ],
+   "material": "neon_white",
+   "sections": 12,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_CeilLight_1",
+   "type": "cylinder",
+   "position": [
+    -24.217,
+    4.54,
+    -22.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.06,
+    0.9
+   ],
+   "material": "neon_white",
+   "sections": 12,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_CeilLight_2",
+   "type": "cylinder",
+   "position": [
+    -16.783,
+    4.54,
+    -22.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.06,
+    0.9
+   ],
+   "material": "neon_white",
+   "sections": 12,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_CeilLight_3",
+   "type": "cylinder",
+   "position": [
+    -9.35,
+    4.54,
+    -22.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.06,
+    0.9
+   ],
+   "material": "neon_white",
+   "sections": 12,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Pot_0",
+   "type": "cylinder",
+   "position": [
+    -34.95,
+    0.4,
+    -13.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.7
+   ],
+   "material": "check_black",
+   "sections": 8,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_PotPlant_0",
+   "type": "ball",
+   "position": [
+    -34.95,
+    0.9,
+    -13.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.1,
+    1.0
+   ],
+   "material": "valley_grass",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_Pot_1",
+   "type": "cylinder",
+   "position": [
+    -8.35,
+    0.4,
+    -13.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.6,
+    0.7
+   ],
+   "material": "check_black",
+   "sections": 8,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Lounge_PotPlant_1",
+   "type": "ball",
+   "position": [
+    -8.35,
+    0.9,
+    -13.25
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.1,
+    1.0
+   ],
+   "material": "valley_grass",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_00",
+   "type": "box",
+   "position": [
+    -21.375,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_01",
+   "type": "box",
+   "position": [
+    -21.375,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_02",
+   "type": "box",
+   "position": [
+    -21.375,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_03",
+   "type": "box",
+   "position": [
+    -21.375,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_10",
+   "type": "box",
+   "position": [
+    -20.625,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_11",
+   "type": "box",
+   "position": [
+    -20.625,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_12",
+   "type": "box",
+   "position": [
+    -20.625,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_13",
+   "type": "box",
+   "position": [
+    -20.625,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_20",
+   "type": "box",
+   "position": [
+    -19.875,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_21",
+   "type": "box",
+   "position": [
+    -19.875,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_22",
+   "type": "box",
+   "position": [
+    -19.875,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_23",
+   "type": "box",
+   "position": [
+    -19.875,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_30",
+   "type": "box",
+   "position": [
+    -19.125,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_31",
+   "type": "box",
+   "position": [
+    -19.125,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_32",
+   "type": "box",
+   "position": [
+    -19.125,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_33",
+   "type": "box",
+   "position": [
+    -19.125,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_40",
+   "type": "box",
+   "position": [
+    -18.375,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_41",
+   "type": "box",
+   "position": [
+    -18.375,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_42",
+   "type": "box",
+   "position": [
+    -18.375,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_43",
+   "type": "box",
+   "position": [
+    -18.375,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_50",
+   "type": "box",
+   "position": [
+    -17.625,
+    0.4,
+    -29.325
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_51",
+   "type": "box",
+   "position": [
+    -17.625,
+    0.4,
+    -28.575
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_52",
+   "type": "box",
+   "position": [
+    -17.625,
+    0.4,
+    -27.825
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "check_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_CheckerRug_53",
+   "type": "box",
+   "position": [
+    -17.625,
+    0.4,
+    -27.075
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.75,
+    0.04,
+    0.75
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_HeartLamp_Base",
+   "type": "cylinder",
+   "position": [
+    -15.4,
+    0.4,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.6,
+    0.06,
+    0.6
+   ],
+   "material": "chrome",
+   "sections": 10,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_HeartLamp_Pole",
+   "type": "cylinder",
+   "position": [
+    -15.4,
+    0.46,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.08,
+    1.8,
+    0.08
+   ],
+   "material": "chrome",
+   "sections": 6,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_HeartLamp_Heart_LobeL",
+   "type": "ball",
+   "position": [
+    -15.59,
+    2.709,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.437,
+    0.437,
+    0.266
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_HeartLamp_Heart_LobeR",
+   "type": "ball",
+   "position": [
+    -15.21,
+    2.709,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.437,
+    0.437,
+    0.266
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_HeartLamp_Heart_Point",
+   "type": "box",
+   "position": [
+    -15.4,
+    2.367,
+    -31.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "size": [
+    0.464,
+    0.464,
+    0.236
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_BeanBag",
+   "type": "ball",
+   "position": [
+    -23.7,
+    0.4,
+    -28.2
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.5,
+    1.0,
+    1.5
+   ],
+   "material": "wisteria",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_0",
+   "type": "box",
+   "position": [
+    -22.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_00",
+   "type": "ball",
+   "position": [
+    -22.5,
+    2.4,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_01",
+   "type": "ball",
+   "position": [
+    -22.5,
+    3.05,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_02",
+   "type": "ball",
+   "position": [
+    -22.5,
+    3.7,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_1",
+   "type": "box",
+   "position": [
+    -21.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_10",
+   "type": "ball",
+   "position": [
+    -21.5,
+    2.6,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_11",
+   "type": "ball",
+   "position": [
+    -21.5,
+    3.25,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_12",
+   "type": "ball",
+   "position": [
+    -21.5,
+    3.9,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_2",
+   "type": "box",
+   "position": [
+    -20.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_20",
+   "type": "ball",
+   "position": [
+    -20.5,
+    2.4,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_21",
+   "type": "ball",
+   "position": [
+    -20.5,
+    3.05,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_22",
+   "type": "ball",
+   "position": [
+    -20.5,
+    3.7,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_3",
+   "type": "box",
+   "position": [
+    -19.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_30",
+   "type": "ball",
+   "position": [
+    -19.5,
+    2.6,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_31",
+   "type": "ball",
+   "position": [
+    -19.5,
+    3.25,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_32",
+   "type": "ball",
+   "position": [
+    -19.5,
+    3.9,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_4",
+   "type": "box",
+   "position": [
+    -18.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_40",
+   "type": "ball",
+   "position": [
+    -18.5,
+    2.4,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_41",
+   "type": "ball",
+   "position": [
+    -18.5,
+    3.05,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_42",
+   "type": "ball",
+   "position": [
+    -18.5,
+    3.7,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_5",
+   "type": "box",
+   "position": [
+    -17.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_50",
+   "type": "ball",
+   "position": [
+    -17.5,
+    2.6,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_51",
+   "type": "ball",
+   "position": [
+    -17.5,
+    3.25,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_52",
+   "type": "ball",
+   "position": [
+    -17.5,
+    3.9,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Str_6",
+   "type": "box",
+   "position": [
+    -16.5,
+    2.1,
+    -31.56
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    2.1,
+    0.03
+   ],
+   "material": "neon_white",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_60",
+   "type": "ball",
+   "position": [
+    -16.5,
+    2.4,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_pink",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_61",
+   "type": "ball",
+   "position": [
+    -16.5,
+    3.05,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_cyan",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_StarCurtain_Bulb_62",
+   "type": "ball",
+   "position": [
+    -16.5,
+    3.7,
+    -31.52
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "material": "neon_yellow",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_DiscoBall_Cord",
+   "type": "box",
+   "position": [
+    -19.5,
+    3.7,
+    -28.4
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.03,
+    0.9,
+    0.03
+   ],
+   "material": "chrome",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_DiscoBall_Ball",
+   "type": "ball",
+   "position": [
+    -19.5,
+    2.9,
+    -28.4
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.8,
+    0.8,
+    0.8
+   ],
+   "material": "chrome",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "intentional": [
+    "floating"
+   ],
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_GoldCup_Plinth",
+   "type": "box",
+   "position": [
+    -8.5,
+    0.4,
+    -30.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    1.0,
+    1.1,
+    1.0
+   ],
+   "material": "check_black",
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_GoldCup_Cup",
+   "type": "cylinder",
+   "position": [
+    -8.5,
+    1.5,
+    -30.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.8,
+    0.5
+   ],
+   "material": "gold",
+   "sections": 10,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_GoldCup_Lid",
+   "type": "dome",
+   "position": [
+    -8.5,
+    2.3,
+    -30.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.55,
+    0.2,
+    0.55
+   ],
+   "material": "gold",
+   "sections": 10,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_GoldCup_Straw",
+   "type": "cylinder",
+   "position": [
+    -8.4,
+    2.4,
+    -30.9
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    -10.0
+   ],
+   "size": [
+    0.07,
+    0.5,
+    0.07
+   ],
+   "material": "neon_pink",
+   "sections": 6,
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
+  },
+  {
+   "name": "Unlock_GoldCup_Plaque",
+   "type": "panel",
+   "position": [
+    -8.5,
+    0.9,
+    -30.39
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.9,
+    0.35,
+    0.0
+   ],
+   "material": "neon_yellow",
+   "roblox_text": {
+    "text": "BARISTA LEGEND",
+    "color": "#14101C",
+    "font": "FredokaOne"
+   },
+   "collision": false,
+   "outline": false,
+   "mobile": {
+    "static": true
+   },
+   "gen": "Lounge",
+   "source": "inferred"
   },
   {
    "name": "Queue_Post_000",
@@ -47678,13 +51820,13 @@
  },
  "draw_hint": "one material per surface type; mark static + batch in engine",
  "build_stats": {
-  "triangles": 184574,
-  "objects": 1675,
-  "materials": 58,
-  "glb_kb": 8358,
-  "nodes": 1676,
-  "draw_calls_unbatched": 1666,
-  "draw_calls_batched_min": 58,
+  "triangles": 169980,
+  "objects": 1821,
+  "materials": 59,
+  "glb_kb": 8142,
+  "nodes": 1822,
+  "draw_calls_unbatched": 1812,
+  "draw_calls_batched_min": 59,
   "images": 40,
   "tex_mem_gpu_compressed_mb": 2.53,
   "tex_mem_uncompressed_mb": 10.13,

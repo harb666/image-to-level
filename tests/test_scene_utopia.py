@@ -1,0 +1,195 @@
+"""Stage 192: Scene Utopia (a Roblox world) - the built level has everything the Boba Tea Rush scripts look up by name,
+the .rbxlx export round-trips (geometry, anchoring, collision, invisible markers, scripts byte for byte, lighting), and
+the Luau scripts only use Roblox classes / services / enums / properties that exist (checked against a subset of the
+rbx-dom reflection database vendored in tests/data/roblox_api.json - a static check: nothing here runs in Roblox)."""
+import glob, json, os, re, sys, tempfile, unittest
+import xml.etree.ElementTree as ET
+import numpy as np
+from _util import ROOT, PIPE
+
+LVL = os.path.join(ROOT, "levels", "scene_utopia")
+SRC = os.path.join(LVL, "roblox", "src")
+MOD = os.path.join(SRC, "ReplicatedStorage", "BobaRush")
+API = json.load(open(os.path.join(ROOT, "tests", "data", "roblox_api.json")))
+PART_TARGET = 5000  # our own budget for a mobile-friendly Roblox place (not a Roblox limit)
+
+
+def station_ids():
+    src = open(os.path.join(MOD, "Recipes.luau")).read()
+    block = src[src.index("Recipes.Stations = {"):src.index("Recipes.Menu")]
+    return re.findall(r'\{ id = "(\w+)"', block)
+
+
+def unlock_ids():
+    src = open(os.path.join(MOD, "Progress.luau")).read()
+    return re.findall(r'\{ id = "(\w+)", name =', src)
+
+
+def level():
+    return json.load(open(os.path.join(LVL, "level.json")))
+
+
+class UtopiaLevel(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.L = level(); cls.names = {o["name"] for o in cls.L["objects"]}
+
+    def test_checks_and_reachability(self):
+        r = json.load(open(os.path.join(LVL, "checks", "report.json"))); self.assertEqual(r["counts"]["error"], 0)
+        nav = json.load(open(os.path.join(LVL, "checks", "navigation.json")))
+        fr = [a.get("reachable_fraction") for a in nav.get("intended_areas", [])]
+        self.assertGreaterEqual(len(fr), 6); self.assertTrue(all(f == 1.0 for f in fr), fr)
+
+    def test_every_station_and_marker_exists(self):
+        ids = station_ids(); self.assertEqual(len(ids), 21)
+        for sid in ids: self.assertIn(f"Station_{sid}", self.names)
+        for nm in ("ServePoint", "Station_Bin", "NPCSpawn", "NPCExit", "OrderBoard_1", "OrderBoard_2", "OrderBoard_3"): self.assertIn(nm, self.names)
+        spots = sorted(n for n in self.names if re.fullmatch(r"QueueSpot_\d\d", n))
+        self.assertEqual(spots, [f"QueueSpot_{i:02d}" for i in range(1, 25)])  # contiguous: the server walks 1..N
+
+    def test_every_unlockable_has_parts(self):
+        ids = unlock_ids(); self.assertEqual(len(ids), 7)
+        for u in ids:
+            self.assertTrue(any(n == f"Unlock_{u}" or n.startswith(f"Unlock_{u}_") for n in self.names), u)
+        # the server matches ^Unlock_(%w+): ids must be letters / digits only
+        for u in ids: self.assertRegex(u, r"^[A-Za-z0-9]+$")
+
+    def test_balcony_is_a_deck_you_walk_under(self):
+        o = {o["name"]: o for o in self.L["objects"]}
+        self.assertNotIn("Balcony_Base", o); self.assertIn("Balcony_Deck", o)
+        self.assertLessEqual(o["Balcony_Deck"]["size"][1], 0.5)  # a slab on posts, not a block over the queue
+
+    def test_lounge_is_furnished(self):
+        self.assertGreaterEqual(sum(n.startswith("Lounge_") for n in self.names), 40)
+
+
+class RobloxExport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, PIPE); import export_roblox as X
+        cls.X = X; cls.out = os.path.join(tempfile.mkdtemp(prefix="rbx_"), "scene_utopia.rbxlx")
+        cls.rep = X.export(LVL, cls.out); cls.tree = ET.parse(cls.out); cls.L = level()
+        cls.k = json.load(open(os.path.join(LVL, "gameplay.json")))["roblox"]["metres_per_stud"]
+        cls.parts = {}
+        for it in cls.tree.iter("Item"):
+            if it.get("class") == "Part": cls.parts[it.find("Properties").find("string[@name='Name']").text] = it.find("Properties")
+
+    def test_budget(self):
+        self.assertLessEqual(self.rep["parts"], PART_TARGET); self.assertEqual(len(self.parts), self.rep["parts"])
+
+    def test_anchored_collision_invisible(self):
+        for nm, P in self.parts.items(): self.assertEqual(P.find("bool[@name='Anchored']").text, "true", nm)
+        objs = {o["name"]: o for o in self.L["objects"]}
+        for nm, P in self.parts.items():
+            o = objs.get(nm)
+            if not o: continue
+            if o.get("collision") is False: self.assertEqual(P.find("bool[@name='CanCollide']").text, "false", nm)
+            if o.get("material") == "_invisible" or o["type"] == "boundary": self.assertEqual(float(P.find("float[@name='Transparency']").text), 1.0, nm)
+        for nm in ("QueueSpot_01", "NPCSpawn", "NPCExit", "Balcony_Guard_s"): self.assertIn(nm, self.parts)
+
+    def test_geometry_round_trip(self):
+        import build_level
+        Mw = self.X.world_matrices(self.L); n = bad = 0
+        for o in self.L["objects"]:
+            if o["type"] != "box" or o["name"] not in self.parts: continue
+            P = self.parts[o["name"]]; cf = P.find("CoordinateFrame[@name='CFrame']")
+            c = np.array([float(cf.find(a).text) for a in "XYZ"]) * self.k
+            R = np.array([[float(cf.find(f"R{i}{j}").text) for j in range(3)] for i in range(3)])
+            sz = np.array([float(P.find("Vector3[@name='size']").find(a).text) for a in "XYZ"]) * self.k
+            m = build_level.shape(o); m.apply_transform(Mw(o["name"])); lo, hi = m.bounds
+            W = c + (np.array([[x, y, z] for x in (-.5, .5) for y in (-.5, .5) for z in (-.5, .5)]) * sz) @ R.T
+            n += 1; bad += max(np.abs(lo - W.min(0)).max(), np.abs(hi - W.max(0)).max()) > 0.02
+        self.assertGreater(n, 500); self.assertLessEqual(bad, 3)
+
+    def test_scripts_embedded_byte_for_byte(self):
+        want = {}
+        for f in glob.glob(os.path.join(SRC, "**", "*.luau"), recursive=True):
+            b = os.path.basename(f); cls = "Script" if b.endswith(".server.luau") else "LocalScript" if b.endswith(".client.luau") else "ModuleScript"
+            want[b.split(".")[0]] = (cls, open(f).read())
+        got = {}
+        for it in self.tree.iter("Item"):
+            if it.get("class") in ("Script", "LocalScript", "ModuleScript"):
+                P = it.find("Properties"); got[P.find("string[@name='Name']").text] = (it.get("class"), P.find("ProtectedString[@name='Source']").text)
+        self.assertEqual(set(got), set(want))
+        for nm, (cls, src) in want.items(): self.assertEqual(got[nm], (cls, src), nm)
+
+    def test_cdata_split_keeps_source(self):
+        src = "local t = {a[1]]>0}\nreturn ']]>'"
+        el = ET.fromstring(f"<x>{self.X.P_src('Source', src)}</x>"); self.assertEqual(el.find("ProtectedString").text, src)
+
+    def test_services_and_lighting(self):
+        root = self.tree.getroot(); top = [it.get("class") for it in root.findall("Item")]
+        for svc in ("Workspace", "Lighting", "ReplicatedStorage", "ServerScriptService", "StarterPlayer"): self.assertIn(svc, top)
+        lt = [it for it in root.findall("Item") if it.get("class") == "Lighting"][0]
+        self.assertEqual(lt.find("Properties").find("token[@name='Technology']").text, "3")  # ShadowMap: the mobile-friendly choice
+        self.assertEqual(sum(1 for it in self.tree.iter("Item") if it.get("class") == "SpawnLocation"), 1)
+        ssc = [it for it in root.findall("Item") if it.get("class") == "ServerScriptService"][0]
+        self.assertIn("Script", [it.get("class") for it in ssc.iter("Item")])
+
+
+# ---------------------------------------------------------------------------------------------- static API check
+def _chain(cls):
+    while cls:
+        yield cls; cls = API["classes"][cls][0] if cls in API["classes"] else None
+
+
+def _props(cls):
+    out = set()
+    for c in _chain(cls): out |= set(API["classes"][c][2])
+    return out
+
+
+def api_problems(src):
+    """Roblox names a Luau file uses that the reflection database does not have."""
+    code = re.sub(r"--[^\n]*", "", src); probs = []
+    for m in re.finditer(r'Instance\.new\("(\w+)"\)', code):
+        c = API["classes"].get(m.group(1))
+        if c is None or "NotCreatable" in c[1] or "Service" in c[1]: probs.append(f"Instance.new {m.group(1)}")
+    for m in re.finditer(r'GetService\("(\w+)"\)', code):
+        c = API["classes"].get(m.group(1))
+        if c is None or "Service" not in c[1]: probs.append(f"GetService {m.group(1)}")
+    for m in re.finditer(r"\bEnum\.(\w+)\.(\w+)", code):
+        if m.group(2) not in API["enums"].get(m.group(1), []): probs.append(f"Enum.{m.group(1)}.{m.group(2)}")
+    lines = code.split("\n")
+    for i, ln in enumerate(lines):  # properties set on a variable bound to Instance.new(...), within its block
+        m = re.match(r'(\s*)(?:local\s+)?(\w+)\s*=\s*Instance\.new\("(\w+)"\)', ln)
+        if not m or m.group(3) not in API["classes"]: continue
+        ind, var, cls = len(m.group(1)), m.group(2), m.group(3); ok = _props(cls)
+        for ln2 in lines[i + 1:]:
+            if ln2.strip() and len(ln2) - len(ln2.lstrip()) < ind: break  # left the block
+            if re.match(rf"\s*local\s+{var}\b", ln2): break  # re-bound
+            for p in re.finditer(rf"\b{var}\.(\w+)\s*=(?!=)", ln2):
+                if p.group(1) not in ok: probs.append(f"{cls}.{p.group(1)}")
+    return probs
+
+
+class RobloxApi(unittest.TestCase):
+    def test_scripts_use_real_roblox_api(self):
+        files = glob.glob(os.path.join(SRC, "**", "*.luau"), recursive=True); n = 0
+        for f in files:
+            src = open(f).read(); n += len(re.findall(r"Instance\.new|GetService|\bEnum\.", src))
+            self.assertEqual(api_problems(src), [], os.path.basename(f))
+        self.assertGreater(n, 60)  # the check saw the game scripts
+
+    def test_checker_catches_mistakes(self):
+        bad = 'local p = Instance.new("Part")\np.Colour = 1\nlocal q = Instance.new("Workspace")\nlocal e = Enum.Material.Neonn\nlocal s = game:GetService("Part")'
+        self.assertEqual(sorted(api_problems(bad)), sorted(["Part.Colour", "Instance.new Workspace", "Enum.Material.Neonn", "GetService Part"]))
+
+    def test_scripts_find_level_parts_by_the_exported_names(self):
+        srv = open(os.path.join(SRC, "ServerScriptService", "BobaRush.server.luau")).read()
+        for token in ('"Station_" .. st.id', '"Station_Bin"', '"ServePoint"', '"QueueSpot_%02d"', '"NPCSpawn"', '"NPCExit"', '"OrderBoard_" .. i', "^Unlock_(%w+)"):
+            self.assertIn(token, srv)
+        self.assertIn('workspace:WaitForChild("Level")', srv)
+        cli = open(os.path.join(SRC, "StarterPlayerScripts", "BobaRushUI.client.luau")).read()
+        self.assertNotIn("workspace", cli)  # StreamingEnabled: the HUD never indexes level parts
+
+    def test_assets_are_placeholders(self):
+        src = open(os.path.join(MOD, "Assets.luau")).read()
+        code = re.sub(r"--[^\n]*", "", src)
+        self.assertNotRegex(code, r"rbxassetid://\d")  # no invented asset ids
+        vals = re.findall(r'=\s*"([^"\n]*)"', code); self.assertGreaterEqual(len(vals), 8)
+        self.assertEqual(set(vals), {""})  # every id empty
+
+
+if __name__ == "__main__":
+    unittest.main()

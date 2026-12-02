@@ -159,7 +159,7 @@ def scene_mansion(ctx, s, x, y, z, yaw):
     # graffiti mural (an original design) on the lounge front
     mx_ = -W / 2 + 7.5
     ctx.add(n + "_Mural", "panel", P(mx_, 0.6, fz + 0.21), [8.0, 3.2, 0], "mural", rot=[0, yaw, 0], uv_region="mural",
-            roblox_text={"text": "XOXO  ✦  STAY SCENE", "color": "#00F5FF", "font": "PermanentMarker", "stroke": 0.0, "brightness": 2}, **VS)
+            roblox_text={"text": "XOXO * STAY SCENE", "color": "#00F5FF", "font": "PermanentMarker", "stroke": 0.0, "brightness": 2}, **VS)
     _heart(ctx, n + "_MuralHeart", P(mx_ + 4.6, 2.2, fz + 0.5), 0.9, yaw, "neon_pink")
     _boba_bat(ctx, n + "_Mascot", P(gx + 4.5, H1 + H2 + 0.2, D / 2 + 1.2), 1.0, yaw)
 
@@ -375,6 +375,93 @@ def stair_flight(ctx, s, x, y, z, yaw):
         q = local(sd * (float(s.get("width", 2.5)) / 2 + 0.05), 0, yaw); ang = math.degrees(math.atan2(float(s["rise"]), float(s["run"])))
         ctx.add(f"{n}_Rail{'LR'[sd > 0]}", "box", [x + q[0], y + float(s["rise"]) / 2 + 0.95, z + q[1]], [0.08, 0.08, math.hypot(float(s["rise"]), float(s["run"]))], "neon_pink",
                 rot=[-ang, yaw, 0], **FL)
+
+
+
+@structure("scene_lounge", pad=False)
+def scene_lounge(ctx, s, x, y, z, yaw):
+    """The cosy ground floor of the mansion's west wing (open-plan to the café): a scene bedroom corner (checker
+    blanket, heart headboard, plushies, posters, fairy lights, gaming desk) and a lounge (pink sofa, TV, arcade cabinet,
+    bookshelf). It is also the home of the Boba Tea Rush decorations players unlock - every part of one is named
+    Unlock_<id>_* (ids from BobaRush/Progress.luau), and the Roblox server shows them only while someone present owns
+    them. "area" [w, d] of the room; local -z = the back wall, +z = the front with the lounge door."""
+    n = s["id"]; W, D = s.get("area", [30.0, 19.0])[:2]; P = _P(x, y, z, yaw); bw = -D / 2 + 0.05; R = [0, yaw, 0]
+    CH = float(s.get("ceiling", 4.2))
+    # -- bedroom corner (west)
+    bx = -W / 2 + 3.0
+    ctx.add(n + "_BedFrame", "box", P(bx, 0, bw + 2.4), [3.2, 0.5, 4.6], "timber", rot=R, **ST)
+    ctx.add(n + "_Mattress", "box", P(bx, 0.5, bw + 2.4), [3.0, 0.3, 4.4], "bin_white", rot=R, **ST)
+    for i in range(4):
+        for j in range(4):
+            ctx.add(f"{n}_Blanket_{i}{j}", "box", P(bx - 1.5 + (i + 0.5) * 0.75, 0.8, bw + 1.6 + (j + 0.5) * 0.75), [0.75, 0.06, 0.75],
+                    "check_pink" if (i + j) % 2 else "check_black", rot=R, **VS)
+    ctx.add(n + "_Pillow", "ball", P(bx, 0.8, bw + 0.9), [2.2, 0.4, 0.8], "neon_white", rot=R, **VS)
+    ctx.add(n + "_Headboard", "box", P(bx, 0, bw + 0.12), [3.4, 1.9, 0.2], "check_black", rot=R, **ST)
+    _heart(ctx, n + "_BedHeart", P(bx, 1.55, bw + 0.3), 0.5, yaw, "neon_pink")
+    for k, (px, pz, c) in enumerate(((-0.9, 2.4, "tea_taro"), (0.8, 3.0, "neon_cyan"), (0.1, 3.9, "tea_pink"))):
+        ctx.add(f"{n}_Plush_{k}", "ball", P(bx + px, 0.86, bw + pz), [0.55, 0.55, 0.45], c, rot=R, **VS)
+    ctx.add(n + "_Nightstand", "box", P(bx + 2.3, 0, bw + 0.5), [0.9, 0.7, 0.8], "check_black", rot=R, **ST)
+    ctx.add(n + "_NightLamp", "ball", P(bx + 2.3, 0.7, bw + 0.5), [0.45, 0.45, 0.45], "neon_violet", rot=R, **VS)
+    for k, (px, txt) in enumerate(((-2.6, "RAWR XD"), (2.0, "SCENE 4EVA"), (4.6, "<3 <3 <3"))):
+        ctx.add(f"{n}_Poster_{k}", "panel", P(bx + px + 1.2, 2.5, bw + 0.02), [1.5, 1.9, 0], "window_glow" if k % 2 else "neon_violet", rot=R,
+                roblox_text={"text": txt, "color": "#14101C", "font": "PermanentMarker"}, **VS)
+    for k in range(12):
+        ctx.add(f"{n}_Fairy_{k:02d}", "ball", P(-W / 2 + 0.8 + k * 0.85, 3.7 - 0.18 * abs(math.sin(k * 0.9)), bw + 0.12), [0.18, 0.18, 0.18],
+                ["neon_pink", "neon_cyan", "neon_yellow"][k % 3], **FL)
+    dx = bx + 6.0
+    ctx.add(n + "_Desk", "box", P(dx, 0, bw + 0.6), [2.4, 0.8, 1.0], "counter", rot=R, **ST)
+    ctx.add(n + "_Monitor", "box", P(dx, 0.85, bw + 0.35), [1.3, 0.8, 0.08], "screen_glow", rot=R, **VS)
+    ctx.add(n + "_MonitorStand", "box", P(dx, 0.8, bw + 0.35), [0.2, 0.1, 0.2], "chrome", rot=R, **VS)
+    ctx.add(n + "_ChairSeat", "box", P(dx, 0, bw + 1.7), [0.8, 0.55, 0.8], "neon_pink", rot=R, **ST)
+    ctx.add(n + "_ChairBack", "box", P(dx, 0.55, bw + 2.05), [0.8, 0.9, 0.12], "check_black", rot=R, **VS)
+    # -- lounge (middle / east)
+    lx = 1.0
+    ctx.add(n + "_SofaSeat", "box", P(lx, 0, bw + 1.0), [6.0, 0.55, 1.6], "sofa_pink", rot=R, **ST)
+    ctx.add(n + "_SofaBack", "box", P(lx, 0.55, bw + 0.35), [6.0, 0.8, 0.4], "sofa_pink", rot=R, **VS)
+    for sd in (-1, 1): ctx.add(f"{n}_SofaArm{'LR'[sd > 0]}", "box", P(lx + sd * 3.2, 0, bw + 1.0), [0.45, 0.85, 1.6], "sofa_pink", rot=R, **ST)
+    for k, c in enumerate(("neon_cyan", "check_black", "neon_yellow")):
+        ctx.add(f"{n}_Cushion_{k}", "ball", P(lx - 2.0 + 2.0 * k, 0.55, bw + 0.75), [0.7, 0.6, 0.3], c, rot=[-15, yaw, 0], **VS)
+    ctx.add(n + "_CoffeeTable", "box", P(lx, 0, bw + 3.2), [2.4, 0.45, 1.2], "check_black", rot=R, **ST)
+    ctx.add(n + "_BobaOnTable", "cylinder", P(lx + 0.5, 0.45, bw + 3.2), [0.22, 0.4, 0.22], "tea_taro", sections=8, **VS)
+    ctx.add(n + "_TVStand", "box", P(lx, 0, bw + 5.6), [3.0, 0.6, 0.6], "counter", rot=R, **ST)
+    ctx.add(n + "_TV", "box", P(lx, 0.6, bw + 5.6), [2.8, 1.6, 0.12], "screen_glow", rot=R, **VS)
+    ctx.add(n + "_ArcadeCab", "box", P(lx + 8.0, 0, bw + 0.6), [1.2, 2.2, 1.0], "check_black", rot=R, **ST)
+    ctx.add(n + "_ArcadeScreen", "box", P(lx + 8.0, 1.25, bw + 1.13), [0.9, 0.7, 0.05], "screen_glow", rot=R, **VS)
+    ctx.add(n + "_ArcadeTrim", "box", P(lx + 8.0, 2.2, bw + 0.6), [1.25, 0.1, 1.05], "neon_cyan", rot=R, **VS)
+    ctx.add(n + "_Shelf", "box", P(lx - 4.6, 0, bw + 0.35), [1.8, 2.4, 0.6], "timber", rot=R, **ST)
+    for r_ in range(2):
+        for k in range(5):
+            ctx.add(f"{n}_Book_{r_}{k}", "box", P(lx - 5.25 + k * 0.32, 0.55 + r_ * 0.9, bw + 0.68), [0.25, 0.6 - 0.08 * (k % 2), 0.1],
+                    ["neon_pink", "tea_taro", "neon_cyan", "check_black", "neon_yellow"][(k + r_) % 5], rot=R, **VS)
+    for k in range(4):
+        ctx.add(f"{n}_CeilLight_{k}", "cylinder", P(-W / 2 + 4.0 + k * (W - 8.0) / 3, CH - 0.06, 0.0), [0.9, 0.06, 0.9], "neon_white", sections=12, **FL)
+    for k, px in enumerate((-W / 2 + 0.7, W / 2 - 3.0)):
+        ctx.add(f"{n}_Pot_{k}", "cylinder", P(px, 0, D / 2 - 0.9), [0.7, 0.6, 0.7], "check_black", sections=8, **ST)
+        ctx.add(f"{n}_PotPlant_{k}", "ball", P(px, 0.5, D / 2 - 0.9), [1.0, 1.1, 1.0], "valley_grass", **VS)
+    # -- the unlockable decorations (Unlock_<id>_*)
+    for i in range(6):
+        for j in range(4):
+            ctx.add(f"Unlock_CheckerRug_{i}{j}", "box", P(lx - 2.25 + (i + 0.5) * 0.75, 0, bw + 1.9 + (j + 0.5) * 0.75), [0.75, 0.04, 0.75],
+                    "check_pink" if (i + j) % 2 else "neon_white", rot=R, **VS)
+    hx = lx + 4.1
+    ctx.add("Unlock_HeartLamp_Base", "cylinder", P(hx, 0, bw + 0.6), [0.6, 0.06, 0.6], "chrome", sections=10, **VS)
+    ctx.add("Unlock_HeartLamp_Pole", "cylinder", P(hx, 0.06, bw + 0.6), [0.08, 1.8, 0.08], "chrome", sections=6, **VS)
+    _heart(ctx, "Unlock_HeartLamp_Heart", P(hx, 2.1, bw + 0.6), 0.38, yaw, "neon_pink")
+    ctx.add("Unlock_BeanBag", "ball", P(lx - 4.2, 0, bw + 3.4), [1.5, 1.0, 1.5], "wisteria", rot=R, **VS)
+    for k in range(7):
+        sx = lx - 3.0 + k * 1.0
+        ctx.add(f"Unlock_StarCurtain_Str_{k}", "box", P(sx, 1.7, bw + 0.04), [0.03, 2.1, 0.03], "neon_white", rot=R, **FL)
+        for m in range(3):
+            ctx.add(f"Unlock_StarCurtain_Bulb_{k}{m}", "ball", P(sx, 2.0 + m * 0.65 + 0.2 * (k % 2), bw + 0.08), [0.2, 0.2, 0.2], ["neon_pink", "neon_cyan", "neon_yellow"][(k + m) % 3], **FL)
+    ctx.add("Unlock_DiscoBall_Cord", "box", P(lx, CH - 0.9, bw + 3.2), [0.03, 0.9, 0.03], "chrome", rot=R, **FL)
+    ctx.add("Unlock_DiscoBall_Ball", "ball", P(lx, CH - 1.7, bw + 3.2), [0.8, 0.8, 0.8], "chrome", **FL)
+    gx = lx + 11.0
+    ctx.add("Unlock_GoldCup_Plinth", "box", P(gx, 0, bw + 0.7), [1.0, 1.1, 1.0], "check_black", rot=R, **VS)
+    ctx.add("Unlock_GoldCup_Cup", "cylinder", P(gx, 1.1, bw + 0.7), [0.5, 0.8, 0.5], "gold", sections=10, **VS)
+    ctx.add("Unlock_GoldCup_Lid", "dome", P(gx, 1.9, bw + 0.7), [0.55, 0.2, 0.55], "gold", sections=10, **VS)
+    ctx.add("Unlock_GoldCup_Straw", "cylinder", P(gx + 0.1, 2.0, bw + 0.7), [0.07, 0.5, 0.07], "neon_pink", sections=6, rot=[0, 0, -10], **VS)
+    ctx.add("Unlock_GoldCup_Plaque", "panel", P(gx, 0.5, bw + 1.21), [0.9, 0.35, 0], "neon_yellow", rot=R,
+            roblox_text={"text": "BARISTA LEGEND", "color": "#14101C", "font": "FredokaOne"}, **VS)
 
 
 def deck_on_posts(ctx, p, base_y, centre):

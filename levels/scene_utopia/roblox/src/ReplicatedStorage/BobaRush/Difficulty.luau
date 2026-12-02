@@ -17,6 +17,8 @@ function Difficulty.forLevel(level, players)
 		vipChance = math.min(0.35, 0.05 * (level - 1)), -- impatient VIP customers
 		vipPatienceMult = 0.6,
 		servesToNext = 3 + 2 * level, -- perfect serves to reach the next level this shift
+		memorise = math.max(4, 16 - 1.5 * (level - 1)), -- seconds a ticket shows its full recipe before you must remember it
+		window = 3, -- customers at the counter (their tickets are on the order boards)
 	}
 end
 

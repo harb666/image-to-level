@@ -68,7 +68,7 @@ def P_cf(n, pos, R):
     rr = "".join(f"<R{i}{j}>{_f(R[i][j])}</R{i}{j}>" for i in range(3) for j in range(3))
     return f'<CoordinateFrame name="{n}"><X>{_f(pos[0])}</X><Y>{_f(pos[1])}</Y><Z>{_f(pos[2])}</Z>{rr}</CoordinateFrame>'
 def P_udim2(n, xs, xo, ys, yo): return f'<UDim2 name="{n}"><XS>{_f(xs)}</XS><XO>{int(xo)}</XO><YS>{_f(ys)}</YS><YO>{int(yo)}</YO></UDim2>'
-def P_src(n, src): return f'<ProtectedString name="{n}"><![CDATA[{src.replace("]]>", "]] >")}]]></ProtectedString>'
+def P_src(n, src): return f'<ProtectedString name="{n}"><![CDATA[{src.replace("]]>", "]]]]><![CDATA[>")}]]></ProtectedString>'  # split CDATA: the source survives byte for byte
 
 
 def _hex(h):
@@ -182,11 +182,14 @@ def _lighting(doc, L, cfg):
                                  P_float("ClockTime", Lc.get("clock", 17.7)), P_c3("ColorShift_Top", Lc.get("shift_top", [1.0, 0.6, 0.85])), P_c3("ColorShift_Bottom", [0.3, 0.1, 0.5]),
                                  P_float("EnvironmentDiffuseScale", 1), P_float("EnvironmentSpecularScale", 1), P_float("ExposureCompensation", 0.15),
                                  P_c3("FogColor", Lc.get("fog", [0.9, 0.55, 0.85])), P_float("FogEnd", 100000), P_float("FogStart", 0), P_bool("GlobalShadows", True),
-                                 P_c3("OutdoorAmbient", Lc.get("outdoor", [0.62, 0.42, 0.7])), P_bool("Outlines", False), P_token_safe("Technology", 4), P_float("GeographicLatitude", 20)],
+                                 P_c3("OutdoorAmbient", Lc.get("outdoor", [0.62, 0.42, 0.7])), P_bool("Outlines", False), P_token_safe("Technology", TECHNOLOGY[Lc.get("technology", "Future")]), P_float("GeographicLatitude", 20)],
                     eff, indent=1)
 
 
 def P_token_safe(n, v): return P_tok(n, v)
+
+
+TECHNOLOGY = {"Legacy": 0, "Voxel": 1, "Compatibility": 2, "ShadowMap": 3, "Future": 4}  # Enum.Technology (rbx-dom database)
 
 
 def _scripts(doc, root, svc, indent):
@@ -218,7 +221,7 @@ def export(level_dir, out=None):
     cfg = {}; cp = os.path.join(level_dir, "roblox.json")
     if os.path.exists(cp): cfg = json.load(open(cp))
     mats = material_map(L, cfg.get("materials")); Mw = world_matrices(L); doc = Doc()
-    folders, approx, nparts = {}, [], 0
+    folders, approx, nparts = {}, [], 0; stats = dict(neon=0, transparent=0, no_collide=0)
     skip = set(cfg.get("skip_prefixes", [])); min_size = float(cfg.get("min_part_m", 0.0))
     for o in L["objects"]:
         if o["type"] == "group" or not o.get("size") or any(o["name"].startswith(p) for p in skip): continue
@@ -231,7 +234,7 @@ def export(level_dir, out=None):
         collide = o.get("collision", True) is not False
         fold = (o.get("gen") or "Misc").split(".")[0]
         for i, (cls, shp, c, R, sz, ex) in enumerate(prims):
-            nm = o["name"] if len(prims) == 1 else f"{o['name']}_{i + 1}"
+            nm = o["name"] if len(prims) == 1 else f"{o['name']}_{i + 1}"; stats["neon"] += mat == "Neon"; stats["transparent"] += tr > 0; stats["no_collide"] += not collide
             folders.setdefault(fold, []).append(part_xml(doc, nm, shp, c, R, sz, col, mat, tr, collide, ex, 4)); nparts += 1
     level_items = [doc.item("Folder", [P_str("Name", f)], items, indent=3) for f, items in sorted(folders.items())]
     sp = L["spawn"]; spawn = doc.item("SpawnLocation", [P_bool("Anchored", True), P_cf("CFrame", np.asarray(sp["position"], float) / k + [0, 0.5, 0], np.eye(3)),
@@ -253,7 +256,7 @@ def export(level_dir, out=None):
     out = out or os.path.join(level_dir, "roblox", os.path.basename(os.path.normpath(level_dir)) + ".rbxlx")
     os.makedirs(os.path.dirname(out), exist_ok=True); open(out, "w").write(xml)
     rep = dict(file=out, parts=nparts, instances=sum(doc.counts.values()), classes=doc.counts, approximated=len(approx), approximated_objects=approx[:40],
-               metres_per_stud=k, kb=round(os.path.getsize(out) / 1024, 1))
+               metres_per_stud=k, technology=(cfg.get("lighting") or {}).get("technology", "Future"), **stats, kb=round(os.path.getsize(out) / 1024, 1))
     json.dump(rep, open(os.path.join(os.path.dirname(out), "export_report.json"), "w"), indent=1)
     return rep
 

@@ -1,15 +1,22 @@
 # Geometry: scene_utopia - PASSED
 
-{'ERROR': 0, 'WARNING': 5, 'INTENTIONAL': 48} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 5
+{'ERROR': 0, 'WARNING': 5, 'INTENTIONAL': 55} · relations {'explicit': 6, 'inferred': 0} · auto-repairable 5
 
 - **WARNING** [overlap] Valley_Cherry_52_Bloom_1 and Valley_Cherry_52_Bloom_3 share coplanar faces (0.42 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Valley_Cherry_27_Bloom_1 and Valley_Cherry_27_Bloom_6 share coplanar faces (0.12 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Valley_Cherry_07_Bloom_1 and Valley_Cherry_07_Bloom_2 share coplanar faces (0.06 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Cliffs_Lip_014 and Cliffs_Rock_014 share coplanar faces (0.08 m², different materials): z-fighting flicker (repair: nudge)
 - **WARNING** [overlap] Mansion_CrossGable and Mansion_CrossRoof share coplanar faces (2.55 m², different materials): z-fighting flicker (repair: nudge)
+- **INTENTIONAL** [support] Lounge_Fairy_02 floats (declared intentional)
+- **INTENTIONAL** [support] Lounge_Fairy_03 floats (declared intentional)
+- **INTENTIONAL** [support] Lounge_Fairy_04 floats (declared intentional)
+- **INTENTIONAL** [support] Lounge_Fairy_05 floats (declared intentional)
+- **INTENTIONAL** [support] Lounge_Fairy_08 floats (declared intentional)
+- **INTENTIONAL** [support] Lounge_Fairy_11 floats (declared intentional)
 - **INTENTIONAL** [support] NPCExit floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_PodLight_0 floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_PodLight_1 floats (declared intentional)
+- **INTENTIONAL** [support] Terrace_Dressing_Tree_0_Bloom_1 floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_Tree_2_Bloom_1 floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_Bulb_00 floats (declared intentional)
 - **INTENTIONAL** [support] Terrace_Dressing_Bulb_01 floats (declared intentional)

@@ -260,6 +260,27 @@
     "Porch_Stairs_RailR",
     "Porch_Stairs_RailL",
     "Queue_Rope_1",
+    "Unlock_GoldCup_Straw",
+    "Unlock_StarCurtain_Bulb_60",
+    "Unlock_StarCurtain_Bulb_51",
+    "Unlock_StarCurtain_Bulb_42",
+    "Unlock_StarCurtain_Bulb_30",
+    "Unlock_StarCurtain_Bulb_21",
+    "Unlock_StarCurtain_Bulb_12",
+    "Unlock_StarCurtain_Bulb_00",
+    "Unlock_HeartLamp_Heart_Point",
+    "Unlock_HeartLamp_Heart_LobeR",
+    "Unlock_HeartLamp_Heart_LobeL",
+    "Lounge_Book_14",
+    "Lounge_Book_00",
+    "Lounge_ChairSeat",
+    "Lounge_Fairy_09",
+    "Lounge_Fairy_06",
+    "Lounge_Fairy_03",
+    "Lounge_Fairy_00",
+    "Lounge_BedHeart_Point",
+    "Lounge_BedHeart_LobeR",
+    "Lounge_BedHeart_LobeL",
     "Cafe_Stool_1",
     "Cafe_Stool_0",
     "Cafe_Sweet_100_Label",
@@ -555,6 +576,89 @@
       ],
       "energy": 1.2,
       "range": 16
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "Lounge_Light",
+   "type": "point_light",
+   "category": "light",
+   "glb_contains": "nothing",
+   "godot_runtime": "OmniLight3D per position (no shadows): light_color, light_energy, omni_range",
+   "emitters": [
+    {
+     "pos": [
+      -30,
+      3.4,
+      -25
+     ]
+    },
+    {
+     "pos": [
+      -19,
+      3.4,
+      -27
+     ]
+    },
+    {
+     "pos": [
+      -10,
+      3.4,
+      -25
+     ]
+    }
+   ],
+   "quality": {
+    "performance": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.85,
+       0.5,
+       1.0
+      ],
+      "energy": 0.8,
+      "range": 12.0
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "balanced": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.85,
+       0.5,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 14
+     },
+     "cost_estimate": {
+      "max_particles": 0,
+      "emitters": 0,
+      "extra_draw_calls": 0
+     }
+    },
+    "quality": {
+     "enabled": true,
+     "params": {
+      "color": [
+       0.85,
+       0.5,
+       1.0
+      ],
+      "energy": 1.2,
+      "range": 14
      },
      "cost_estimate": {
       "max_particles": 0,

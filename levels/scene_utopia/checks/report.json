@@ -1,17 +1,17 @@
 {
  "level": "scene_utopia",
  "assets_kb": {
-  "level.glb": 8358,
-  "mobile/level_mobile.glb": 2726,
-  "mobile/collision.json": 91,
+  "level.glb": 8142,
+  "mobile/level_mobile.glb": 2584,
+  "mobile/collision.json": 95,
   "environment.json": 3,
   "background.glb": 38,
-  "effects.json": 11
+  "effects.json": 13
  },
  "complexity": {
-  "triangles": 184694,
-  "nodes": 1666,
-  "materials": 58,
+  "triangles": 170100,
+  "nodes": 1812,
+  "materials": 59,
   "heaviest": [
    [
     "Valley_Planet",
@@ -37,25 +37,25 @@
  },
  "performance": {
   "dev": {
-   "glb_kb": 8358,
-   "triangles": 184574,
-   "draw_calls": 1666,
+   "glb_kb": 8142,
+   "triangles": 169980,
+   "draw_calls": 1812,
    "tex_mem_gpu_mb_est": 2.53
   },
   "mobile": {
    "profile": "balanced",
-   "glb_kb": 2726,
-   "triangles": 174204,
-   "draw_calls": 109,
-   "visible_draw_calls_est": 55.9,
+   "glb_kb": 2584,
+   "triangles": 160631,
+   "draw_calls": 111,
+   "visible_draw_calls_est": 57.7,
    "visible_draw_calls_max_est": 107,
    "tex_mem_gpu_mb_est": 2.53,
-   "materials": 57,
-   "nodes": 110,
+   "materials": 58,
+   "nodes": 112,
    "colliders": {
-    "colliders": 353,
+    "colliders": 368,
     "hazards": 0,
-    "glb_kb": 166
+    "glb_kb": 172
    },
    "background_kb": 32
   },
@@ -71,7 +71,7 @@
   "counts": {
    "ERROR": 0,
    "WARNING": 5,
-   "INTENTIONAL": 48
+   "INTENTIONAL": 55
   },
   "relations": {
    "explicit": 6,
@@ -81,9 +81,9 @@
   "passed": true
  },
  "navigation": {
-  "standable_area_m2": 147419.1,
-  "reachable_area_m2": 8163.0,
-  "components": 135,
+  "standable_area_m2": 147373.6,
+  "reachable_area_m2": 8117.5,
+  "components": 136,
   "spawns": [
    {
     "id": "spawn",
@@ -101,13 +101,13 @@
   "intended_areas": [
    {
     "name": "Ground",
-    "standable_m2": 6248.8,
+    "standable_m2": 6185.8,
     "reachable_fraction": 1.0,
     "one_way": false
    },
    {
     "name": "Mansion_Floor",
-    "standable_m2": 905.1,
+    "standable_m2": 852.2,
     "reachable_fraction": 1.0,
     "one_way": false
    },
@@ -154,7 +154,12 @@
     "one_way": false
    }
   ],
-  "narrow_connectors": [],
+  "narrow_connectors": [
+   {
+    "object": "Lounge_SofaSeat",
+    "width_m": 2.25
+   }
+  ],
   "passed": true
  },
  "traverse": {
@@ -221,17 +226,28 @@
   {
    "kind": "mobile_draw_calls",
    "severity": "warning",
-   "message": "mobile draw calls 109 (> 80)"
+   "message": "mobile draw calls 111 (> 80)"
+  },
+  {
+   "kind": "narrow_connector",
+   "severity": "warning",
+   "object": "Lounge_SofaSeat",
+   "pos": [
+    -19.2,
+    1.0,
+    -30.1
+   ],
+   "message": "Lounge_SofaSeat: walkable width ~2.2 m (< 3.0 m) - tight for strafing / the camera"
   },
   {
    "kind": "triangle_budget",
    "severity": "warning",
-   "message": "184694 triangles (> budget 40000)"
+   "message": "170100 triangles (> budget 40000)"
   },
   {
    "kind": "dev_size",
    "severity": "info",
-   "message": "dev GLB 8358 KB (> 6000)"
+   "message": "dev GLB 8142 KB (> 6000)"
   },
   {
    "kind": "low_ceiling",
@@ -247,7 +263,7 @@
  ],
  "counts": {
   "error": 0,
-  "warning": 7,
+  "warning": 8,
   "info": 2
  },
  "passed": true,

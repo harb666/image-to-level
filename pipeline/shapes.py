@@ -916,7 +916,8 @@ def sticker3d(w, h, d, o):
 
 def ball(w, h, d, o):
     """Stage 192: an ellipsoid w x h x d, base at y 0 (a Roblox Ball / Sphere-mesh Part on export)."""
-    m = trimesh.creation.icosphere(subdivisions=int(o.get("subdiv", 2)), radius=0.5); m.apply_scale([w, h, d]); m.apply_translation([0, h / 2, 0]); return m
+    sub = int(o.get("subdiv", 2 if max(w, h, d) > 2.5 else 1))  # small balls: 80 tris, big ones 320
+    m = trimesh.creation.icosphere(subdivisions=sub, radius=0.5); m.apply_scale([w, h, d]); m.apply_translation([0, h / 2, 0]); return m
 
 
 def gem(w, h, d, o):
